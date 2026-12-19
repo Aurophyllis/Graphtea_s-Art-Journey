@@ -250,7 +250,7 @@
   }
   modes.resist=(c,[weight,dye],finished,block)=>{
     const tool=drawingTool(block,({values,paint})=>{
-      const lines=[]
+      const lines=language.state.labs?.[block.dataset.room]?.lines||[]
       return {
         lines,
         begin(x,y){

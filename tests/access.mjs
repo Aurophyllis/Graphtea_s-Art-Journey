@@ -22,13 +22,13 @@ await run(async({open,home})=>{
       findings.get(key).push([tag,selector])
     }
   }
-  for(const width of [1440,390]){
+  for(const prefix of ['','en/'])for(const width of [1440,390]){
     const page=await open(width)
     const pages=['index','timeline','gallery','gallery-all','compare','timeline-v2','gallery-v2','timeline-v3','gallery-v3','timeline-v4','gallery-v4','atelier','wardrobe','journal','sources','trace',...rooms.map(r=>'gallery-'+r.id)]
     for(const name of pages){
-      await page.goto(home+name+'.html')
+      await page.goto(home+prefix+name+'.html')
       await page.addScriptTag({path:axe})
-      await audit(page,name+width)
+      await audit(page,prefix+name+width)
       if(/^gallery-\d\d$/.test(name)){
         // Theme-specific picture frames should never mask the keyboard indicator.
         await page.locator('.opening-text .filled').focus()
@@ -54,13 +54,13 @@ await run(async({open,home})=>{
       if(name==='trace')await page.waitForSelector('#ink:visible')
       for(const selector of checks[name]||[]){
         await page.locator(selector).first().click()
-        await audit(page,name+width+selector)
+        await audit(page,prefix+name+width+selector)
         if(await page.locator('dialog:visible').count())await page.keyboard.press('Escape')
       }
     }
-    console.log('axe-core WCAG A / AA',width,pages.length,'pages, opened controls and',rooms.length,'cover focus indicators')
+    console.log('axe-core WCAG A / AA',prefix||'zh-CN',width,pages.length,'pages, opened controls and',rooms.length,'cover focus indicators')
     await page.close()
   }
 })
-for(const [rule,entries] of findings)console.log(rule,entries.length,[...new Set(entries.map(([,s])=>s))].slice(0,32))
+for(const [rule,entries] of findings)console.log(rule,entries.length,entries.slice(0,12))
 assert.equal(findings.size,0,'See accessibility results above')

@@ -5,6 +5,11 @@
   const views=all('.look')
   const compare=$('#compare-looks')
   const volume=$('#album-volume')
+  if(volume.options[language.state.volume])volume.selectedIndex=language.state.volume
+  language.onSwitch(data=>{
+    data.volume=volume.selectedIndex
+    data.study=$('[data-collection="study"]').getAttribute('aria-pressed')==='true'
+  })
   volume.onchange=()=>all('[data-select]').forEach(a=>{a.hidden=!!volume.value&&volume.value!==a.dataset.volume})
   volume.onchange()
   const perPage=views[0].querySelector('select').options.length
@@ -30,7 +35,7 @@
       const key=id+(isStudy?'-study':'')
       link.href='#look-'+key
       const pic=$('img',link)
-      const src='assets/guide/'+id+(isStudy?'':'-story')+'-sm.webp'
+      const src=assetBase+'assets/guide/'+id+(isStudy?'':'-story')+'-sm.webp'
       if(pic.getAttribute('src')!==src)pic.src=src
       const tpl=$('#plate-'+key)
       pic.alt=$('img',tpl.content).alt
@@ -42,7 +47,7 @@
   function draw(){
     stage.classList.toggle('paired',paired)
     compare.setAttribute('aria-pressed',paired)
-    $('span',compare).textContent=paired?'退出比较':'并置比较'
+    $('span',compare).textContent=paired?say("退出比较","Exit comparison"):say("并置比较","Compare")
     views[1].hidden=!paired
     updateView(views[0],ids[0])
     if(paired)updateView(views[1],ids[1])
@@ -52,7 +57,7 @@
       link.href='trace.html?from=wardrobe'+pair+link.hash
     }
     album(study(ids[0]))
-    $('#look-message').textContent=ids.slice(0,paired?2:1).map(k=>$('#plate-'+k).dataset.name).join(' 与 ')
+    $('#look-message').textContent=ids.slice(0,paired?2:1).map(k=>$('#plate-'+k).dataset.name).join(say(" 与 "," and "))
   }
   function update(push=false){
     const hash=paired?'#compare-'+ids.join('-'):'#look-'+ids[0]
@@ -101,4 +106,5 @@
   })
   window.addEventListener('hashchange',()=>{if(location.hash!=='#album')readLocation()})
   readLocation()
+  if(language.state.study!==undefined)album(language.state.study)
 })()

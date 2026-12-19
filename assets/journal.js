@@ -25,19 +25,19 @@
         if(String(key)===answers[index])right++
       })
       if(state.experiments[id])trials++
-      if(!state.completed.includes(id)&&state.recent[0]===id)$('[data-status]',a).textContent='最近参观'
+      if(!state.completed.includes(id)&&state.recent[0]===id)$('[data-status]',a).textContent=say("最近参观","Last visited")
     })
-    const message=state.completed.length===tiles.length?'全馆巡礼完成。':state.completed.length?'已完成 '+state.completed.length+' 厅。':'读到展厅末尾，可自行标记完成。'
-    $('#report').textContent=message+'已尝试 '+trials+' 项实验，回答 '+tried+' 道题'+(tried?'，其中 '+right+' 道答对。':'。')
+    const message=state.completed.length===tiles.length?say("全馆巡礼完成。","You have completed every gallery. "):state.completed.length?say("已完成 ","Galleries completed · ")+state.completed.length+say(" 厅。",". "):say("读到展厅末尾，可自行标记完成。","Mark a gallery complete at the end of your visit. ")
+    $('#report').textContent=message+say('已尝试 '+trials+' 项实验，回答 '+tried+' 道题'+(tried?'，其中 '+right+' 道答对。':'。'),`Experiments tried · ${trials}   Questions answered · ${tried}   Correct · ${right}`)
   }
   $('#export-notes').onclick=()=>{
-    const text=['Graphtea 的艺术史巡礼　·　观察手记']
+    const text=[say("Graphtea 的艺术史巡礼　·　观察手记","Graphtea’s Art Journey · My notes")]
     for(const entry of all('[data-note]:not([hidden])')){
       text.push('',entry.dataset.note+'　'+entry.dataset.label,$('.fine',entry).textContent,'',$('.note',entry).textContent,'')
     }
     const link=document.createElement('a')
     link.href=URL.createObjectURL(new Blob(['\ufeff'+text.join('\r\n')],{type:'text/plain;charset=utf-8'}))
-    link.download='Graphtea-观察手记.txt'
+    link.download=say("Graphtea-观察手记.txt","Graphtea-notes.txt")
     link.click()
     setTimeout(()=>URL.revokeObjectURL(link.href),30000)
   }
@@ -74,7 +74,7 @@
     const studies=models.filter(m=>keys.has(m.key))
     observer.disconnect()
     shelf.replaceChildren()
-    $('#drawing-state').textContent=studies.length?'共 '+studies.length+' 张。选择线稿继续画，也可以进入画布导出 PNG。':'还没有保存的线稿。选张底图落下第一笔，就会在这里看见它。'
+    $('#drawing-state').textContent=studies.length?say("共 ","Sketches · ")+studies.length+say(" 张。选择线稿继续画，也可以进入画布导出 PNG。",". Choose a sketch to keep drawing or export it as a PNG."):say("还没有保存的线稿。选张底图落下第一笔，就会在这里看见它。","No saved sketches yet. Choose a reference and make your first mark to see it here.")
     for(const {key,era,title} of studies){
       const a=document.createElement('a')
       a.href='trace.html?from=journal#'+key
@@ -86,7 +86,7 @@
       name.textContent=title
       const info=document.createElement('p')
       info.className='fine'
-      info.textContent=era+' · 继续描摹'
+      info.textContent=era+say(" · 继续描摹"," · Continue drawing")
       a.append(canvas,name,info)
       shelf.append(a)
       observer.observe(canvas)

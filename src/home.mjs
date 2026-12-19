@@ -1,10 +1,10 @@
+import {say} from './locale.mjs'
+import {edition} from './edition.mjs'
 import {page, route, progress, sectionTitle, painting, volumeNav, esc} from './layout.mjs'
 import {icon,flourish} from './icons.mjs'
-import {periodById,periods} from './content/periods.mjs'
 
-import {volumes,volumePath,volumeName,volumeRooms} from './content/volumes.mjs'
-import {dialogues,pairUrl} from './content/dialogues.mjs'
-import {workById} from './content/index.mjs'
+import {volumePath,volumeName,volumeRooms} from './content/volumes.mjs'
+import {pairUrl} from './content/dialogues.mjs'
 
 const highlights = [
   ['08','athens','拉斐尔《雅典学院》局部'],
@@ -25,15 +25,15 @@ const highlights = [
 
 function hero(){
   return `<section class="hero" aria-labelledby="museum-title">
-  <img class="hero-scene" src="assets/guide/entrance.webp" srcset="assets/guide/entrance-sm.webp 1340w, assets/guide/entrance.webp 2022w" sizes="(max-width: 700px) 185vw, 100vw" width="2022" height="778" alt="白龙娘 Graphtea 与蓝色小团子在云端画廊翻开画册，远方是鲜花与佛罗伦萨的穹顶。" fetchpriority="high">
+  <img class="hero-scene" src="assets/guide/entrance.webp" srcset="assets/guide/entrance-sm.webp 1340w, assets/guide/entrance.webp 2022w" sizes="(max-width: 700px) 185vw, 100vw" width="2022" height="778" alt="${say("白龙娘 Graphtea 与蓝色小团子在云端画廊翻开画册，远方是鲜花与佛罗伦萨的穹顶。","Graphtea, a white dragon, opens an album with her little blue friend above the clouds. Flowers and the dome of Florence appear in the distance.")}" fetchpriority="high">
   <div class="starlight" aria-hidden="true">${[12,17,22,10,14].map(s=>icon('spark',s)).join('')}</div>
   <div class="wrap hero-inner">
     <div class="hero-copy">
-      <h1 id="museum-title"><span class="signature"><i lang="en">Graphtea</i> 的 ${icon('spark',24)}${icon('spark',10)}</span><span class="journey-title">艺术史巡礼</span></h1>
-      <p>与龙娘一起，穿越人类的审美长河。</p>
+      <h1 id="museum-title"><span class="signature"><i lang="en">Graphtea${say("","’s")}</i>${say(" 的 "," ")}${icon('spark',24)}${icon('spark',10)}</span><span class="journey-title">${say("艺术史巡礼","Art Journey")}</span></h1>
+      <p>${say("与龙娘一起，穿越人类的审美长河。","Explore art history with a white dragon.")}</p>
       <div class="actions">
-        <a href="${route('01')}" data-resume class="filled">${icon('star',21)}<span>开启巡礼</span>${icon('arrow',19)}</a>
-        <a href="timeline.html" class="old-clock">${icon('compass',21)} 探索时间长河</a>
+        <a href="${route('01')}" data-resume class="filled">${icon('star',21)}<span>${say("开启巡礼","Start exploring")}</span>${icon('arrow',19)}</a>
+        <a href="timeline.html" class="old-clock">${icon('compass',21)} ${say("探索时间长河","View timeline")}</a>
       </div>
       ${progress()}
     </div>
@@ -42,19 +42,20 @@ function hero(){
 }
 
 function featured() {
-  return `<section class="wrap featured" aria-label="精选展厅">
+  const {periodById,workById}=edition()
+  return `<section class="wrap featured" aria-label="${say("精选展厅","Featured galleries")}">
   <div class="section-row">
-    ${sectionTitle('精选展厅','Featured Galleries')}
+    ${sectionTitle(say("精选展厅","Featured galleries"),'Featured Galleries')}
     <div class="arrows">
-      <a class="plain" href="gallery-all.html">全部展厅 ${icon('upper',16)}</a>
-      <button type="button" aria-label="上一组展厅" aria-controls="featured" data-shift="-1" class="icon-button">${icon('left',19)}</button>
-      <button type="button" aria-label="下一组展厅" aria-controls="featured" data-shift="1" class="icon-button">${icon('right',19)}</button>
+      <a class="plain" href="gallery-all.html">${say("全部展厅","All galleries")} ${icon('upper',16)}</a>
+      <button type="button" aria-label="${say("上一组展厅","Previous galleries")}" aria-controls="featured" data-shift="-1" class="icon-button">${icon('left',19)}</button>
+      <button type="button" aria-label="${say("下一组展厅","Next galleries")}" aria-controls="featured" data-shift="1" class="icon-button">${icon('right',19)}</button>
     </div>
   </div>
   <ul id="featured">${highlights.map(([id,src,alt],i)=>{
     const p=periodById[id]
     return `<li><a href="${route(id)}" data-state="${id}">
-      <figure class="exhibit exhibit-${id}">${painting(src,alt,{small:true,eager:i===0})}<span class="exhibit-num">${id}</span></figure>
+      <figure class="exhibit exhibit-${id}">${painting(src,say(alt,`Detail of ${workById[src].name} · ${workById[src].author}`),{small:true,eager:i===0})}<span class="exhibit-num">${id}</span></figure>
       <div class="exhibit-line"><h3>${p.name}</h3>${icon('arrow',18)}</div>
       <div class="exhibit-date">${p.date} <span data-status></span></div>
     </a></li>`
@@ -63,12 +64,13 @@ function featured() {
 }
 
 function riverPanel(v) {
+  const {periods}=edition()
   const stops=volumeRooms(v,periods)
   const path=stops.map((_,i)=>Math.round(48+19*Math.sin(i*.66-.2)+9*Math.sin(i*1.37)))
   const width=stops.length*100
   return `<div id="river-${v.id}" data-river="${v.id}" ${v.id===1?'':'hidden'}>
     <div class="river-scroll">
-      <div class="river-course" style="--stops:${stops.length}" role="group" aria-label="${v.label}时间长河，选择展厅">
+      <div class="river-course" style="--stops:${stops.length}" role="group" aria-label="${say(`${v.label}时间长河，选择展厅`,`${v.label} timeline · Choose a gallery`)}">
         <svg aria-hidden="true" viewBox="0 0 ${width} 100" preserveAspectRatio="none">
           <path d="M0 50 ${path.map((y,i)=>`C${i*100} ${path[i-1]||48},${100*i} ${y},${100*i+50} ${y}`).join(' ')} Q${width} 41 ${width} 49"/>
         </svg>
@@ -77,25 +79,26 @@ function riverPanel(v) {
     </div>
     <div aria-live="polite">
       ${stops.map((p,i)=>`<article class="river-focus" id="stop-${p.id}" ${i?'hidden':''}>
-        <a href="${route(p.id)}" aria-label="进入${p.name}展厅">${painting(p.cover,'',{small:true})}</a>
+        <a href="${route(p.id)}" aria-label="${say(`进入${p.name}展厅`,`Visit ${p.name}`)}">${painting(p.cover,'',{small:true})}</a>
         <div><h3>${p.name}</h3><p>${p.date}</p><p>${p.thread}</p>
-          <a class="plain" href="${route(p.id)}">进入展厅 ${icon('arrow',17)}</a>
+          <a class="plain" href="${route(p.id)}">${say("进入展厅","Enter gallery")} ${icon('arrow',17)}</a>
         </div>
       </article>`).join('')}
     </div>
     <div class="river-more">
-      <a href="${volumePath('timeline',v)}">探索${volumeName(v)} ${icon('upper',17)}</a>
-      <a href="${volumePath('timeline',v)}#parallel-time">跨卷年代对照 ${icon('clock',17)}</a>
+      <a href="${volumePath('timeline',v)}">${say(`探索${volumeName(v)}`,`Explore ${volumeName(v)}`)} ${icon('upper',17)}</a>
+      <a href="${volumePath('timeline',v)}#parallel-time">${say("跨卷年代对照","Across the volumes")} ${icon('clock',17)}</a>
     </div>
   </div>`
 }
 
 function river(){
+  const {volumes}=edition()
   return `<section class="river">
     <div class="wrap">
       ${flourish()}
-      <h2>人类如何用形、色、光与想象，<br>回答「美是什么」？</h2>
-      <div role="group" class="river-pick" aria-label="切换时间长河">
+      <h2>${say("人类如何用形、色、光与想象，<br>回答「美是什么」？","How do we use form, colour, light and imagination<br>to answer the question “What is beauty?”")}</h2>
+      <div role="group" class="river-pick" aria-label="${say("切换时间长河","Choose a timeline")}">
         ${volumes.map(v=>`<button type="button" aria-controls="river-${v.id}" data-current="${v.id}" aria-pressed="${v.id===1}">${v.name}</button>`).join('')}
       </div>
       ${volumes.map(riverPanel).join('')}
@@ -104,29 +107,30 @@ function river(){
 }
 
 function encounter(){
+  const {dialogues,workById}=edition()
   const [a,b,,question]=dialogues[0]
-  return `<section class="wrap encounter" aria-label="作品并看">
+  return `<section class="wrap encounter" aria-label="${say("作品并看","Compare works")}">
     <a href="${esc(pairUrl(a,b))}">
       <div class="paired-prints">${[a,b].map(id=>painting(id,workById[id].name,{small:true})).join('')}</div>
-      <div>${sectionTitle('作品并看','In Dialogue')}
+      <div>${sectionTitle(say("作品并看","Compare works"),'In Dialogue')}
         <p>${question}</p>
-        <span class="plain">跟 Graphtea 一起找 ${icon('arrow',18)}</span>
+        <span class="plain">${say("跟 Graphtea 一起找","Look with Graphtea")} ${icon('arrow',18)}</span>
       </div>
     </a>
   </section>`
 }
 
 function onward(){
-  return `<section class="wrap onward" aria-label="更多探索">
+  return `<section class="wrap onward" aria-label="${say("更多探索","More to explore")}">
     <a href="atelier.html#lab-15">
-      <div class="onward-art">${painting('aic81545','冰雪和晚霞里的蓝色笔触',{small:true})}</div>
-      <div>${sectionTitle('艺术工坊','Atelier')}<p>走近是一笔蓝，退后是一片雪。试着改变笔触的大小，让颜色在眼里相遇。</p>
-      <span class="plain">动手调色 ${icon('arrow',18)}</span></div>
+      <div class="onward-art">${painting('aic81545',say("冰雪和晚霞里的蓝色笔触","Blue brushstrokes in snow at sunset"),{small:true})}</div>
+      <div>${sectionTitle(say("艺术工坊","Studio"),'Atelier')}<p>${say("走近是一笔蓝，退后是一片雪。试着改变笔触的大小，让颜色在眼里相遇。","A stroke of blue up close. Snow when you step back. Change the size of the strokes and let your eyes mix the colours.")}</p>
+      <span class="plain">${say("动手调色","Mix colours")} ${icon('arrow',18)}</span></div>
     </a>
     <a href="wardrobe.html#look-07">
-      <div class="onward-art"><img src="assets/guide/07-story-sm.webp" width="456" height="684" loading="lazy" alt="彩窗中的 Graphtea"></div>
-      <div>${sectionTitle('时代衣橱','Wardrobe')}<p>当彩窗的光穿过龙翼，建筑也能穿在身上。翻开 Graphtea 的旅行画册。</p>
-      <span class="plain">翻阅造型 ${icon('arrow',18)}</span></div>
+      <div class="onward-art"><img src="assets/guide/07-story-sm.webp" width="456" height="684" loading="lazy" alt="${say("彩窗中的 Graphtea","Graphtea in stained glass")}"></div>
+      <div>${sectionTitle(say("时代衣橱","Wardrobe"),'Wardrobe')}<p>${say("当彩窗的光穿过龙翼，建筑也能穿在身上。翻开 Graphtea 的旅行画册。","As light from stained glass filters through dragon wings, architecture becomes something you can wear.")}</p>
+      <span class="plain">${say("翻阅造型","Open the album")} ${icon('arrow',18)}</span></div>
     </a>
   </section>`
 }

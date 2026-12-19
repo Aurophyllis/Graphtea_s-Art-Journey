@@ -11,9 +11,12 @@ import {dialogues,pairUrl} from '../src/content/dialogues.mjs'
 import {experiments} from '../src/content/experiments.mjs'
 import {collection,museums,route} from '../src/layout.mjs'
 import {models,studies,sheets,topics,forRoom} from '../src/drawing.mjs'
+import {inLanguage,localize} from '../src/locale.mjs'
+import {edition} from '../src/edition.mjs'
 
 await build()
-const files=await readdir(output)
+const [rootFiles,englishFiles]=await Promise.all([readdir(output),readdir(join(output,'en'))])
+const files=[...rootFiles,...englishFiles.map(f=>'en/'+f)]
 const pages=new Map(await Promise.all(files.filter(f=>f.endsWith('.html')).map(async f=>[f,await readFile(join(output,f),'utf8')])))
 const nonempty=s=>assert(typeof s==='string'&&s.trim(),JSON.stringify(s))
 const webAddress=s=>assert.equal(new URL(s).protocol,'https:',s)
@@ -213,12 +216,53 @@ test('all published images and previews carry the corresponding source or illust
   }
 })
 
+test('both languages have identical routes, anchors, answer keys, detail coordinates and drawing references',()=>{
+  assert.equal(pages.size,104)
+  const han=/\p{Script=Han}/u
+  const attrs=(html,attr)=>[...html.matchAll(new RegExp('\\s'+attr+'="([^"]+)"','g'))].map(m=>m[1])
+  for(const [file,html] of pages){
+    const en=file.startsWith('en/')
+    const other=en?'../'+file.slice(3):'en/'+file
+    const lang=en?'en':'zh-CN',to=en?'zh-CN':'en'
+    assert(html.includes('<html lang="'+lang+'">'),file)
+    assert(html.includes('href="'+other+'" data-language="'+to+'"'),file)
+    assert(html.includes('rel="alternate" hreflang="'+to+'" href="'+other+'"'),file)
+    assert.doesNotMatch(html,/\$\{|@[{]|\[object Object\]/,file)
+    if(en){
+      assert.doesNotMatch(html.replaceAll('切换到中文','').replace('>中文</a>','></a>'),han,file)
+      const source=pages.get(file.slice(3))
+      for(const attr of ['id','data-correct','data-plate','data-work-tab','data-spot','data-save','data-lab','data-period']){
+        assert.deepEqual(attrs(html,attr),attrs(source,attr),file+' '+attr)
+      }
+    }
+  }
+  const en=inLanguage('en',edition)
+  assert.equal(edition().rooms,rooms)
+  assert(!han.test(JSON.stringify(en)))
+  assert.throws(()=>inLanguage('en',()=>localize('尚未译出的测试句')),/Missing English translation/)
+  assert.deepEqual(en.works.map(w=>[w.id,w.details.map(d=>d.slice(1,3))]),works.map(w=>[w.id,w.details.map(d=>d.slice(1,3))]))
+  const drawingKeys=t=>[t.key,t.src,t.frame,t.subject,t.crop,t.id,t.volume]
+  const englishModels=inLanguage('en',models)
+  assert.deepEqual(englishModels.map(drawingKeys),templates.map(drawingKeys))
+  assert.equal(new Set(englishModels.map(m=>m.hint)).size,templates.length)
+  for(const p of en.rooms){
+    const original=rooms.find(r=>r.id===p.id)
+    assert.equal(p.sources.length,original.sources.length)
+    assert.deepEqual(p.sources.map(x=>x[1]),original.sources.map(x=>x[1]))
+    assert.deepEqual(p.quiz.map(q=>q[2]),original.quiz.map(q=>q[2]))
+    for(const [q,options,answer,feedback] of p.quiz){
+      ;[q,options[answer],feedback,...options].forEach(nonempty)
+      assert.equal(new Set(options).size,options.length,q)
+    }
+  }
+})
+
 test('all static pages, image candidates, search entries, labels and anchor destinations resolve',async()=>{
-  assert.equal(pages.size,52)
   const validAnchor=(file,id)=>{
     if(!id)return true
-    if(file==='trace.html')return templates.some(m=>m.key===id)
-    if(file==='wardrobe.html'&&id.startsWith('look-'))id=id.replace('look-','plate-')
+    const route=file.replace(/^en\//,'')
+    if(route==='trace.html')return templates.some(m=>m.key===id)
+    if(route==='wardrobe.html'&&id.startsWith('look-'))id=id.replace('look-','plate-')
     return pages.get(file).includes('id="'+id+'"')
   }
   const assets=new Set()
@@ -244,9 +288,23 @@ test('all static pages, image candidates, search entries, labels and anchor dest
   }
   const rows=indexRows()
   assert.equal(rows.length,rooms.length*4+works.length+2+topics.length+sheets.length+volumes.length+dialogues.length)
-  for(const [title,subtitle,url,thumb] of rows){
-    nonempty(title);nonempty(subtitle)
-    check('index.html',url);check('index.html',thumb)
+  for(const prefix of ['','en/']){
+    const text=await readFile(join(output,'assets',prefix?'catalog-en.js':'catalog.js'),'utf8')
+    const published=JSON.parse(text.replace('window.museumIndex=',''))
+    assert.equal(published.length,rows.length)
+    for(const [i,[title,subtitle,url,thumb,category,keywords]] of published.entries()){
+      ;[title,subtitle,category,keywords].forEach(nonempty)
+      assert.equal(url,rows[i][2])
+      if(prefix){
+        assert.doesNotMatch(title+subtitle+category,/\p{Script=Han}/u,url)
+        assert(keywords.includes(rows[i][0]))
+      }
+      check(prefix+'index.html',url);check(prefix+'index.html',thumb)
+    }
+  }
+  const lookup=JSON.parse((await readFile(join(output,'assets/reference-names.js'),'utf8')).replace('window.referenceNames=',''))
+  for(const t of [...templates,...inLanguage('en',models)]){
+    assert(lookup[t.key].includes(t.title),t.key)
   }
   for(const path of assets)await local(path)
 })
@@ -255,7 +313,7 @@ test('published styles, scripts and the changing font subset have content versio
   const seen=new Map()
   for(const html of pages.values()){
     assert(html.includes('assets/base.css?v='))
-    for(const [,path,suffix] of html.matchAll(/(?:href|src)="(assets\/[\w./-]+\.(?:js|css|woff2))([^"]*)"/g)){
+    for(const [,path,suffix] of html.matchAll(/(?:href|src)="(?:\.\.\/)?(assets\/[\w./-]+\.(?:js|css|woff2))([^"]*)"/g)){
       if(!seen.has(path)){
         const bytes=await readFile(join(output,path))
         seen.set(path,'?v='+createHash('sha256').update(bytes).digest('hex').slice(0,12))
@@ -284,14 +342,15 @@ test('reader and maintainer documentation links point to available pages, drawin
       const root=link.host===site.host?site:offline
       assert.equal(link.origin,root.origin)
       assert(link.pathname.startsWith(root.pathname),path)
-      const page=link.pathname.slice(root.pathname.length)||'index.html'
+      const relative=link.pathname.slice(root.pathname.length)
+      const page=relative.endsWith('/')||!relative?relative+'index.html':relative
       assert(pages.has(page),path)
       const hash=link.hash.slice(1)
-      if(page==='trace.html'){
+      if(page.endsWith('trace.html')&&hash){
         assert(templates.some(t=>t.key===hash),path)
         const kind=link.searchParams.get('pick')
         if(kind)assert(topics.some(t=>t.key===kind&&t.start===hash),kind)
-      }else if(page==='wardrobe.html'&&hash.startsWith('compare-')){
+      }else if(page.endsWith('wardrobe.html')&&hash.startsWith('compare-')){
         for(const id of hash.split('-').slice(1))assert(rooms.some(r=>r.id===id),id)
       }else if(hash)assert(pages.get(page).includes('id="'+hash+'"'),hash)
     }

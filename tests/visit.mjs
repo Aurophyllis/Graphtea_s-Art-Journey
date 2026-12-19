@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import {capture, noOverflow, run} from './browser.mjs'
 import {rooms} from '../src/content/index.mjs'
+import {inLanguage,localize} from '../src/locale.mjs'
 import {experiments} from '../src/content/experiments.mjs'
 import {models} from '../src/trace.mjs'
 
@@ -160,28 +161,31 @@ async function labCheck(page,p){
   await noOverflow(page)
 }
 
-async function galleries(page,home){
+async function galleries(page,home,english=false){
   const $=s=>page.locator(s)
-  for(const p of rooms){
+  const entries=english?inLanguage('en',()=>localize(rooms)):rooms
+  const shot=(name,selector)=>capture(page,(english?'en-':'')+name,selector)
+  for(const p of entries){
     const id=p.id
     await go(page,home+'gallery-'+id+'.html')
     await $('.opening img').evaluate(el=>el.decode())
     assert((await $('h1').textContent()).includes(p.name))
-    if(['01','07','08','10','15','16','17','22','23','24','25','26','27','28','30','33','36'].includes(id))await capture(page,'room-'+id)
+    if(['01','07','08','10','15','16','17','22','23','24','25','26','27','28','30','33','36'].includes(id))await shot('room-'+id)
     assert.equal(await $('.chapters a').count(),p.pairing?9:8)
     await attr($('.chapters a[href="#studies"]'),'href','#studies')
-    if(id==='15')await capture(page,'context','#history')
+    if(id==='15')await shot('context','#history')
     for(const w of p.works){
       const art=$('#work-'+w.id)
       await $('[data-work-tab="'+w.id+'"]').click()
       await art.waitFor({state:'visible'})
       await art.locator('img').evaluate(async el=>{el.loading='eager';await el.decode()})
       await attr(art.locator('.draw-link'),'href','trace.html?from=room#art-'+w.id)
-      if(w.id==='aic81545')await capture(page,'reading','#works')
+      if(w.id==='aic81545')await shot('reading','#works')
       if(w.diagram){
         await art.locator('[data-diagram]').click()
-        await capture(page,id==='08'?'diagram':'diagram-'+id,'.art-stage')
+        await shot(id==='08'?'diagram':'diagram-'+id,'.art-stage')
         assert(await art.locator('.diagram').isVisible())
+        await noOverflow(page)
         await attr(art.locator('.draw-link'),'href','trace.html?from=room&lines=1#art-'+w.id)
         await art.locator('[data-diagram]').click()
         await attr(art.locator('.draw-link'),'href','trace.html?from=room#art-'+w.id)
@@ -194,7 +198,7 @@ async function galleries(page,home){
         await art.locator('[data-spot="'+k+'"]').click()
         assert.equal(await art.locator('.stage-caption strong').textContent(),name)
         assert((await art.locator('.frame img').evaluate(el=>el.style.transform)).includes('scale('))
-        if(!k&&w.id==='aic81545')await capture(page,'detail','.art-stage')
+        if(!k&&w.id==='aic81545')await shot('detail','.art-stage')
         await art.locator('[data-whole]').click()
       }
       await noOverflow(page)
@@ -202,21 +206,22 @@ async function galleries(page,home){
     if(p.pairing){
       await $('.reveal input').fill('27')
       assert.equal(await $('.reveal').evaluate(el=>el.style.getPropertyValue('--position')),'27%')
-      await capture(page,'compare','#compare')
+      await shot('compare','#compare')
     }
     await labCheck(page,p)
-    if(['07','08','10','13','15','16','18','21','23','27','29','32','36'].includes(id))await capture(page,'lab-'+id,'#lab')
+    if(['07','08','10','13','15','16','18','21','23','27','29','32','36'].includes(id))await shot('lab-'+id,'#lab')
     await $('[data-costume="study"]').click()
     await attr($('.couture .draw-link:visible'),'href','trace.html?from=room#guide-'+id)
     await $('[data-costume="story"]').click()
     await attr($('.couture .draw-link:visible'),'href','trace.html?from=room#guide-'+id+'-story')
-    if(['04','15'].includes(id))await capture(page,'costume-'+id,'#guide')
+    if(['04','15'].includes(id))await shot('costume-'+id,'#guide')
     await $('[data-correct]').first().locator('input').nth(p.quiz[0][2]).check()
-    assert.match(await $('.feedback:visible').first().textContent(),/答对了/)
+    assert.match(await $('.feedback:visible').first().textContent(),english?/That’s right/:/答对了/)
     await $('[data-complete]').click()
     await attr($('[data-complete]'),'aria-pressed','true')
     await $('.bibliography summary').click()
     assert.equal(await $('.bibliography ul a').count(),p.sources.length)
+    if(english)assert.doesNotMatch((await $('body').innerText()).replace('中文',''),/\p{Script=Han}/u,'Chinese in English gallery '+id)
     await noOverflow(page)
     console.log('Gallery',p.id,p.name,'OK',page.viewportSize().width)
   }
@@ -483,7 +488,8 @@ await run(async({home,open})=>{
   const stages=[
     ['navigation',async page=>{await slowNavigation(page,home);await entrance(page,home,page.viewportSize().width<720);await checkSources(page,home)}],
     ['practice',async page=>{await wardrobe(page,home);await studio(page,home);await journal(page,home)}],
-    ['rooms',async page=>galleries(page,home)]
+    ['rooms',async page=>galleries(page,home)],
+    ['english',async page=>galleries(page,home+'en/',true)]
   ]
   const target=process.argv.find(arg=>arg.startsWith('--only='))?.split('=')[1]
   for(const width of [1440,390]){
@@ -496,9 +502,12 @@ await run(async({home,open})=>{
       finally{await page.close()}
     }
   }
-  if(!target||target==='widths')for(const width of [320,680,720,768,900,1024,1280]){
+  if(!target||target==='widths')for(const width of [320,680,701,720,768,900,1024,1280]){
     const page=await open(width,width===1280?720:undefined)
-    try{await widths(page,home)}
+    try{
+      await widths(page,home)
+      await widths(page,home+'en/')
+    }
     finally{await page.close()}
     console.log('Layout OK',width)
   }

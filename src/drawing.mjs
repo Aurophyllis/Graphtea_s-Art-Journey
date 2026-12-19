@@ -1,3 +1,4 @@
+import {say,localize} from './locale.mjs'
 import {readFileSync} from 'node:fs'
 import {collection,esc} from './layout.mjs'
 import {rooms,workById} from './content/index.mjs'
@@ -52,10 +53,10 @@ const series=rooms.flatMap(p=>[
 ].map(d=>({...d,id:p.id,era:p.name,volume:'v'+volumeFor(p.id).id,volumeName:volumeFor(p.id).name,src:d.src||'assets/'+d.key.replace('-','/')+'.webp'})))
 
 const library=[portrait,...series]
-export const models=()=>library
+export const models=()=>localize(library)
 export const topics=subjects.map(s=>({...s,count:series.filter(t=>t.subject===s.key).length,
   entry:'trace.html?from=atelier&pick='+s.key+'#'+s.start}))
-export const forRoom=id=>series.filter(model=>model.id===id)
+export const forRoom=id=>localize(series).filter(model=>model.id===id)
 export const sheets=series.filter(m=>m.kind==='exercise')
 
 export function sample(t){
@@ -66,18 +67,18 @@ export function sample(t){
 
 export function practice(p){
   const set=forRoom(p.id)
-  const featured=topics.map(({key})=>{
+  const featured=localize(topics).map(({key})=>{
     const entries=set.filter(t=>t.subject===key)
     return entries.find(t=>t.source===p.cover)||entries[0]
   }).filter(Boolean)
   const recommendations=Number(p.id)<=16?featured:
     [...new Set([...featured,...set.filter(t=>t.kind==='exercise'),...set.filter(t=>t.kind==='art')])].slice(0,3)
   return `<section class="room-practice" id="studies" aria-labelledby="study-title">
-    <div class="section-row"><h3 id="study-title">本厅描摹</h3>
-      <a class="plain" href="trace.html?from=room&amp;era=${p.id}#${recommendations[0].key}">全部 ${set.length} 张 ${icon('grid',17)}</a>
+    <div class="section-row"><h3 id="study-title">${say("本厅描摹","Draw from this gallery")}</h3>
+      <a class="plain" href="trace.html?from=room&amp;era=${p.id}#${recommendations[0].key}">${say(`全部 ${set.length} 张`,`All ${set.length} references`)} ${icon('grid',17)}</a>
     </div>
     <div class="study-examples">${recommendations.map(t=>`<a href="trace.html?from=room#${t.key}">
-      ${sample(t)}<span><strong>${esc(t.title)}</strong><span>${t.label} · ${t.crop?'描摹局部':'描摹全图'} ${icon('nib',15)}</span></span>
+      ${sample(t)}<span><strong>${esc(t.title)}</strong><span>${t.label} · ${t.crop?say("描摹局部","Trace detail"):say("描摹全图","Trace image")} ${icon('nib',15)}</span></span>
     </a>`).join('')}</div>
   </section>`
 }

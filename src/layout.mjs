@@ -1,7 +1,8 @@
+import {say,english} from './locale.mjs'
+import {edition,volumeFor} from './edition.mjs'
 import { readFileSync } from 'node:fs'
 import { icon, flourish } from './icons.mjs'
-import { periods } from './content/periods.mjs'
-import {volumeFor, volumeName, volumePath, volumes} from './content/volumes.mjs'
+import {volumeName,volumePath} from './content/volumes.mjs'
 
 export const collection = JSON.parse(readFileSync(new URL('./content/collections.json', import.meta.url)))
 export const museums = {
@@ -32,26 +33,34 @@ export function portrait(p, alt, small=false, eager=false, study=false) {
   return `<img src="${src}" width="1024" height="1536" alt="${esc(alt)}" ${eager?'fetchpriority="high"':'loading="lazy"'} decoding="async">`
 }
 
-const nav = [
-  ['index', '博物馆入口'], ['timeline', '时间长河'], ['gallery', '艺术展厅'],
-  ['atelier', '艺术工坊'], ['wardrobe', '时代衣橱'],
-]
-const brand = `<a class="brand" href="index.html" title="Graphtea’s Art Journey 首页">
+const brand = () => `<a class="brand" href="index.html" title="Graphtea’s Art Journey · ${say('首页','Home')}">
   <img src="assets/emblem.svg" width="54" height="52" alt="">
   <span lang="en">Graphtea’s <small>Art Journey</small></span></a>`
 
-function header(page,vol) {
+const counterpart=file=>say('en/','../')+file
+export function languageLink(file){
+  const lang=say('en','zh-CN')
+  return `<a class="language" href="${counterpart(file)}" data-language="${lang}" hreflang="${lang}"
+    lang="${lang}" title="${say('Switch to English','切换到中文')}" aria-label="${say('EN · Switch to English','切换到中文')}">${say('EN','中文')}</a>`
+}
+
+function header(page,vol,file) {
+  const nav=[
+    ['index',say('博物馆入口','Home')],['timeline',say('时间长河','Timeline')],['gallery',say('艺术展厅','Galleries')],
+    ['atelier',say('艺术工坊','Studio')],['wardrobe',say('时代衣橱','Wardrobe')],
+  ]
   const href=path=>['timeline','gallery'].includes(path)?volumePath(path,vol):path+'.html'
   const links = nav.map(([path, name])=>`<a href="${href(path)}" ${page===path?'aria-current="page"':''}>${name}</a>`).join('')
-  return `<a class="skip" href="#main">跳至正文</a>
+  return `<a class="skip" href="#main">${say("跳至正文","Skip to content")}</a>
   <header class="masthead">
     <div class="mast-inner">
-      ${brand}
-      <nav class="main-nav" id="navigation" aria-label="主导航">${links}</nav>
+      ${brand()}
+      <nav class="main-nav" id="navigation" aria-label="${say("主导航","Main navigation")}">${links}</nav>
       <div class="nav-tools">
-        <button data-search class="icon-button" aria-label="搜索作品、艺术家或时期" title="搜索">${icon('search',22)}</button>
-        <a href="journal.html" class="journal-link" ${page==='journal'?'aria-current="page"':''} aria-label="巡礼手册">${icon('notebook',21)}<span>巡礼手册</span></a>
-        <button class="menu icon-button" aria-label="展开主导航" aria-expanded="false" aria-controls="navigation">${icon('menu',24)}${icon('close',24)}</button>
+        ${languageLink(file)}
+        <button data-search class="icon-button" aria-label="${say("搜索作品、艺术家或时期","Search art, artists or periods")}" title="${say("搜索","Search")}">${icon('search',22)}</button>
+        <a href="journal.html" class="journal-link" ${page==='journal'?'aria-current="page"':''} aria-label="${say("巡礼手册","Journal")}">${icon('notebook',21)}<span>${say("巡礼手册","Journal")}</span></a>
+        <button class="menu icon-button" aria-label="${say("展开主导航","Open navigation")}" aria-expanded="false" aria-controls="navigation">${icon('menu',24)}${icon('close',24)}</button>
       </div>
     </div>
   </header>`
@@ -59,88 +68,96 @@ function header(page,vol) {
 
 function footer() {
   return `<footer><div class="wrap footer-inner">
-    ${brand}
-    <p>与龙娘一起，穿越人类的审美长河。</p>
-    <nav aria-label="更多信息"><a href="journal.html">巡礼手册</a><a href="sources.html">图源与参考</a>
-    <a href="#top">返回顶部 ${icon('up',15)}</a></nav>
+    ${brand()}
+    <p>${say("与龙娘一起，穿越人类的审美长河。","Journey through art history with a white dragon.")}</p>
+    <nav aria-label="${say("更多信息","More information")}"><a href="journal.html">${say("巡礼手册","Journal")}</a><a href="sources.html">${say("图源与参考","Sources")}</a>
+    <a href="#top">${say("返回顶部","Back to top")} ${icon('up',15)}</a></nav>
   </div></footer>`
 }
 
 function overlays() {
   return `<dialog id="search" aria-labelledby="search-title" closedby="any">
-    <div class="dialog-head"><h2 id="search-title">馆内搜索</h2><button class="icon-button" data-close aria-label="关闭搜索">${icon('close',23)}</button></div>
-    <label class="finder">${icon('search',23)}<input type="search" placeholder="输入时期、艺术家、作品或实验名称" aria-label="搜索全馆" autofocus></label>
+    <div class="dialog-head"><h2 id="search-title">${say("馆内搜索","Search the museum")}</h2><button class="icon-button" data-close aria-label="${say("关闭搜索","Close search")}">${icon('close',23)}</button></div>
+    <label class="finder">${icon('search',23)}<input type="search" placeholder="${say("输入时期、艺术家、作品或实验名称","Period, artist, work or experiment")}" aria-label="${say("搜索全馆","Search all galleries")}" autofocus></label>
     <p id="match-count" role="status"></p><div id="matches"></div>
   </dialog>
   <dialog id="viewer" aria-labelledby="view-title" closedby="any">
     <div class="dialog-head"><h2 id="view-title"></h2>
-      <a id="view-trace" class="plain" hidden>${icon('nib',18)}描摹</a>
-      <button class="icon-button" data-close aria-label="关闭大图" autofocus>${icon('close',25)}</button></div>
-    <div class="view-stage" tabindex="0" role="group" aria-label="双击或滚轮缩放，拖动或用方向键移动图像"></div>
+      <a id="view-trace" class="plain" hidden>${icon('nib',18)}${say("描摹","Trace")}</a>
+      <button class="icon-button" data-close aria-label="${say("关闭大图","Close viewer")}" autofocus>${icon('close',25)}</button></div>
+    <div class="view-stage" tabindex="0" role="group" aria-label="${say("双击或滚轮缩放，拖动或用方向键移动图像","Double click or scroll to zoom. Drag or use the arrow keys to pan.")}"></div>
     <div class="view-tools">
-      <span>双击放大 · 拖动平移</span>
-      <button class="icon-button" type="button" data-zoom="-0.5" aria-label="缩小">${icon('minus')}</button>
-      <input type="range" min="1" max="5" step="0.05" value="1" aria-label="图片缩放比例" id="zoom">
-      <button class="icon-button" type="button" data-zoom="0.5" aria-label="放大">${icon('plus')}</button>
+      <span>${say("双击放大 · 拖动平移","Double click to zoom · Drag to pan")}</span>
+      <button class="icon-button" type="button" data-zoom="-0.5" aria-label="${say("缩小","Zoom out")}">${icon('minus')}</button>
+      <input type="range" min="1" max="5" step="0.05" value="1" aria-label="${say("图片缩放比例","Image zoom")}" id="zoom">
+      <button class="icon-button" type="button" data-zoom="0.5" aria-label="${say("放大","Zoom in")}">${icon('plus')}</button>
       <output for="zoom">100%</output>
-      <button class="icon-button" type="button" data-zoom="reset" aria-label="还原大图">${icon('reset')}</button>
+      <button class="icon-button" type="button" data-zoom="reset" aria-label="${say("还原大图","Reset zoom")}">${icon('reset')}</button>
     </div>
   </dialog><div id="notice" role="status"></div>`
 }
 
-export function page({area,title,body,description,period,volume=volumeFor(period?.id)||volumes[0],styles=[],scripts=[],workspace=false}) {
-  const full = title?title+' · Graphtea 的艺术史巡礼':"Graphtea 的艺术史巡礼 · Graphtea's Art Journey"
+export function page({area,title,body,description,period,volume=volumeFor(period?.id)||edition().volumes[0],file,styles=[],scripts=[],workspace=false}) {
+  const {periods}=edition()
+  file??=period?route(period.id):['timeline','gallery'].includes(area)?volumePath(area,volume):area+'.html'
+  const full=title?title+say(' · Graphtea 的艺术史巡礼',' · Graphtea’s Art Journey'):say("Graphtea 的艺术史巡礼 · Graphtea's Art Journey","Graphtea’s Art Journey")
+  const resources=workspace?scripts:[say('catalog','catalog-en'),'app',...scripts]
   return `<!doctype html>
-<html lang="zh-CN">
+<html lang="${say('zh-CN','en')}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="${period?.paper||'#fcfaf5'}">
   <title>${esc(full)}</title>
-  <meta name="description" content="${esc(description||'与龙娘一起，穿越人类的审美长河。从西方与现代艺术到亚洲、非洲、美洲与大洋洲，细看作品，动手实验，写下你自己的审美判断。')}">
+  <meta name="description" content="${esc(description||say('与龙娘一起，穿越人类的审美长河。从西方与现代艺术到亚洲、非洲、美洲与大洋洲，细看作品，动手实验，写下你自己的审美判断。','Travel through art history with Graphtea, a white dragon. Explore four volumes, compare works of art, try a studio experiment and draw what you see.'))}">
+  <link rel="alternate" hreflang="zh-CN" href="${say('', '../')+file}">
+  <link rel="alternate" hreflang="en" href="${say('en/','')+file}">
   <link rel="icon" type="image/svg+xml" href="assets/emblem.svg">
-  <link rel="preload" href="assets/fonts/journey-serif.woff2" as="font" type="font/woff2" crossorigin>
-  ${['base',...styles].map(s=>`<link rel="stylesheet" href="assets/${s}.css">`).join('\n  ')}
-  ${(workspace?scripts:['catalog','app',...scripts]).map(s=>`<script src="assets/${s}.js" defer></script>`).join('\n  ')}
+  <link rel="preload" href="assets/fonts/${say('journey-serif','eb-garamond')}.woff2" as="font" type="font/woff2" crossorigin>
+  ${['base',...styles,...(english()?['english']:[])].map(s=>`<link rel="stylesheet" href="assets/${s}.css">`).join('\n  ')}
+  ${['language',...resources].map(s=>`<script src="assets/${s}.js" defer></script>`).join('\n  ')}
 </head>
 <body class="page-${area}${period?' room room-'+period.theme:''}" id="top" data-rooms="${periods.map(p=>p.id).join(' ')}" ${period?`data-period="${period.id}" style="${themeStyle(period)}"`:''}>
-  ${workspace?'':header(area,volume)}
+  ${workspace?'':header(area,volume,file)}
   <main id="main">${body}</main>
   ${workspace?'':footer()+overlays()}
-  <noscript><p>作品和导览可直接阅读。使用搜索、笔记、放大与实验，请开启浏览器的 JavaScript。</p></noscript>
+  <noscript><p>${say("作品和导览可直接阅读。使用搜索、笔记、放大与实验，请开启浏览器的 JavaScript。","You can read the guide and see the works here. Enable JavaScript to search, write notes, zoom in and try experiments.")}</p></noscript>
 </body>
 </html>`
 }
 
 export function sectionTitle(title,en,level=2){
+  if(english())return `<h${level} class="section-title">${title}</h${level}>`
   return `<h${level} class="section-title">${title} <span lang="en">${en}</span></h${level}>`
 }
 
 export function progress(volume) {
+  const {periods}=edition()
   const first=volume?.first||1, last=volume?.last||periods.length
-  const label=volume?volumeName(volume):'全馆巡礼'
-  return `<a class="progress" href="journal.html${volume?'#volume-'+volume.id:''}" data-first="${first}" data-last="${last}" title="在巡礼手册中查看${label}进度">
-    <span>${label}</span><progress aria-label="${label}进度" value="0" max="${last-first+1}"></progress>
-    <span class="tally"><b data-count>0</b> / ${last-first+1} 厅</span>
+  const label=volume?volumeName(volume):say('全馆巡礼','Your journey')
+  return `<a class="progress" href="journal.html${volume?'#volume-'+volume.id:''}" data-first="${first}" data-last="${last}" title="${say('在巡礼手册中查看'+label+'进度','View progress in your journal')}">
+    <span>${label}</span><progress aria-label="${label+say('进度',' progress')}" value="0" max="${last-first+1}"></progress>
+    <span class="tally"><b data-count>0</b> / ${last-first+1} ${say('厅','galleries')}</span>
   </a>`
 }
 
 export function volumeNav(area,volume){
-  return `<nav class="wrap volumes" aria-label="选择巡礼分卷">${volumes.map(v=>
+  const {volumes}=edition()
+  return `<nav class="wrap volumes" aria-label="${say("选择巡礼分卷","Choose a volume")}">${volumes.map(v=>
     `<a href="${volumePath(area,v)}" ${v===volume?'aria-current="page"':''}><i>${v.numeral}</i><span>${v.name}</span></a>`
   ).join('')}</nav>`
 }
 
-export function fullButton(type,id,name,label='放大查看'){
+export function fullButton(type,id,name,label=say("放大查看","Enlarge")){
   return `<button type="button" class="expand" aria-label="${esc(label+' · '+name)}" data-full="assets/${type}/${id}.webp" data-title="${esc(name)}">${icon('expand',20)}<span>${label}</span></button>`
 }
 
-export function traceLink(type,id,from='room',text='描摹') {
+export function traceLink(type,id,from='room',text=say("描摹","Trace")) {
   return `<a class="plain draw-link" href="trace.html?from=${from}#${type}-${id}">${icon('nib',17)}${text}</a>`
 }
 
 export function swatches(palette) {
-  return `<ul class="swatches" aria-label="造型配色">${palette.map(([hex,name])=>`<li><i style="--swatch:${hex}" title="${hex}"></i>${name}</li>`).join('')}</ul>`
+  return `<ul class="swatches" aria-label="${say("造型配色","Portrait palette")}">${palette.map(([hex,name])=>`<li><i style="--swatch:${hex}" title="${hex}"></i>${name}</li>`).join('')}</ul>`
 }
 
 export function roomMark(p) {

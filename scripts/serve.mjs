@@ -20,15 +20,20 @@ export function createMuseumServer() {
       return
     }
     try {
-      const path = new URL(req.url, 'http://localhost').pathname
-      const name = path==='/'?'index.html':decodeURIComponent(path.slice(1))
+      const {pathname:path,search}=new URL(req.url,'http://localhost')
+      if(path==='/en'){
+        res.writeHead(308,{Location:'/en/'+search}).end()
+        return
+      }
+      const name = path==='/'?'index.html':path==='/en/'?'en/index.html':decodeURIComponent(path.slice(1))
       if(!/^(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+(?:\.webp)?\.[a-z0-9]+$/.test(name) || !types[extname(name)]) throw Error()
       const file=await readFile(join(output,name))
       res.writeHead(200,{'Content-Type':types[extname(name)],'Content-Length':file.length})
       res.end(req.method==='HEAD'?undefined:file)
     } catch {
       res.writeHead(404,{'Content-Type':'text/html; charset=utf-8'})
-      res.end('<html lang="zh-CN"><title>页面未找到</title><p>没有找到这个展页。<a href="/">返回博物馆入口</a></p></html>')
+      if(req.url.startsWith('/en/'))res.end('<html lang="en"><title>Page not found</title><p>This page is missing. <a href="/en/">Return to the museum</a></p></html>')
+      else res.end('<html lang="zh-CN"><title>页面未找到</title><p>没有找到这个展页。<a href="/">返回博物馆入口</a></p></html>')
     }
   })
 }

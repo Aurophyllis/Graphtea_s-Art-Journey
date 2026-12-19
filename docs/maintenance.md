@@ -5,9 +5,11 @@
 [博物馆入口](https://aurophyllis.github.io/Graphtea_s-Art-Journey/)位于 GitHub Pages 项目子目录。源码保存在 `main`，线上发布使用 `gh-pages` 分支根目录。两者分别更新，单独推送 `main` 不会改变在线展厅。
 
 1. 从准备发布的源码提交做一次干净检出，执行 `npm test`。测试会生成并检查 `dist/`。
-2. 取出最新 `gh-pages` 到独立的工作目录。用本次 `dist/` 中的文件替换上一版网站，保留分支的 `.git` 和根目录的空文件 `.nojekyll`。检查 `index.html` 与 `assets/` 直接位于发布根目录，移除已下架的旧资源。避免把源文件、原始参考资料或本地缓存加入发布分支。
+2. 取出最新 `gh-pages` 到独立的工作目录。用本次 `dist/` 中的文件替换上一版网站，保留分支的 `.git` 和根目录的空文件 `.nojekyll`。检查 `index.html`、`en/` 与 `assets/` 直接位于发布根目录，移除已下架的旧资源。避免把源文件、原始参考资料或本地缓存加入发布分支。
 3. 检查差异并提交，提交说明中记录对应的源码版本。正常推送到 `gh-pages` 后，在[发布记录](https://github.com/Aurophyllis/Graphtea_s-Art-Journey/actions)里确认部署成功。需要回退时，在发布分支用 `git revert` 还原有问题的发布提交。
 4. 匿名打开入口，检查[第二卷](https://aurophyllis.github.io/Graphtea_s-Art-Journey/gallery-v2.html)、[跨卷年代对照](https://aurophyllis.github.io/Graphtea_s-Art-Journey/timeline-v3.html#parallel-time)、[作品并看](https://aurophyllis.github.io/Graphtea_s-Art-Journey/compare.html?left=aic20684&right=met55433)、画作细节和[纹样画纸](https://aurophyllis.github.io/Graphtea_s-Art-Journey/trace.html#detail-palmettes)。图像、脚本、字体与页内跳转都应沿用项目子路径。在线版与本机版的浏览器存储各自独立。
+
+5. 检查[英文入口](https://aurophyllis.github.io/Graphtea_s-Art-Journey/en/)和[英文画室](https://aurophyllis.github.io/Graphtea_s-Art-Journey/en/trace.html?from=room&lines=1#art-aic81545)。确认两种语言能相互跳转，主图、缩略图、辅助线和字体都从同一份 `assets/` 加载。选择语言后，回到不带查询或片段的根入口检查是否记住选择。
 
 ## 在本机预览
 
@@ -17,6 +19,16 @@
 - `npm run dev` 监听已导入的脚本模块。修改 JSON、CSS、浏览器端 JavaScript 或图像后，重新运行 `npm run build` 并刷新浏览器。
 - 本机服务仅监听回环地址。发布静态版时应整体复制 `dist/` 的内容，保持相对路径。替换或移除文件后，建议从干净检出重新构建，避免旧文件留在输出目录。
 - 馆内浏览与画画均可断网使用。已打开网页后也请保持本机服务运行，馆外的机构记录和延伸阅读需要访问相应网站。
+
+## 中英双语
+
+[中文入口](http://127.0.0.1:4174/index.html)与[英文入口](http://127.0.0.1:4174/en/)共用一套内容、图像和交互代码。两种语言的正文都在构建时生成，关闭脚本后仍能读展厅、跟随链接切换语言。中文的旧路径继续有效。英文路径在同名文件前加 `en/`，页内链接与查询参数沿用原来的编号。外部机构网页和史料引用保留来源语言。
+
+1. 在 [src/content](../src/content/) 修改中文正文、题目或展品时，同步维护 [src/en](../src/en/) 的 UTF-8 词表。键为完整中文字符串，值为英文。标点和空格要一致。单厅内容放在对应编号的 JSON 文件中，如 [第 15 厅](../src/en/15.json)。跨厅复用的文字只需定义一次。若同一句话在不同语境需要不同译法，可将有歧义的原句写得更具体。
+2. 共同的分卷与机构名称见 [museum.json](../src/en/museum.json)，分期见 [atlas.json](../src/en/atlas.json)，并看问题见 [pairs.json](../src/en/pairs.json)。[locale.mjs](../src/locale.mjs) 核对缺译、空译和重复键，按语言转换正文。保留原始的归属和年代限定词。对人名、作品标题及音译，优先参照 [馆藏原题](../src/content/collections.json)。
+3. 页面模板和浏览器内生成的按钮、状态、读屏提示用 `say(中文, 英文)` 提供两种文字。需要图像路径时留意英语版相对目录。浏览器新建的图像使用 `assetBase`，模板中的静态路径由构建脚本统一调整。馆内搜索与画室选图都会索引两种语言。索引中的另一种语言供检索，搜索结果显示所在页面的语言。
+4. [language.js](../assets/language.js) 只在使用切换链接或 `?lang=en`、`?lang=zh` 时写入 `graphtea.language.v1`。裸入口 `/` 读取偏好，明确分享的 `index.html`、`en/` 和各展厅路径按地址显示。切换前通过 `language.onSwitch` 暂存界面选项，在相同标签页读取一次。页内操作的状态与参观者持久记录分开，手记不翻译，线稿不另建副本。
+5. 重新运行 `npm test` 检查 52 对静态页、两份搜索目录、标记坐标、题目与画纸编号。`npm run test:languages` 还会在浏览器里切换语言、跨语言搜索、导出手记与恢复线稿。`npm run test:ui` 会走完两种语言的全部展厅。检查长标题、选择器、窄屏换行时可用 `node tests/languages.mjs --shots`。
 
 ## 内容与页面
 
@@ -74,11 +86,12 @@ npm run build
 
 ## 验收
 
-`npm test` 无需安装依赖。它重新构建 52 页，逐项检查分期关系、展品、题材、练习取景、图源和站内链接。要在本机 Chrome 或 Edge 中检查交互，请先 `npm ci`。自动检查使用独立浏览器上下文和临时地址。
+`npm test` 无需安装依赖。它重新构建 104 页，逐项检查分期关系、展品、题材、练习取景、图源和站内链接。要在本机 Chrome 或 Edge 中检查交互，请先 `npm ci`。自动检查使用独立浏览器上下文和临时地址。
 
 | 命令 | 检查范围 |
 | --- | --- |
 | `npm run test:ui` | 导航与搜索、36 厅、作品放大、实验、衣橱、手册、画室与响应式布局 |
+| `npm run test:languages` | 中英切换、原文笔记、跨语言搜索、练习恢复、双语静态阅读与底图提示 |
 | `npm run test:volumes` | 四卷分流、旧记录、六个时段、26 组并看、换画与返回、分卷筛选、触摸及鼠标拖动 |
 | `npm run test:trace` | 数位笔模拟、鼠标与触摸、画纸取景、对临、独立草稿、存储受阻、双窗口冲突、导出 PNG |
 | `npm run test:access` | axe-core 扫描桌面和移动布局下的页面及弹窗，范围为 WCAG 2.0 / 2.1 A 与 AA 自动化规则 |

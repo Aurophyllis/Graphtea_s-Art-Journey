@@ -96,7 +96,7 @@ const Atelier = (() => {
     if(!images.has(id)){
       const img=new Image()
       img.onload=()=>block.dispatchEvent(new Event('repaint'))
-      img.src='assets/art/'+id+'.webp'
+      img.src=assetBase+'assets/art/'+id+'.webp'
       images.set(id,img)
     }
     const im=images.get(id)
@@ -156,6 +156,15 @@ const Atelier = (() => {
     const options=all('[data-choice]',block)
     const ranges=all('input[type=range]',block)
     let choice=0,pending=0
+    const prior=language.state.labs?.[room]
+    if(prior){
+      if(options[prior.choice])choice=prior.choice
+      ranges.forEach((r,n)=>r.value=prior.values[n]??r.defaultValue)
+    }
+    language.onSwitch(data=>{
+      data.labs??={...language.state.labs}
+      data.labs[room]={values:ranges.map(r=>r.value),choice,lines:tools.get(block)?.lines}
+    })
     function draw(){
       pending=0
       canvas.style.filter=''
@@ -172,7 +181,9 @@ const Atelier = (() => {
     function update(mark=true){
       options.forEach((btn,i)=>btn.setAttribute('aria-pressed',i===choice))
       ranges.forEach(el=>{
-        const label=el.value+el.dataset.unit
+        const unit=el.dataset.unit
+        const singular=unit===' passes'?' pass':unit.replace(/s$/,'')
+        const label=el.value+(isEnglish&&el.valueAsNumber===1?singular:unit)
         el.previousElementSibling.textContent=label
         el.setAttribute('aria-valuetext',label)
       })

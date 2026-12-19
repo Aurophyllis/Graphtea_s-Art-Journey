@@ -48,7 +48,9 @@
       frame.style.height=b+'px'
       frame.style.transform=`translate(${(w-a)/2+x}px,${(h-b)/2+y}px)`
     }
-    $('#zoom-level').textContent=Math.round(zoom*100)+'%'
+    const level=$('#zoom-level')
+    level.textContent=Math.round(zoom*100)+'%'
+    level.setAttribute('aria-label',level.textContent+say('，还原为 100%',', reset to 100%'))
     $('#smaller').disabled=zoom<=.5
     $('#larger').disabled=zoom>=8
   }
@@ -78,9 +80,9 @@
     opacity.nextElementSibling.textContent=show?opacity.value+'%':'0%'
     const button=$('#reference')
     button.setAttribute('aria-pressed',show)
-    button.title=show?'隐藏底图（V）':'显示底图（V）'
+    button.title=show?say("隐藏底图（V）","Hide reference (V)"):say("显示底图（V）","Show reference (V)")
     button.setAttribute('aria-label',button.title)
-    button.querySelector('span').textContent=show?'隐藏底图':'显示底图'
+    button.querySelector('span').textContent=show?say("隐藏底图","Hide reference"):say("显示底图","Show reference")
   }
   function toggleReference(){
     if(!show && opacity.valueAsNumber===0)opacity.value=paired?100:38
@@ -95,9 +97,9 @@
     if(!plate)return
     lines=plate.content.firstElementChild.cloneNode(true)
     original.after(lines)
-    guides.title=plate.dataset.title+'（G）'
-    guides.setAttribute('aria-label','辅助线 · '+guides.title)
-    hint.textContent='按 G 显示辅助线。'+plate.dataset.caption
+    guides.title=plate.dataset.title+say("（G）"," (G)")
+    guides.setAttribute('aria-label',say("辅助线 · ","Guides · ")+guides.title)
+    hint.textContent=say("按 G 显示辅助线。","Press G for guides. ")+plate.dataset.caption
     if(params.get('lines')==='1'&&key===entryKey)guides.setAttribute('aria-pressed','true')
   }
   guides.onclick=()=>{
@@ -117,14 +119,14 @@
     else sheet.prepend(original)
     if(lines)original.after(lines)
     pair.setAttribute('aria-pressed',paired)
-    pair.title=paired?'退出对临，叠回底图（C）':'对临 · 分开参考图与画纸（C）'
+    pair.title=paired?say("退出对临，叠回底图（C）","Overlay the reference again (C)"):say("对临 · 分开参考图与画纸（C）","Draw beside the reference (C)")
     pair.setAttribute('aria-label',pair.title)
     opacity.value=paired?levels.separate||100:levels.overlay||38
     setReference(true)
     layout()
     tip.hidden=true
-    if(paired)notify(boards.classList.contains('stacked')?'在下方画纸起稿，拖动上图可同步移动。':'在右侧画纸起稿，拖动左图可同步移动。')
-    else notify('已叠回底图。')
+    if(paired)notify(boards.classList.contains('stacked')?say("在下方画纸起稿，拖动上图可同步移动。","Draw below. Drag the upper image to move both."):say("在右侧画纸起稿，拖动左图可同步移动。","Draw on the right. Drag the left image to move both."))
+    else notify(say("已叠回底图。","Reference overlaid."))
   }
   width.addEventListener('input',()=>{
     widths[brush]=width.valueAsNumber
@@ -164,17 +166,23 @@
     refresh()
     buttons()
   }
-  async function save(){
+  const writing=new Set()
+  function save(){
+    const writingNow=writeDrawing()
+    writing.add(writingNow)
+    writingNow.finally(()=>writing.delete(writingNow))
+  }
+  async function writeDrawing(){
     const rev=++revisions, key=model.key
     const lines=strokes()
     const entry=lines.length?{v:1,width:canvas.width,height:canvas.height,strokes:lines,modified:Date.now()}:null
-    saved.textContent='保存中…'
+    saved.textContent=say("保存中…","Saving…")
     try {
       await Sketchbook.save(key,entry)
-      if(key===model.key&&rev===revisions)saved.textContent=entry?'已保存到本机':'已清空'
+      if(key===model.key&&rev===revisions)saved.textContent=entry?say("已保存到本机","Saved locally"):say("已清空","Cleared")
     }catch(error){
-      if(model.key===key&&rev===revisions)saved.textContent='未保存，请导出'
-      notify(error.name==='ConflictError'?'另一页改过这张线稿。请先导出本页，刷新后查看另一个版本。':'浏览器无法保存这份练习。离开前请导出线稿。')
+      if(model.key===key&&rev===revisions)saved.textContent=say("未保存，请导出","Unsaved · Export")
+      notify(error.name==='ConflictError'?say("另一页改过这张线稿。请先导出本页，刷新后查看另一个版本。","Another tab changed this drawing. Export this copy, then reload for the other version."):say("浏览器无法保存这份练习。离开前请导出线稿。","Your browser could not save. Export this drawing before leaving."))
     }
   }
   function change(undo){
@@ -234,10 +242,10 @@
       penNear=performance.now()+650
       if(e.buttons){
         pressure.classList.add('in-contact')
-        pressure.textContent='数位笔 · 压力 '+Math.round(e.pressure*100)+'%'
+        pressure.textContent=say("数位笔 · 压力 ","Pen · Pressure ")+Math.round(e.pressure*100)+'%'
       }
     }else if(e.buttons){
-      pressure.textContent=e.pointerType==='mouse'?'鼠标 · 等宽':'触控 · 等宽'
+      pressure.textContent=e.pointerType==='mouse'?say("鼠标 · 等宽","Mouse · Fixed width"):say("触控 · 等宽","Touch · Fixed width")
     }
     tip.hidden=e.pointerType==='touch'||space||tool==='pan'||!!drag
     if(tip.hidden)return
@@ -378,11 +386,11 @@
     const studio=model.kind==='art'?'atelier.html#lab-'+model.id:'atelier.html'
     const duoWorks=[params.get('left'),params.get('right')]
     const returnPair=from==='compare'&&duoWorks.every(id=>templates.some(t=>t.kind==='art'&&t.source===id))
-    const [href,name]=returnPair?['compare.html?left='+duoWorks[0]+'&right='+duoWorks[1],'作品并看']:
-      from==='journal'?['journal.html#drawings','巡礼手册']:from==='atelier'||model.kind==='sketch'?[studio,'艺术工坊']:
-      from==='wardrobe'&&!model.source?[wardrobe,'时代衣橱']:[originalPlace,'展厅']
+    const [href,name]=returnPair?['compare.html?left='+duoWorks[0]+'&right='+duoWorks[1],say("作品并看","comparison")]:
+      from==='journal'?['journal.html#drawings',say("巡礼手册","journal")]:from==='atelier'||model.kind==='sketch'?[studio,say("艺术工坊","studio")]:
+      from==='wardrobe'&&!model.source?[wardrobe,say("时代衣橱","wardrobe")]:[originalPlace,say("展厅","gallery")]
     back.href=href
-    back.title='返回'+name
+    back.title=say("返回","Back to ")+name
     back.setAttribute('aria-label',back.title)
     $('#trace-credit').href='sources.html#'+(model.source?'source-'+model.source:'guide-images')
   }
@@ -394,7 +402,7 @@
     for(const t of options){
       const link=document.createElement('a')
       link.href='#'+t.key
-      link.textContent=(t.crop?'练局部 · ':'练全图 · ')+t.title
+      link.textContent=(t.crop?say("练局部 · ","Detail · "):say("练全图 · ","Whole image · "))+t.title
       link.onclick=()=>$('#how').close()
       list.append(link)
     }
@@ -406,13 +414,13 @@
     finishStroke(true)
     ready=false;model=next;history=[];future=[];buttons()
     $('#choose span').textContent=next.title
-    $('#exercise-title').textContent=next.title+' · 起笔提示'
+    $('#exercise-title').textContent=next.title+say(" · 起笔提示"," · Getting started")
     $('#exercise').textContent=next.hint
     $('#subject-info').hidden=!next.context
     $('#subject-info').textContent=next.context||''
     related()
-    $('#choose').title=next.era+' · '+next.title+'（切换底图）'
-    document.title=next.title+' · 描摹室 · Graphtea 的艺术史巡礼'
+    $('#choose').title=next.era+' · '+next.title+say("（切换底图）"," (change reference)")
+    document.title=next.title+say(" · 描摹室 · Graphtea 的艺术史巡礼"," · Drawing room · Graphtea’s Art Journey")
     backLink()
     saved.textContent=''
     clearTimeout(warningTimer)
@@ -429,7 +437,7 @@
     catch{
       if(sequence===token){
         boards.removeAttribute('aria-busy')
-        notify('这张底图无法打开，请切换底图。')
+        notify(say("这张底图无法打开，请切换底图。","Unable to open this image. Try another reference."))
       }
       return
     }
@@ -443,23 +451,40 @@
     canvas.width=paper.width=valid?draft.width:Math.round(a*scale)
     canvas.height=paper.height=valid?draft.height:Math.round(b*scale)
     history=valid?draft.strokes.slice():[]
-    saved.textContent=Sketchbook.pending(next.key)?'尚未写入本机':draft===false?'保存不可用，请导出':valid?'已恢复本机练习':''
+    saved.textContent=Sketchbook.pending(next.key)?say("尚未写入本机","Not yet saved"):draft===false?say("保存不可用，请导出","Cannot save · Export"):valid?say("已恢复本机练习","Draft restored"):''
     ready=true
     setReference(true)
     boards.removeAttribute('aria-busy')
     sheet.hidden=stand.hidden=false
     center()
+    const restore=language.state.paper
+    if(restore?.key===model.key){
+      delete language.state.paper
+      if(restore.paired!==paired)pairView()
+      widths.pen=restore.pen
+      widths.eraser=restore.eraser
+      mode(restore.brush)
+      if(restore.pan)mode('pan')
+      opacity.value=restore.opacity
+      if(lines)guides.setAttribute('aria-pressed',restore.guides)
+      setReference(restore.show)
+      zoom=restore.zoom;x=restore.x;y=restore.y
+      layout()
+    }
     replay()
   }
 
-  const kindLabels={art:'馆藏',story:'旅行造型',study:'画法研究',sketch:'铅笔肖像'}
-  const subjectWords={pattern:'花纹 纹饰 图案 装饰 花边 代表性花纹',architecture:'建筑物 建筑画',painting:'绘画',object:'器物 陶瓷 工艺',photo:'照片 摄影'}
+  const kindLabels={art:say("馆藏","Collection"),story:say("旅行造型","Travel portrait"),study:say("画法研究","Style study"),sketch:say("铅笔肖像","Pencil portrait")}
+  const subjectWords={pattern:'pattern ornament motif border 花纹 纹饰 图案 装饰 花边 代表性花纹',architecture:'architecture building 建筑物 建筑画',painting:'painting art 绘画',object:'object ceramics craft 器物 陶瓷 工艺',photo:'photo photography 照片 摄影'}
+  const names=templates.map(t=>searchText([
+    window.referenceNames?.[t.key]||[t.title,t.artist,t.era,t.volumeName,t.reference,t.label].join(' '),
+    t.id,kindLabels[t.kind],subjectWords[t.subject]
+  ].join(' ')))
   function showList(){
     const kind=$('#model-kind').value,era=$('#model-era').value
-    const q=$('#model-search').value.toLowerCase().trim()
-    const models=templates.filter(t=>(!era||era===t.id||era===t.volume)&&(!kind||(kind==='draft'?draftKeys.has(t.key):kind===t.kind||kind===t.subject))&&
-      [t.title,t.artist,t.era,t.id,t.volumeName,t.reference,t.label,kindLabels[t.kind],subjectWords[t.subject]].join(' ').toLowerCase().includes(q))
-    $('#model-count').textContent=models.length?'共 '+models.length+' 张':'未找到匹配的底图。可以换个筛选条件。'
+    const q=searchText($('#model-search').value)
+    const models=templates.filter((t,i)=>(!era||era===t.id||era===t.volume)&&(!kind||(kind==='draft'?draftKeys.has(t.key):kind===t.kind||kind===t.subject))&&names[i].includes(q))
+    $('#model-count').textContent=models.length?say("共 ","References · ")+models.length+say(' 张',''):say("未找到匹配的底图。可以换个筛选条件。","No matches. Try another filter.")
     $('#clear-filter').hidden=!(kind||era||q)
     for(const tab of all('[data-subject]'))tab.setAttribute('aria-pressed',tab.dataset.subject===kind)
     results.replaceChildren()
@@ -479,7 +504,7 @@
       preview.append(frame)
       name.className='model-name'
       name.textContent=t.title
-      small.textContent=(draftKeys.has(t.key)?'已画 · ':'')+t.era+' · '+(t.label||kindLabels[t.kind])
+      small.textContent=(draftKeys.has(t.key)?say("已画 · ","Drawn · "):'')+t.era+' · '+(t.label||kindLabels[t.kind])
       button.append(preview,name,small)
       button.onclick=()=>{
         picker.close()
@@ -521,10 +546,10 @@
     dest.drawImage(paper,0,0)
     const title=model.title
     file.toBlob(blob=>{
-      if(!blob){notify('未能生成图片，请重试。');return}
+      if(!blob){notify(say("未能生成图片，请重试。","Could not export the image. Please try again."));return}
       const link=document.createElement('a')
       link.href=URL.createObjectURL(blob)
-      link.download=title+'-线稿-'+(white?'白纸':'透明')+'.png'
+      link.download=title+say("-线稿-","-drawing-")+(white?say("白纸","paper"):say("透明","transparent"))+'.png'
       link.click()
       setTimeout(()=>URL.revokeObjectURL(link.href),30000)
     },'image/png')
@@ -534,6 +559,14 @@
   $('#white').onclick=()=>output(true)
   mode('pen')
   const entryKey=location.hash.slice(1)
+  language.onSwitch(async data=>{
+    if(!ready)return
+    finishStroke(true)
+    await Promise.all(writing)
+    if(Sketchbook.pending(model.key)&&!confirm(say('当前线稿还没保存。切换语言可能丢失笔迹。仍要切换吗？','This sketch is not saved. Switching languages may lose strokes. Switch anyway?')))return false
+    data.paper={key:model.key,paired,pen:widths.pen,eraser:widths.eraser,brush,pan:tool==='pan',opacity:opacity.value,
+      guides:guides.getAttribute('aria-pressed')==='true',show,zoom,x,y}
+  })
   window.addEventListener('hashchange',choose)
   choose()
   if(params.has('pick')||params.has('era')){

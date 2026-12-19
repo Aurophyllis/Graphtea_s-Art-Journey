@@ -35,6 +35,12 @@
     $('#lab-empty').hidden=links.some(a=>!a.hidden)
   }
   field.onchange=volume.onchange=filter
+  if(volume.options[language.state.volume])volume.selectedIndex=language.state.volume
+  if(field.options[language.state.field])field.selectedIndex=language.state.field
+  language.onSwitch(data=>{
+    data.field=field.selectedIndex
+    data.volume=volume.selectedIndex
+  })
   $('#all-labs').onclick=()=>{volume.value='';field.value='';filter();volume.focus()}
   filter()
   select.onchange=()=>change(select.value)

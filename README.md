@@ -2,7 +2,7 @@
 
 **与龙娘一起，穿越人类的审美长河。**
 
-[进入在线博物馆](https://aurophyllis.github.io/Graphtea_s-Art-Journey/)　·　[探索时间长河](https://aurophyllis.github.io/Graphtea_s-Art-Journey/timeline.html)　·　[去画室练一笔](https://aurophyllis.github.io/Graphtea_s-Art-Journey/trace.html?from=atelier#guide-atelier)
+[进入在线博物馆](https://aurophyllis.github.io/Graphtea_s-Art-Journey/)　·　[Visit in English](https://aurophyllis.github.io/Graphtea_s-Art-Journey/en/)　·　[探索时间长河](https://aurophyllis.github.io/Graphtea_s-Art-Journey/timeline.html)　·　[去画室练一笔](https://aurophyllis.github.io/Graphtea_s-Art-Journey/trace.html?from=atelier#guide-atelier)
 
 ![云上画廊里，白龙娘打开画册。下方是四卷入口与精选展厅。](docs/preview.jpg)
 
@@ -11,6 +11,16 @@
 在巴黎，试着从石路的反光里看出一场雨。再去江户，你会看到雨丝一笔笔斜穿木桥。[把两幅雨景放在一起](https://aurophyllis.github.io/Graphtea_s-Art-Journey/compare.html?left=aic20684&right=met55433)，看看你先注意到哪一处。
 
 Graphtea 带你走四条可以随时换乘的路线。展厅编号只标参观次序，各地的艺术会在同一时期并行。分期和年代取教学近似值。每卷都从具体作品出发，鼓励读者在史料和自己的观察之间来回核对。
+
+每页顶部都可点 **EN** 或 **中文**，包括描摹室。两种语言共用同一浏览器、同一站点下的收藏、手记、答题记录、进度和线稿。手记保留原文。可在两种界面用中文或英文检索作品、作者与底图。切换时保留当前页面、作品和练习。再次从博物馆入口进入时会记住你的选择。分享时可直接复制[中文页](https://aurophyllis.github.io/Graphtea_s-Art-Journey/index.html)或[英文页](https://aurophyllis.github.io/Graphtea_s-Art-Journey/en/index.html)的地址。
+
+## Explore in English
+
+What makes you stop in front of a work? Follow Graphtea through [36 galleries in four volumes](https://aurophyllis.github.io/Graphtea_s-Art-Journey/en/gallery-all.html). Start by [comparing rain in Paris and Edo](https://aurophyllis.github.io/Graphtea_s-Art-Journey/en/compare.html?left=aic20684&right=met55433), [unrolling a Song landscape](https://aurophyllis.github.io/Graphtea_s-Art-Journey/en/gallery-23.html#lab) or [drawing from a print, a building or a pattern](https://aurophyllis.github.io/Graphtea_s-Art-Journey/en/trace.html?from=atelier&pick=pattern#detail-palmettes). Explore the [timeline](https://aurophyllis.github.io/Graphtea_s-Art-Journey/en/timeline.html), [studio](https://aurophyllis.github.io/Graphtea_s-Art-Journey/en/atelier.html), [wardrobe](https://aurophyllis.github.io/Graphtea_s-Art-Journey/en/wardrobe.html#compare-15-16) and [collection records](https://aurophyllis.github.io/Graphtea_s-Art-Journey/en/sources.html).
+
+Choose **EN** or **中文** at the top of any page. Search in either language. The [journal](https://aurophyllis.github.io/Graphtea_s-Art-Journey/en/journal.html) keeps your notes, favourites and sketches in this browser across both languages. It leaves your writing as you wrote it. Export important notes as TXT and drawings as PNG before clearing site data. The public and local sites have separate storage.
+
+To run locally with Node.js 20 or later, use `npm start` and open the [English entrance](http://127.0.0.1:4174/en/). No sign-in or dependency installation is needed to visit. Images, typefaces and the pressure-sensitive pen work locally. External museum records require a connection.
 
 ## 在本机打开博物馆
 
@@ -78,7 +88,7 @@ npm run build
 npm test
 ```
 
-构建生成 `dist/` 下的 52 个静态页面及本地图像、字体和脚本。可用任意常规静态服务器托管整个目录。`npm test` 核对分期、展品、图像来源、实验参数、练习和站内链接。
+构建生成 104 个静态页面，中文 52 页在 `dist/`，英文 52 页在 `dist/en/`，共用 `dist/assets/` 下的图像、字体和脚本。可用任意常规静态服务器托管整个目录。`npm test` 核对分期、展品、图像来源、实验参数、练习、站内链接和两种语言的内容对应关系。
 
 要运行交互测试，先安装开发依赖并在本机准备 Chrome 或 Edge。
 
@@ -88,10 +98,11 @@ npm run test:ui
 npm run test:access
 ```
 
-只验证分卷、并看、跨卷跳转和新手势可运行 `npm run test:volumes`。只验证描摹可运行 `npm run test:trace`。测试使用临时浏览器和临时端口，不读取个人参观记录。浏览器测试中的笔压来自模拟输入，实物数位板仍取决于设备和驱动。
+验证语言切换和两种语言共用的参观记录可运行 `npm run test:languages`。只验证分卷、并看、跨卷跳转和手势可运行 `npm run test:volumes`。只验证描摹可运行 `npm run test:trace`。测试使用临时浏览器和临时端口，不读取个人参观记录。浏览器测试中的笔压来自模拟输入，实物数位板仍取决于设备和驱动。
 
 | 想改动的内容 | 从这里开始 |
 | --- | --- |
+| 中英文内容与切换 | [英文词表](src/en/) · [构建时翻译](src/locale.mjs) · [浏览器语言切换](assets/language.js) |
 | 分卷与跨卷比较 | [分卷索引](src/content/volumes.mjs) · [并看主题](src/content/dialogues.mjs) · [并看页](src/compare.mjs) |
 | 教学内容、分期、作品与造型 | [内容索引](src/content/index.mjs) · [时间路线](src/content/route.mjs) · [旅行造型](src/content/looks.mjs) |
 | 观察实验与辅助线 | [实验参数](src/content/experiments.mjs) · [观察辅助线](src/content/diagrams.mjs) |
