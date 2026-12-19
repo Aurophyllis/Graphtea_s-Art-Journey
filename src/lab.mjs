@@ -2,7 +2,7 @@ import { experiments } from './content/experiments.mjs'
 import { icon } from './icons.mjs'
 import { esc } from './layout.mjs'
 
-export const labScripts = id => ['lab', ...[['ancient',1,4],['middle',5,8],['early',9,12],['late',13,16]]
+export const labScripts = id => ['lab', ...[['ancient',1,4],['middle',5,8],['early',9,12],['late',13,16],['modern',17,22],['asia',23,29],['world',30,36]]
   .filter(([,start,end])=>!id||(+id>=start&&+id<=end)).map(([file])=>file)]
 
 export function lab(p, standalone=false) {

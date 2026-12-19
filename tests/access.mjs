@@ -24,17 +24,21 @@ await run(async({open,home})=>{
   }
   for(const width of [1440,390]){
     const page=await open(width)
-    const pages=['index','timeline','gallery','atelier','wardrobe','journal','sources','trace',...(width===1440?rooms.map(r=>r.id):['01','07','08','10','15','16']).map(id=>'gallery-'+id)]
+    const pages=['index','timeline','gallery','gallery-all','compare','timeline-v2','gallery-v2','timeline-v3','gallery-v3','timeline-v4','gallery-v4','atelier','wardrobe','journal','sources','trace',...rooms.map(r=>'gallery-'+r.id)]
     for(const name of pages){
       await page.goto(home+name+'.html')
       await page.addScriptTag({path:axe})
       await audit(page,name+width)
       const checks={
         'index':['[data-search]'],
+        'timeline-v3':['#parallel-time summary'],
+        'compare':['#gray','#observation summary','.comparison-panel [data-full]'],
         'trace':['#help','#choose'],
         'wardrobe':['#compare-looks','#first [data-full]'],
         'gallery-08':['[data-diagram]'],
-        'gallery-15':['[data-spot]:visible','[data-costume="study"]']
+        'gallery-15':['[data-spot]:visible','[data-costume="study"]'],
+        'gallery-23':['[data-diagram]','[data-choice="1"]'],
+        'gallery-30':['[data-costume="study"]']
       }
       if(name==='trace')await page.waitForSelector('#ink:visible')
       for(const selector of checks[name]||[]){

@@ -1,0 +1,43 @@
+.parallel{background:#f1ede5;padding-block:clamp(20px,2.5vw,46px)}
+.question-row,.pick-pair,.question-row label,.compare-select,.comparison-panel figcaption>div{display:flex;align-items:center;gap:12px}
+.question-row{gap:14px 32px;flex-wrap:wrap}
+.question-row label,.compare-select{font-size:.94rem;color:var(--ink-light)}
+.question-row select{max-width:64vw}
+#gray{margin-left:auto}
+#question{font:600 clamp(1.15rem,1.55vw,1.6rem)/1.8 var(--serif);color:var(--ink);margin:22px 0 20px;text-wrap:balance}
+.pick-pair{margin-bottom:16px}
+.compare-select{flex:1;min-width:0}
+.compare-select select{flex:1;min-width:0;text-overflow:ellipsis}
+#pair-display{display:grid;grid-template-columns:1fr 1fr;gap:3%;align-items:start}
+.comparison-panel{min-width:0}
+.compare-image{position:relative;background:#26242a;height:clamp(300px,46vh,570px)}
+.compare-image img{width:100%;height:100%;object-fit:contain}
+.compare-image button{position:absolute;bottom:9px;right:9px;padding:4px 12px;background:#211e29de;color:white;min-height:40px;border:1px solid #f3e1ba7a}
+.compare-image button:hover{background:var(--ink);color:white}
+.muted img{filter:grayscale(1)}
+.comparison-panel h2{font-size:clamp(1.15rem,1.45vw,1.5rem);margin-block:16px 6px;line-height:1.45;letter-spacing:.04em}
+.comparison-panel a:hover{text-decoration:underline}
+.comparison-panel figcaption p{font-size:.92rem;line-height:1.7;color:var(--ink-light)}
+.comparison-panel figcaption>div{flex-wrap:wrap;justify-content:space-between;border-top:1px solid #d5c9b6;margin-top:14px;padding-block:7px}
+.comparison-panel figcaption a{min-width:0}
+.comparison-panel figcaption .plain{font-size:.94rem}
+#observation{background:var(--paper);padding:12px 22px;margin-top:24px}
+#observation p{max-width:42em;padding:4px 0 12px}
+.comparison-note{color:var(--ink-light);font-size:.92rem;margin-block:26px 36px}
+@media(max-width:720px){
+  .question-row{gap:4px 20px}
+  .question-row label{width:100%}
+  .question-row select{flex:1;max-width:none;min-width:0}
+  .question-row .plain{font-size:.87rem}
+  #question{font-size:1.06rem;margin:12px 0 19px}
+  .pick-pair{gap:5px}
+  .compare-select{display:block}
+  .compare-select span,.compare-image button span{display:none}
+  .compare-select select{display:block;width:100%;font-size:.86rem;padding-inline:5px}
+  .compare-image{height:clamp(150px,55vw,300px)}
+  .compare-image button{padding:7px;min-width:38px;bottom:2px;right:2px}
+  .comparison-panel figcaption p,.comparison-panel figcaption .plain{font-size:.81rem}
+  .comparison-panel h2{font-size:1rem;letter-spacing:0}
+  .comparison-panel figcaption>div{gap:4px}
+  #observation{padding:6px 14px}
+}

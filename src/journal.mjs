@@ -3,16 +3,20 @@ import {rooms,works} from './content/index.mjs'
 import {page,sectionTitle,progress,route,painting,fullButton,traceLink,jsonData,esc} from './layout.mjs'
 import {models} from './drawing.mjs'
 import {heading} from './route.mjs'
+import {volumes,volumeName,volumeRooms} from './content/volumes.mjs'
 
 function ledger(){
   return `<section class="ledger">
     <div class="wrap">
-      <div class="section-row">${sectionTitle('第一卷 · 西方艺术史','Volume I')}
+      <div class="section-row">${sectionTitle('参观足迹','Visits')}
         <a class="filled" data-resume href="gallery-01.html">${icon('star',19)}<span>开启巡礼</span>${icon('arrow',18)}</a>
       </div>
-      <ol aria-label="各厅完成情况">${rooms.map(p=>`<li>
+      ${volumes.map(v=>`<section class="volume-ledger" id="volume-${v.id}">
+      <div><h3>${volumeName(v)}</h3>${progress(v)}</div>
+      <ol aria-label="${v.label}各厅完成情况">${volumeRooms(v,rooms).map(p=>`<li>
         <a href="${route(p.id)}" data-state="${p.id}" title="${p.name}"><span>${p.id}${icon('check',16)}</span>${p.name}<small data-status></small></a>
       </li>`).join('')}</ol>
+      </section>`).join('')}
       <p class="fine" id="report" role="status"></p>
     </div>
   </section>`

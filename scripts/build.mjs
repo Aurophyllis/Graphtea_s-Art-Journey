@@ -2,7 +2,8 @@ import { cp, mkdir, readFile, writeFile, readdir, unlink } from 'node:fs/promise
 import { createHash } from 'node:crypto'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { rooms } from '../src/content/index.mjs'
+import { rooms,workById } from '../src/content/index.mjs'
+import { dialogues,pairUrl } from '../src/content/dialogues.mjs'
 import { roomPage } from '../src/room.mjs'
 import { route, collection } from '../src/layout.mjs'
 import { homePage } from '../src/home.mjs'
@@ -14,6 +15,8 @@ import { atelierPage } from '../src/atelier.mjs'
 import { journalPage } from '../src/journal.mjs'
 import { sourcesPage } from '../src/sources.mjs'
 import { periods } from '../src/content/periods.mjs'
+import { volumes,volumePath,volumeFor,volumeName } from '../src/content/volumes.mjs'
+import {comparePage} from '../src/compare.mjs'
 import { experiments } from '../src/content/experiments.mjs'
 import { writeCredits } from './credits.mjs'
 
@@ -22,7 +25,8 @@ const root = resolve(dirname(script),'..')
 export const output = join(root,'dist')
 
 export function indexRows(){
-  const rows=periods.map(p=>[p.name,p.date+' · '+p.features,route(p.id),'assets/art/'+p.cover+'-sm.webp','展厅',[p.id,p.en,p.artists,p.title].join(' ')])
+  const rows=periods.map(p=>[p.name,p.date+' · '+p.features,route(p.id),'assets/art/'+p.cover+'-sm.webp','展厅',[p.id,p.en,p.artists,p.title,volumeName(volumeFor(p.id))].join(' ')])
+  for (const v of volumes) rows.push([volumeName(v),v.start+' · '+(v.last-v.first+1)+' 座展厅',volumePath('gallery',v),'assets/guide/'+rooms[v.first-1].id+'-story-sm.webp','分卷',v.words])
   for(const p of rooms) {
     for(const w of p.works){
       const raw=collection[w.id]
@@ -33,6 +37,8 @@ export function indexRows(){
     rows.push([p.look.name,p.name+' · 旅行造型','wardrobe.html#look-'+p.id,'assets/guide/'+p.id+'-story-sm.webp','造型','Graphtea 时代衣橱 龙娘'])
     rows.push([p.guide.name,p.name+' · 画法研究','wardrobe.html#look-'+p.id+'-study','assets/guide/'+p.id+'-sm.webp','造型','Graphtea 时代衣橱 龙娘'])
   }
+  rows.push(['作品并看','艺术展厅 · 并排细读两件作品','compare.html','assets/art/met55433-sm.webp','工具','并置 比较 对比 明暗 灰阶 跨卷 对照'])
+  for(const [a,b,title,question] of dialogues)rows.push([title,workById[a].name+' · '+workById[b].name,pairUrl(a,b),'assets/art/'+a+'-sm.webp','作品并看',question])
   rows.push(['描摹室','艺术工坊 · 黑笔、橡皮与本机草稿','trace.html?from=atelier#guide-atelier','assets/guide/atelier-sm.webp','工具','描红 临摹 画画 绘画 线稿 起稿 练习 压感 数位板 鼠标 黑笔 画笔 草稿 Graphtea 白龙娘的铅笔肖像'])
   const thumb=t=>t.src.replace('.webp','-sm.webp')
   for(const t of topics){
@@ -49,8 +55,12 @@ export function indexRows(){
 export async function build() {
   const pages = new Map(rooms.map(p=>[route(p.id),roomPage(p)]))
   pages.set('index.html',homePage())
-  pages.set('timeline.html',timelinePage())
-  pages.set('gallery.html',galleryPage())
+  for(const volume of volumes){
+    pages.set(volumePath('timeline',volume),timelinePage(volume))
+    pages.set(volumePath('gallery',volume),galleryPage(volume))
+  }
+  pages.set('gallery-all.html',galleryPage(null))
+  pages.set('compare.html',comparePage())
   pages.set('trace.html',tracePage())
   pages.set('wardrobe.html',wardrobePage())
   pages.set('atelier.html',atelierPage())
@@ -62,11 +72,16 @@ export async function build() {
   await writeFile(join(output,'assets/catalog.js'),'window.museumIndex='+JSON.stringify(indexRows())+'\n')
   // A new page must load its matching behavior even when the browser still
   // has the previous release's script cached. Leave image URLs unchanged.
-  const assetRef=/((?:src|href)=")(assets\/[\w./-]+\.(?:js|css))"/g
+  const hash=bytes=>createHash('sha256').update(bytes).digest('hex').slice(0,12)
+  const font='fonts/journey-serif.woff2'
+  const fontVersion=hash(await readFile(join(output,'assets',font)))
+  const base=join(output,'assets/base.css')
+  await writeFile(base,(await readFile(base,'utf8')).replace('url('+font+')','url('+font+'?v='+fontVersion+')'))
+  const assetRef=/((?:src|href)=")(assets\/[\w./-]+\.(?:js|css|woff2))"/g
   const files=new Set([...pages.values()].flatMap(html=>[...html.matchAll(assetRef)].map(m=>m[2])))
   const versions=new Map(await Promise.all([...files].map(async path=>{
     const bytes=await readFile(join(output,path))
-    return [path,createHash('sha256').update(bytes).digest('hex').slice(0,12)]
+    return [path,hash(bytes)]
   })))
   for (const file of await readdir(output)) {
     if (/^gallery-\d\d\.html$/.test(file) && !pages.has(file)) await unlink(join(output,file))

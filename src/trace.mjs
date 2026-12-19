@@ -3,6 +3,7 @@ import {rooms,works} from './content/index.mjs'
 import {models,topics} from './drawing.mjs'
 import {overlay} from './diagrams.mjs'
 import {icon} from './icons.mjs'
+import {volumes,volumeRooms,volumeName} from './content/volumes.mjs'
 
 export {models}
 
@@ -20,7 +21,7 @@ function chooser(){
     </div>
     <div class="model-controls">
       <select aria-label="筛选时期" id="model-era"><option value="">全部时期</option>
-        ${rooms.map(p=>`<option value="${p.id}">${p.id}　${p.name}</option>`).join('')}
+        ${volumes.map(v=>`<optgroup label="${volumeName(v)}"><option value="v${v.id}">${v.name} · 全卷</option>${volumeRooms(v,rooms).map(p=>`<option value="${p.id}">${p.id}　${p.name}</option>`).join('')}</optgroup>`).join('')}
       </select>
       <select aria-label="筛选底图种类" id="model-kind">
         <option value="">全部底图</option>

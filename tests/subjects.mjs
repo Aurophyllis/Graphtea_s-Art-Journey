@@ -68,6 +68,7 @@ async function explore(page,home){
     assert.equal(await $('#models-list').evaluate(e=>e.scrollWidth<=e.clientWidth),true)
     if(t.key==='architecture')await capture(page,'architecture')
   }
+  await $('[data-subject="pattern"]').click()
   await $('#model-era').selectOption('03')
   await count(2)
   await $('#model-search').fill('梅花')
@@ -75,7 +76,9 @@ async function explore(page,home){
   await $('#clear-filter').click()
   await count(items.length)
   await $('#model-search').fill('花纹')
-  await count(topics[2].count)
+  // Free text also finds the title of the porcelain flask 青花团花纹扁壶.
+  await count(topics[2].count+1)
+  assert(await $('#models-list [data-key="art-met42505"]').isVisible())
   await $('#models-list [data-key="detail-palmettes"]').click()
   await ready(page,'detail-palmettes')
   await noOverflow(page)

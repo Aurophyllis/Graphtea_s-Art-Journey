@@ -1,8 +1,8 @@
 {
   "name": "graphteas-art-journey",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "description": "Graphtea 的艺术史巡礼 · 第一卷 西方艺术史",
+  "description": "Graphtea 的艺术史巡礼 · 西方艺术史、现代艺术、亚洲艺术与世界诸地",
   "repository": "github:Aurophyllis/Graphtea_s-Art-Journey",
   "type": "module",
   "engines": {
@@ -14,7 +14,8 @@
     "build": "node scripts/build.mjs",
     "font": "node scripts/font.mjs",
     "test": "node --test tests/museum.test.mjs",
-    "test:ui": "node tests/visit.mjs && npm run test:trace",
+    "test:ui": "node tests/visit.mjs && npm run test:volumes && npm run test:trace",
+    "test:volumes": "node tests/volumes.mjs",
     "test:access": "node tests/access.mjs",
     "test:trace": "node tests/trace.mjs && node tests/subjects.mjs"
   },

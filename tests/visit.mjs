@@ -123,7 +123,7 @@ async function labCheck(page,p){
       return {diff:diff*52/(3*data.length),covered,settings:c.dataset.settings}
     })
   }
-  if(['14','16'].includes(p.id)){
+  if(['14','16','17','20','21','23','25','26','27','28','30','31','34','35'].includes(p.id)){
     await page.waitForFunction(id=>{
       const c=document.querySelector('.experiment[data-room="'+id+'"] canvas')
       const data=c.getContext('2d').getImageData(0,0,c.width,c.height).data
@@ -167,7 +167,7 @@ async function galleries(page,home){
     await go(page,home+'gallery-'+id+'.html')
     await $('.opening img').evaluate(el=>el.decode())
     assert((await $('h1').textContent()).includes(p.name))
-    if(['01','07','08','10','15','16'].includes(id))await capture(page,'room-'+id)
+    if(['01','07','08','10','15','16','17','22','23','24','25','26','27','28','30','33','36'].includes(id))await capture(page,'room-'+id)
     assert.equal(await $('.chapters a').count(),p.pairing?9:8)
     await attr($('.chapters a[href="#studies"]'),'href','#studies')
     if(id==='15')await capture(page,'context','#history')
@@ -205,7 +205,7 @@ async function galleries(page,home){
       await capture(page,'compare','#compare')
     }
     await labCheck(page,p)
-    if(['07','08','10','13','15','16'].includes(id))await capture(page,'lab-'+id,'#lab')
+    if(['07','08','10','13','15','16','18','21','23','27','29','32','36'].includes(id))await capture(page,'lab-'+id,'#lab')
     await $('[data-costume="study"]').click()
     await attr($('.couture .draw-link:visible'),'href','trace.html?from=room#guide-'+id)
     await $('[data-costume="story"]').click()
@@ -221,8 +221,10 @@ async function galleries(page,home){
     console.log('Gallery',p.id,p.name,'OK',page.viewportSize().width)
   }
   await go(page,home)
-  assert.equal(await $('[data-count]').textContent(),'16')
-  await attr($('[data-resume]'),'href','gallery-16.html')
+  assert.equal(await $('[data-count]').textContent(),String(rooms.length))
+  await attr($('[data-resume]'),'href','gallery-36.html')
+  await go(page,home+'journal.html')
+  assert.deepEqual(await $('.volume-ledger [data-count]').allTextContents(),['16','6','7','7'])
 }
 
 async function wardrobe(page,home){
@@ -296,7 +298,7 @@ async function wardrobe(page,home){
   await $('#return').click()
   await attr($('[data-costume="study"]'),'aria-pressed','true')
   await attr($('.couture .expand:visible'),'data-full','assets/guide/04.webp')
-  console.log('Wardrobe, 32 looks, comparisons and return links OK')
+  console.log('Wardrobe,',rooms.length*2,'looks, comparisons and return links OK')
 }
 
 async function studio(page,home){
@@ -310,8 +312,8 @@ async function studio(page,home){
   await $('#lab-16 canvas[data-settings]').waitFor()
   assert.equal(await $('#pick-lab').inputValue(),'16')
   await $('[data-move="1"]').click()
-  await $('#lab-01 canvas[data-settings]').waitFor()
-  assert.equal(await $('#pick-lab').inputValue(),'01')
+  await $('#lab-17 canvas[data-settings]').waitFor()
+  assert.equal(await $('#pick-lab').inputValue(),'17')
   await $('[data-move="-1"]').click()
   await $('#lab-16 canvas[data-settings]').waitFor()
   for(const p of rooms){
@@ -431,7 +433,7 @@ async function checkBookContrast(page){
   await page.evaluate(async()=>{
     await document.fonts.ready
     await document.querySelector('.hero-scene').decode()
-    document.querySelector('.hero .tally b').textContent='16'
+    document.querySelector('.hero .tally b').textContent='36'
   })
   const hidden=await page.addStyleTag({content:'.hero-copy{visibility:hidden}'})
   const png=await page.screenshot({animations:'disabled'})
@@ -470,7 +472,8 @@ async function checkBookContrast(page){
 }
 
 async function widths(page,home){
-  for(const url of ['','gallery.html','timeline.html','gallery-15.html','gallery-13.html','gallery-07.html','atelier.html','wardrobe.html','wardrobe.html#compare-15-16','sources.html','journal.html']){
+  for(const url of ['','gallery.html','timeline.html','gallery-15.html','gallery-13.html','gallery-07.html','atelier.html','wardrobe.html','wardrobe.html#compare-15-16','sources.html','journal.html',
+    'gallery-all.html','gallery-v2.html','gallery-v3.html','gallery-v4.html','timeline-v3.html#parallel-time','timeline-v4.html','gallery-17.html','gallery-22.html','gallery-26.html','gallery-30.html','gallery-36.html','compare.html?left=met10497&right=loc12973']){
     await go(page,home+url)
     if(!url&&[720,768].includes(page.viewportSize().width))await checkBookContrast(page)
   }

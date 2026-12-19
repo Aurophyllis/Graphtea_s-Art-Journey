@@ -220,3 +220,15 @@ dialog::backdrop{background:#201932ad}
   button,.filled,.outlined{border:1px solid ButtonText}
   .icon{forced-color-adjust:auto}
 }
+
+.volumes{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--hairline);margin-bottom:30px}
+.volumes a{position:relative;display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.1vw,24px);min-height:76px;color:var(--ink);font:600 clamp(1rem,1.35vw,1.4rem) var(--serif);letter-spacing:.09em;transition:background-color .24s}
+.volumes a+a::before{content:'';position:absolute;left:0;top:28%;bottom:28%;width:1px;background:var(--hairline)}
+.volumes i{font:400 1.22em Cinzel,serif;color:var(--bronze);letter-spacing:0}
+.volumes a[aria-current],.volumes a:hover{background:#f4efe6}
+.volumes a[aria-current]::after{content:'';position:absolute;inset:auto 15% -1px;height:3px;background:var(--bronze)}
+@media(max-width:760px){
+ .volumes{margin-bottom:22px}
+ .volumes a{flex-direction:column;min-height:68px;font-size:clamp(.76rem,3.35vw,1.02rem);letter-spacing:.025em;gap:2px}
+ .volumes i{line-height:1.1}
+}

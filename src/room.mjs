@@ -1,16 +1,18 @@
 import { icon, flourish } from './icons.mjs'
 import { periods } from './content/periods.mjs'
+import {volumePath, volumeFor} from './content/volumes.mjs'
 import { collection, external, fullButton, museums, page, painting, portrait, route, sectionTitle, swatches, traceLink } from './layout.mjs'
 import { lab, labScripts } from './lab.mjs'
 import { practice } from './drawing.mjs'
 import { overlay } from './diagrams.mjs'
+import {across} from './compare.mjs'
 
 function roomIntro(p) {
   const cover = p.works.find(w=>w.id===p.cover)
   return `<section class="opening" id="opening">
     <div class="wrap opening-inner">
       <div class="opening-text">
-        <a class="plain breadcrumb" href="timeline.html#period-${p.id}">${icon('back',17)}时间长河 <span>/</span> 第 ${p.id} 厅</a>
+        <a class="plain breadcrumb" href="${volumePath('timeline',volumeFor(p.id))}#period-${p.id}">${icon('back',17)}${volumeFor(p.id).name} <span>/</span> 第 ${p.id} 厅</a>
         <h1>${p.name}<em lang="en">${p.en}</em></h1>
         <p class="period-date">${p.date}</p>
         <h2>${p.question}</h2><p>${p.prologue}</p>
@@ -18,7 +20,7 @@ function roomIntro(p) {
       </div>
       <figure>
         <a href="#work-${p.cover}" aria-label="细读《${cover.name}》">${painting(p.cover,cover.alt,{eager:true})}</a>
-        <figcaption><span>${cover.author}《${cover.name}》 · 局部</span>${fullButton('art',p.cover,cover.name,'看全图')}</figcaption>
+        <figcaption><span>${cover.author}《${cover.name}》${['23','24','25','26','30','33','36'].includes(p.id)?'':' · 局部'}</span>${fullButton('art',p.cover,cover.name,'看全图')}</figcaption>
       </figure>
     </div>
   </section>`
@@ -71,6 +73,11 @@ function works(p) {
       <p>选一件作品，点击编号观察细节。</p></div>
     ${p.works.length>1?`<nav class="work-tabs" aria-label="本厅作品">${p.works.map((w,i)=>`<a href="#work-${w.id}" data-work-tab="${w.id}" ${i===0?'aria-current="true"':''}>${painting(w.id,'',{small:true})}<span>${w.name}</span></a>`).join('')}</nav>`:''}
     <div class="work-body">${p.works.map((w,i)=>workView(w,i,p.works.length)).join('')}</div>
+    ${across(p)}
+    ${p.visits?`<aside class="beyond">
+      <h3>馆外细读</h3><p>以下链接在馆方网站打开，需要联网。图像未收入本馆的离线展品与描摹室。</p>
+      <ul>${p.visits.map(([title,hint,place,url])=>`<li><h4>${external(url,title)}</h4><small>${place}</small><p>${hint}</p></li>`).join('')}</ul>
+    </aside>`:''}
   </section>`
 }
 
@@ -150,7 +157,7 @@ function ending(p){
   </section>
   <nav class="turn wrap" aria-label="相邻展厅">
     <a href="${prev?route(prev.id):'timeline.html'}">${icon('back')} ${prev?prev.id+' '+prev.name:'时间长河'}</a>
-    <a href="${next?route(next.id):'journal.html'}">${next?next.id+' '+next.name:'回到巡礼手册'} ${icon('arrow')}</a>
+    <a href="${next?route(next.id):'journal.html'}">${next?(volumeFor(p.id)!==volumeFor(next.id)?volumeFor(next.id).label+' · ':'')+next.id+' '+next.name:'回到巡礼手册'} ${icon('arrow')}</a>
   </nav>`
 }
 

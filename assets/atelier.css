@@ -6,7 +6,7 @@
 .drawing-invite p{color:var(--ink);margin:17px 0 26px;line-height:1.9;font:500 clamp(1rem,1.27vw,1.3rem)/1.95 var(--serif)}
 .drawing-invite .actions{gap:10px 26px}
 .drawing-invite small{display:block;color:#685a52;font-size:.85rem;margin-top:16px}
-.subject-links{display:inline-flex;align-items:center;gap:clamp(14px,2.1vw,36px);margin-top:9px;border-top:1px solid #d8c8ac}
+.subject-links{display:inline-flex;align-items:center;flex-wrap:wrap;gap:0 clamp(14px,1.7vw,30px);margin-top:9px;border-top:1px solid #d8c8ac}
 .subject-links a{display:flex;align-items:center;gap:5px;color:var(--violet);font-size:.95rem;padding:10px 0 5px}
 .subject-links span{font:1.14rem/1.25 var(--roman)}
 .subject-links a:hover{text-decoration:underline;color:var(--bronze)}
@@ -44,6 +44,7 @@
   .warm-up{gap:16px}
 }
 @media(max-width:700px){
+  .subject-links{justify-content:center;max-width:338px}
   .drawing-invite .wrap{display:flex;flex-direction:column;gap:0;text-align:center}
   .drawing-invite .section-title{justify-content:center;font-size:2.05rem}
   .drawing-invite .wrap>div{padding-bottom:12px}

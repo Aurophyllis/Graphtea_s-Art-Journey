@@ -5,7 +5,9 @@ import {join,dirname} from 'node:path'
 import {createHash} from 'node:crypto'
 import {build,indexRows,output} from '../scripts/build.mjs'
 import {rooms,works} from '../src/content/index.mjs'
-import {spans,windows,bridges,groupAt} from '../src/content/route.mjs'
+import {volumes,volumeFor,volumeRooms,volumePath} from '../src/content/volumes.mjs'
+import {spans,windows,bridges,groupAt,segments,parallels} from '../src/content/route.mjs'
+import {dialogues,pairUrl} from '../src/content/dialogues.mjs'
 import {experiments} from '../src/content/experiments.mjs'
 import {collection,museums,route} from '../src/layout.mjs'
 import {models,studies,sheets,topics,forRoom} from '../src/drawing.mjs'
@@ -18,8 +20,9 @@ const webAddress=s=>assert.equal(new URL(s).protocol,'https:',s)
 const local=async f=>assert((await stat(join(output,f))).size>0,f)
 const templates=models()
 
-test('16 overlapping eras connect in order with history, reflection and two guide interpretations',()=>{
-  assert.equal(rooms.length,16)
+test('four routes connect 36 galleries with history, reflection and two guide interpretations',()=>{
+  assert.deepEqual(volumes.map(v=>volumeRooms(v,rooms).length),[16,6,7,7])
+  assert.equal(rooms.length,36)
   assert.equal(spans.length,rooms.length)
   assert.equal(bridges.length,rooms.length)
   let overlap=false
@@ -63,13 +66,20 @@ test('16 overlapping eras connect in order with history, reflection and two guid
     }
     const html=pages.get(route(p.id))
     if(i<rooms.length-1)assert(html.includes('href="'+route(rooms[i+1].id)+'"'))
-    assert(pages.get('timeline.html').includes('id="period-'+p.id+'"'))
+    const routeVolume=volumeFor(p.id)
+    assert(pages.get(volumePath('timeline',routeVolume)).includes('id="period-'+p.id+'"'))
+    assert(pages.get(volumePath('gallery',routeVolume)).includes('data-state="'+p.id+'"'))
+    for(const [name,hint,place,url] of p.visits||[]){
+      ;[name,hint,place].forEach(nonempty)
+      webAddress(url)
+      assert(html.includes(url))
+    }
   })
   assert(overlap)
 })
 
 test('catalogue matches the exact selection and all three detail points per exhibit',()=>{
-  assert.equal(works.length,44)
+  assert.equal(works.length,89)
   assert.deepEqual(works.map(w=>w.id).sort(),Object.keys(collection).sort())
   for(const w of works){
     const record=collection[w.id]
@@ -78,8 +88,9 @@ test('catalogue matches the exact selection and all three detail points per exhi
     assert.match(record.sourceHash,/^[0-9a-f]{64}$/)
     webAddress(record.url)
     webAddress(record.image)
-    assert(['CC BY 4.0','CC0','Public Domain'].includes(record.rights))
-    if(record.rights==='CC BY 4.0')nonempty(record.credit)
+    assert(['CC BY 4.0','CC BY-SA 4.0','CC0','Public Domain','No known restrictions on publication'].includes(record.rights))
+    if(record.rights.startsWith('CC BY')||record.archive==='loc')nonempty(record.credit)
+    if(record.rights.startsWith('No known'))assert.equal(record.archive,'loc')
     assert.equal(w.details.length,3)
     w.details.forEach(([name,x,y,note])=>{
       nonempty(name);nonempty(note)
@@ -87,6 +98,31 @@ test('catalogue matches the exact selection and all three detail points per exhi
     })
     assert(pages.get('sources.html').includes('id="source-'+w.id+'"'))
   }
+})
+
+test('comparisons cover every room and cross-volume windows lead to dated exhibits',()=>{
+  const index=new Map(works.map(w=>[w.id,w.period]))
+  assert.equal(dialogues.length,26)
+  const unique=new Set()
+  for(const [a,b,...text] of dialogues){
+    assert(index.has(a)&&index.has(b)&&a!==b)
+    assert.equal(text.length,3)
+    text.forEach(nonempty)
+    unique.add([a,b].sort().join('+'))
+  }
+  assert.equal(unique.size,dialogues.length)
+  for(const p of rooms){
+    const pairs=dialogues.filter(([a,b])=>index.get(a)===p.id||index.get(b)===p.id)
+    assert(pairs.some(pair=>pages.get(route(p.id)).includes(pairUrl(...pair).replace('&','&amp;'))),p.name)
+  }
+  assert.equal(parallels.length,6)
+  for(const [years,title,prompt,ids] of parallels){
+    ;[years,title,prompt].forEach(nonempty)
+    assert(ids.length>=3&&ids.length===new Set(ids).size)
+    assert(ids.every(id=>index.has(id)))
+    assert(new Set(ids.map(id=>volumeFor(index.get(id)).id)).size>=2)
+  }
+  assert.deepEqual(segments('26'),[[1200,1300],[1700,1800]])
 })
 
 test('each experiment has its own mode and legal slider defaults',()=>{
@@ -103,7 +139,11 @@ test('each experiment has its own mode and legal slider defaults',()=>{
   }
 })
 
-test('111 different models with original, thumbnail, exercise and independent draft key',async()=>{
+test('218 models have an original, thumbnail, exercise and independent draft key',async()=>{
+  assert.equal(templates.length,218)
+  // Published draft IDs and anchors from the first edition must remain addressable.
+  const legacy=templates.slice(0,111).map(t=>t.key).join('|')
+  assert.equal(createHash('sha256').update(legacy).digest('hex'),'3a59895887f3fd6a10027999fb6bc5ed550c08adfaf8990156b0dcf1fc947c16')
   assert.equal(templates.length,1+rooms.length*2+works.length+sheets.length)
   assert.equal(new Set(templates.map(t=>t.key)).size,templates.length)
   assert.equal(new Set(templates.map(t=>t.hint)).size,templates.length)
@@ -117,11 +157,11 @@ test('111 different models with original, thumbnail, exercise and independent dr
 })
 
 test('tracing subjects span every room, with separate draft keys, valid frames and an attributed source',()=>{
-  assert.deepEqual(topics.map(t=>[t.key,t.count]),[['painting',25],['architecture',16],['pattern',21]])
+  assert.deepEqual(topics.map(t=>[t.key,t.count]),[['painting',50],['architecture',22],['pattern',41],['object',13],['photo',3]])
   for(const topic of topics)assert(templates.some(t=>t.key===topic.start&&t.subject===topic.key))
-  assert.equal(sheets.length,34)
+  assert.equal(sheets.length,56)
   assert.equal(Object.keys(studies).length,26)
-  assert.equal(sheets.filter(t=>t.key.startsWith('detail-')).length,8)
+  assert.equal(sheets.filter(t=>t.key.startsWith('detail-')).length,30)
   for(const [id,record] of Object.entries(studies)){
     assert.equal(record.rights,'CC0')
     assert.equal(record.archive,'met')
@@ -136,7 +176,12 @@ test('tracing subjects span every room, with separate draft keys, valid frames a
     const html=pages.get(route(p.id))
     const set=forRoom(p.id)
     assert(html.includes('id="studies"'))
-    for(const key of ['architecture','pattern'])assert(set.some(t=>t.subject===key),p.name+' '+key)
+    if(volumeFor(p.id).id===1){
+      for(const key of ['architecture','pattern'])assert(set.some(t=>t.subject===key),p.name+' '+key)
+    }else{
+      assert(set.some(t=>t.crop&&t.subject),p.name)
+      assert(set.filter(t=>t.kind==='art').every(t=>t.subject&&t.label))
+    }
     assert(html.includes('era='+p.id+'#'))
   }
   for(const t of sheets){
@@ -169,7 +214,7 @@ test('all published images and previews carry the corresponding source or illust
 })
 
 test('all static pages, image candidates, search entries, labels and anchor destinations resolve',async()=>{
-  assert.equal(pages.size,24)
+  assert.equal(pages.size,52)
   const validAnchor=(file,id)=>{
     if(!id)return true
     if(file==='trace.html')return templates.some(m=>m.key===id)
@@ -197,7 +242,7 @@ test('all static pages, image candidates, search entries, labels and anchor dest
     for(const [,srcset] of html.matchAll(/\ssrcset="([^"]+)"/g))for(const src of srcset.split(','))check(file,src.trim().split(/\s+/)[0])
   }
   const rows=indexRows()
-  assert.equal(rows.length,rooms.length*4+works.length+1+topics.length+sheets.length)
+  assert.equal(rows.length,rooms.length*4+works.length+2+topics.length+sheets.length+volumes.length+dialogues.length)
   for(const [title,subtitle,url,thumb] of rows){
     nonempty(title);nonempty(subtitle)
     check('index.html',url);check('index.html',thumb)
@@ -205,11 +250,11 @@ test('all static pages, image candidates, search entries, labels and anchor dest
   for(const path of assets)await local(path)
 })
 
-test('each published stylesheet and script has a content version for browser caches',async()=>{
+test('published styles, scripts and the changing font subset have content versions for browser caches',async()=>{
   const seen=new Map()
   for(const html of pages.values()){
     assert(html.includes('assets/base.css?v='))
-    for(const [,path,suffix] of html.matchAll(/(?:href|src)="(assets\/[\w./-]+\.(?:js|css))([^"]*)"/g)){
+    for(const [,path,suffix] of html.matchAll(/(?:href|src)="(assets\/[\w./-]+\.(?:js|css|woff2))([^"]*)"/g)){
       if(!seen.has(path)){
         const bytes=await readFile(join(output,path))
         seen.set(path,'?v='+createHash('sha256').update(bytes).digest('hex').slice(0,12))
@@ -217,12 +262,15 @@ test('each published stylesheet and script has a content version for browser cac
       assert.equal(suffix,seen.get(path),path)
     }
   }
+  const font='fonts/journey-serif.woff2'
+  const css=await readFile(join(output,'assets/base.css'),'utf8')
+  assert(css.includes('url('+font+seen.get('assets/'+font)+')'))
 })
 
 test('reader and maintainer documentation links point to available pages, drawings and source files',async()=>{
   const site=new URL('https://aurophyllis.github.io/Graphtea_s-Art-Journey/')
   const offline=new URL('http://127.0.0.1:4174/')
-  for(const file of ['README.md','docs/maintenance.md','docs/illustration-prompts.md','PRODUCT.md']){
+  for(const file of ['README.md','docs/maintenance.md','docs/illustration-prompts.md','docs/continuations-prompts.md','PRODUCT.md']){
     const md=await readFile(file,'utf8')
     if(file==='README.md')assert(md.includes(']('+site.href+')'))
     for(const [,path] of md.matchAll(/\]\(([^)]+)\)/g)){

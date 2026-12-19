@@ -9,6 +9,12 @@
   const tabs=all('[data-window]')
   const jump=$('#jump')
   if(!jump)return
+  const dates=$('#centuries')
+  const compareDate=()=>all('[data-same-time]').forEach(el=>el.hidden=el.dataset.sameTime!==dates.value)
+  dates.onchange=compareDate
+  dates.disabled=false
+  compareDate()
+  if(location.hash==='#parallel-time')$('#parallel-time').open=true
   function range(btn){
     tabs.forEach(el=>{
       el.setAttribute('aria-pressed',btn===el)
@@ -17,21 +23,31 @@
   }
   tabs.forEach(btn=>btn.addEventListener('click',()=>range(btn)))
   const stops=all('.itinerary li')
-  const position=stops.findIndex(el=>'#'+el.id===location.hash)
-  if(position!==-1){
-    jump.value=stops[position].dataset.state
-    range(tabs[position<4?0:position<7?1:position<11?2:3])
+  function go(id){
+    const option=[...jump.options].find(o=>o.value===id)
+    if(!option)return
+    const hash='#period-'+id
+    if(!stops.some(el=>'#'+el.id===hash)){
+      location.href=option.dataset.timeline+hash
+      return
+    }
+    jump.value=id
+    const hits=tabs.filter(btn=>$('#span-'+btn.dataset.window+' a[href="'+hash+'"]'))
+    const keep=hits.find(btn=>btn.getAttribute('aria-pressed')==='true')
+    if(hits.length&&!keep)range(hits[0])
+    if(location.hash!==hash)location.hash=hash
   }
-  jump.addEventListener('change',()=>{
-    location.hash='period-'+jump.value
-  })
+  const follow=()=>go(location.hash.match(/^#period-(\d\d)$/)?.[1])
+  follow()
+  window.addEventListener('hashchange',follow)
+  jump.addEventListener('change',()=>go(jump.value))
   jump.disabled=false
   let ticking=false
   function sync(){
     ticking=false
     if(document.activeElement===jump)return
     const visible=stops.filter(el=>el.getBoundingClientRect().top<innerHeight*.45)
-    jump.value=visible.at(-1)?.dataset.state||'01'
+    jump.value=visible.at(-1)?.dataset.state||stops[0].dataset.state
   }
   window.addEventListener('scroll',()=>{
     if(!ticking){ticking=true;requestAnimationFrame(sync)}

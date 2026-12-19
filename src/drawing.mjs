@@ -4,6 +4,7 @@ import {rooms,workById} from './content/index.mjs'
 import {artExercises,guideExercises} from './content/exercises.mjs'
 import {subjects,fullBuildings,paintingEras,exercises} from './content/tracing.mjs'
 import {icon} from './icons.mjs'
+import {volumeFor} from './content/volumes.mjs'
 
 export const studies=JSON.parse(readFileSync(new URL('./content/studies.json',import.meta.url)))
 const subjectName=Object.fromEntries(subjects.map(s=>[s.key,s.name]))
@@ -34,15 +35,21 @@ function toExercise(item){
 }
 
 const series=rooms.flatMap(p=>[
-  {key:'guide-'+p.id+'-story',title:p.look.name,artist:'Graphtea · 旅行造型',kind:'story',hint:guideExercises[p.id][0]},
-  {key:'guide-'+p.id,title:p.guide.name,artist:'Graphtea · 画法研究',kind:'study',hint:guideExercises[p.id][1]},
+  {key:'guide-'+p.id+'-story',title:p.look.name,artist:'Graphtea · 旅行造型',kind:'story',hint:p.look.exercise||guideExercises[p.id][0]},
+  {key:'guide-'+p.id,title:p.guide.name,artist:'Graphtea · 画法研究',kind:'study',hint:p.guide.exercise||guideExercises[p.id][1]},
   ...p.works.map(w=>{
-    const subject=fullBuildings.includes(w.id)?'architecture':paintingEras.includes(p.id)?'painting':undefined
+    const subject=w.subject||(
+      fullBuildings.includes(w.id)?'architecture':
+      p.id==='21'||w.id==='cma153326'?'photo':
+      paintingEras.includes(p.id)?'painting':
+      ['29','32','34','35'].includes(p.id)?'pattern':
+      ['25','26','31','33','36'].includes(p.id)?'object':undefined
+    )
     return {key:'art-'+w.id,title:w.name,artist:w.author,kind:'art',source:w.id,subject,label:subjectName[subject],
-      frame:frameStyle(collection[w.id]),hint:artExercises[w.id]}
+      frame:frameStyle(collection[w.id]),hint:w.exercise||artExercises[w.id]}
   }),
   ...exercises.filter(s=>s.id===p.id).map(toExercise),
-].map(d=>({...d,id:p.id,era:p.name,src:d.src||'assets/'+d.key.replace('-','/')+'.webp'})))
+].map(d=>({...d,id:p.id,era:p.name,volume:'v'+volumeFor(p.id).id,volumeName:volumeFor(p.id).name,src:d.src||'assets/'+d.key.replace('-','/')+'.webp'})))
 
 const library=[portrait,...series]
 export const models=()=>library
@@ -59,10 +66,12 @@ export function sample(t){
 
 export function practice(p){
   const set=forRoom(p.id)
-  const recommendations=topics.map(({key})=>{
+  const featured=topics.map(({key})=>{
     const entries=set.filter(t=>t.subject===key)
     return entries.find(t=>t.source===p.cover)||entries[0]
   }).filter(Boolean)
+  const recommendations=Number(p.id)<=16?featured:
+    [...new Set([...featured,...set.filter(t=>t.kind==='exercise'),...set.filter(t=>t.kind==='art')])].slice(0,3)
   return `<section class="room-practice" id="studies" aria-labelledby="study-title">
     <div class="section-row"><h3 id="study-title">本厅描摹</h3>
       <a class="plain" href="trace.html?from=room&amp;era=${p.id}#${recommendations[0].key}">全部 ${set.length} 张 ${icon('grid',17)}</a>

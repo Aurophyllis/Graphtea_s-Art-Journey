@@ -57,7 +57,7 @@ html:has(.page-trace),.page-trace{overflow:hidden;overscroll-behavior:none}
 #models{width:1024px;overflow:hidden;max-height:86dvh}
 #models[open]{display:flex;flex-direction:column}
 .subject-tabs,.selection-note{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.subject-tabs{border-bottom:1px solid var(--hairline);justify-content:flex-start;gap:30px;margin-top:8px;white-space:nowrap}
+.subject-tabs{border-bottom:1px solid var(--hairline);justify-content:flex-start;gap:26px;margin-top:8px;white-space:nowrap;overflow-x:auto;scrollbar-width:thin}
 .subject-tabs button{border-block:2px solid transparent;color:var(--ink-light);min-height:43px}
 .subject-tabs button:hover,.subject-tabs button[aria-pressed=true]{border-bottom-color:var(--theme);color:var(--theme)}
 .subject-tabs button[aria-pressed=true]{font-weight:600}
@@ -139,4 +139,9 @@ html:has(.page-trace),.page-trace{overflow:hidden;overscroll-behavior:none}
 @media(max-height:540px) and (orientation:landscape){
   .drawing-head,.drawing-tools,.drawing-foot{min-height:34px;padding-block:1px}
   .page-trace .icon-button,#choose,.drawing-head .filled,#zoom-level,#help{height:34px;min-height:34px}
+}
+
+@media(max-width:430px) and (min-height:490px){
+  .subject-tabs{gap:0 13px;flex-wrap:wrap;justify-content:flex-start}
+  .subject-tabs button{font-size:.82rem;min-height:40px}
 }

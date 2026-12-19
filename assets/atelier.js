@@ -27,8 +27,16 @@
     if(location.hash.startsWith('#lab-'))selectLab(location.hash.slice(5),true)
     else if(!labs.some(el=>!el.hidden))selectLab('15')
   }
-  field.onchange=()=>links.forEach(a=>a.hidden=!!field.value&&a.dataset.field!==field.value)
-  field.onchange()
+  const volume=$('#lab-volume')
+  function filter(){
+    for(const a of links){
+      a.hidden=!!field.value&&a.dataset.field!==field.value||!!volume.value&&a.dataset.volume!==volume.value
+    }
+    $('#lab-empty').hidden=links.some(a=>!a.hidden)
+  }
+  field.onchange=volume.onchange=filter
+  $('#all-labs').onclick=()=>{volume.value='';field.value='';filter();volume.focus()}
+  filter()
   select.onchange=()=>change(select.value)
   all('[data-move]').forEach(button=>button.onclick=()=>{
     const i=(select.selectedIndex+Number(button.dataset.move)+labs.length)%labs.length

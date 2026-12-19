@@ -1,6 +1,7 @@
 import {page,fullButton,portrait,swatches,traceLink,themeStyle,route,sectionTitle} from './layout.mjs'
 import {rooms} from './content/index.mjs'
-import {periodSelect,heading} from './route.mjs'
+import {periodSelect,heading,volumeFilter} from './route.mjs'
+import {volumeFor} from './content/volumes.mjs'
 import {icon} from './icons.mjs'
 
 function plate(p,study){
@@ -50,7 +51,7 @@ function station(side){
 
 export function wardrobePage(){
   return page({area:'wardrobe',title:'时代衣橱',styles:['halls','wardrobe'],scripts:['wardrobe'],
-    body:heading('时代衣橱','Wardrobe','十六段旅程，三十二幅白龙娘的肖像。',
+    body:heading('时代衣橱','Wardrobe',`${rooms.length} 段旅程，${rooms.length*2} 幅白龙娘的肖像。可以跨卷挑选两幅并排看。`,
       `<div class="actions"><a href="#album" class="plain">${icon('grid',18)}浏览全部</a>
        <button id="compare-looks" class="outlined" type="button" aria-pressed="false">${icon('compare',20)}<span>并置比较</span></button></div>`)+`
      <section id="display" aria-label="造型鉴赏">
@@ -59,13 +60,14 @@ export function wardrobePage(){
      </section>
      <section class="wrap" id="album">
        <div class="section-row">${sectionTitle('旅行图册','The Album')}
+         ${volumeFilter('album-volume','图册')}
          <div class="edition" role="group" aria-label="选择图册版本">
            <button data-collection="story" aria-pressed="true">旅行造型</button>
            <button data-collection="study" aria-pressed="false">画法研究</button>
          </div>
        </div>
        <p class="fine">旅行造型让她走入时代，画法研究让她试用那个时代的视觉语言。插画融入幻想设计，服饰与场景可在<a href="sources.html#guide-images">创作说明</a>中查阅。</p>
-       <div class="plates">${rooms.map(p=>`<a href="#look-${p.id}" data-select="${p.id}">
+       <div class="plates">${rooms.map(p=>`<a href="#look-${p.id}" data-volume="${volumeFor(p.id).id}" data-select="${p.id}">
          ${portrait(p,p.look.alt,true)}<span>${p.id}</span>${p.name}
        </a>`).join('')}</div>
      </section>

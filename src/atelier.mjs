@@ -4,6 +4,8 @@ import {experiments} from './content/experiments.mjs'
 import {artExercises} from './content/exercises.mjs'
 import {models,topics} from './drawing.mjs'
 import {lab,labScripts} from './lab.mjs'
+import {volumeFilter} from './route.mjs'
+import {volumes,volumeFor,volumeRooms,volumeName} from './content/volumes.mjs'
 import {page,sectionTitle,painting,themeStyle,traceLink,fullButton} from './layout.mjs'
 
 function drawing(){
@@ -34,7 +36,8 @@ function entries(){
   return `<section class="wrap directory" id="directory">
     <div class="section-row">
       ${sectionTitle('实验目录','Index')}
-      <label class="select-era">按主题筛选
+      ${volumeFilter('lab-volume','实验')}
+      <label class="select-era">主题
         <select id="field" aria-label="按主题筛选实验">
           <option value="">全部主题</option>
           ${fields.map(k=>`<option>${k}</option>`).join('')}
@@ -43,12 +46,13 @@ function entries(){
     </div>
     <nav aria-label="按时期选择实验" class="lab-index">${rooms.map(p=>{
       const e=experiments[p.id]
-      return `<a href="#lab-${p.id}" data-exercise="${p.id}" data-field="${e.field}">
+      return `<a href="#lab-${p.id}" data-volume="${volumeFor(p.id).id}" data-exercise="${p.id}" data-field="${e.field}">
         ${painting(p.cover,'',{small:true})}
         <div><span>${p.id}　${p.name} · ${e.field}</span><h3>${e.name}</h3></div>
         ${icon('arrow',18)}
       </a>`
     }).join('')}</nav>
+    <p id="lab-empty" hidden role="status">这一卷还没有这个主题的实验。<button type="button" class="plain" id="all-labs">查看所有实验 ${icon('reset',17)}</button></p>
   </section>`
 }
 
@@ -65,7 +69,7 @@ function bench(p){
       <div class="warm-up">
         ${painting(w.id,'',{small:true})}
         <div><h3>用线条试试 · 《${w.name}》</h3>
-        <p>${artExercises[w.id]}</p></div>
+        <p>${w.exercise||artExercises[w.id]}</p></div>
         ${traceLink('art',w.id,'atelier','描摹这件作品')}
       </div>
     </div>
@@ -80,7 +84,7 @@ export function atelierPage(){
         <div>
           <button class="icon-button" data-move="-1" aria-label="上一个实验">${icon('left',18)}</button>
           <select aria-label="选择一个实验" id="pick-lab">
-            ${rooms.map(p=>`<option value="${p.id}">${p.id}　${experiments[p.id].name}</option>`).join('')}
+            ${volumes.map(v=>`<optgroup label="${volumeName(v)}">${volumeRooms(v,rooms).map(p=>`<option value="${p.id}">${p.id}　${experiments[p.id].name}</option>`).join('')}</optgroup>`).join('')}
           </select>
           <button class="icon-button" data-move="1" aria-label="下一个实验">${icon('right',18)}</button>
         </div>

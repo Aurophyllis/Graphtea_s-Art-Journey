@@ -12,12 +12,18 @@ async function illustrations(){
   const preamble=title=>blocks(log.split('## '+title+'的共同指令')[1])[0]
   const study=preamble('画法研究'),scene=preamble('时代场景')
   const links=[...log.matchAll(/`assets\/guide\/([\w-]+)\.webp`/g)]
-  return new Map(links.map(({index,1:id},i)=>{
+  const origins=new Map(links.map(({index,1:id},i)=>{
     const instructions=blocks(log.slice(index,links[i+1]?.index).split('\n## ')[0])
     if(!instructions.length)throw Error('Missing instructions for '+id)
     const prefix=/^\d\d$/.test(id)?study+' \n':id.endsWith('-story')?scene+'\n':''
     return [id,instructions.length>1?instructions.at(-1):prefix+instructions[0]]
   }))
+  const next=await readFile(new URL('../docs/continuations-prompts.md',import.meta.url),'utf8')
+  for(const [,id,prompt] of next.replaceAll('\r','').matchAll(/`assets\/guide\/(\d\d(?:-story)?)\.webp`\n+```text\n([\s\S]*?)\n```/g)){
+    if(origins.has(id))throw Error('Duplicate illustration record for '+id)
+    origins.set(id,prompt)
+  }
+  return origins
 }
 
 export async function credits(){
@@ -28,7 +34,7 @@ export async function credits(){
   }
   for(const [id,instruction] of originals)add('guide',id,instruction)
   for(const [folder,index] of [['art',collection],['study',studies]])for(const [id,r] of Object.entries(index)){
-    const license=r.rights==='CC BY 4.0'?'https://creativecommons.org/licenses/by/4.0/':null
+    const license={'CC BY 4.0':'https://creativecommons.org/licenses/by/4.0/','CC BY-SA 4.0':'https://creativecommons.org/licenses/by-sa/4.0/'}[r.rights]
     add(folder,id,[r.original,r.artist,r.date,r.credit,r.url,r.image,r.rights,license,'Resized and encoded as WebP.'].filter(Boolean).join('\n'))
   }
   return records

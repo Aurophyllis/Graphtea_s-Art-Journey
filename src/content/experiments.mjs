@@ -1,3 +1,6 @@
+import {modernLabs} from './modern-labs.mjs'
+import {asiaLabs} from './asia-labs.mjs'
+import {worldLabs} from './world-labs.mjs'
 // Each range is [label, minimum, maximum, default, unit, step].
 export const experiments = {
   '01': {
@@ -123,4 +126,7 @@ export const experiments = {
     caption:'按梵高《有柏树的麦田》采样取色，用程序重排笔触。原作本身也经过主观组织。图像来自大都会艺术博物馆，CC0。',
     observe:'颜色取自相同位置。横线把天空压成带子，竖线让麦田也像树一样直立。恢复原作，看看画家在哪里顺着形体走，哪里故意拐了个弯。',
   },
+  ...modernLabs,
+  ...asiaLabs,
+  ...worldLabs,
 }

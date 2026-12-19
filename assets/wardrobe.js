@@ -4,6 +4,9 @@
   const stage=$('#display')
   const views=all('.look')
   const compare=$('#compare-looks')
+  const volume=$('#album-volume')
+  volume.onchange=()=>all('[data-select]').forEach(a=>{a.hidden=!!volume.value&&volume.value!==a.dataset.volume})
+  volume.onchange()
   const perPage=views[0].querySelector('select').options.length
   const canonical=n=>String((n-1+perPage)%perPage+1).padStart(2,'0')
   const initial='15'
