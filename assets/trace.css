@@ -57,7 +57,7 @@ html:has(.page-trace),.page-trace{overflow:hidden;overscroll-behavior:none}
 #models{width:1024px;overflow:hidden;max-height:86dvh}
 #models[open]{display:flex;flex-direction:column}
 .subject-tabs,.selection-note{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.subject-tabs{border-bottom:1px solid var(--hairline);justify-content:flex-start;gap:26px;margin-top:8px;white-space:nowrap;overflow-x:auto;scrollbar-width:thin}
+.subject-tabs{flex:none;border-bottom:1px solid var(--hairline);justify-content:flex-start;gap:26px;margin-top:8px;white-space:nowrap;overflow-x:auto;scrollbar-width:thin}
 .subject-tabs button{border-block:2px solid transparent;color:var(--ink-light);min-height:43px}
 .subject-tabs button:hover,.subject-tabs button[aria-pressed=true]{border-bottom-color:var(--theme);color:var(--theme)}
 .subject-tabs button[aria-pressed=true]{font-weight:600}
@@ -144,4 +144,14 @@ html:has(.page-trace),.page-trace{overflow:hidden;overscroll-behavior:none}
 @media(max-width:430px) and (min-height:490px){
   .subject-tabs{gap:0 13px;flex-wrap:wrap;justify-content:flex-start}
   .subject-tabs button{font-size:.82rem;min-height:40px}
+}
+
+.drawing-head .language{flex:none}
+html[lang=en] #boards[aria-busy=true]::after{content:'Preparing the paper…'}
+@media(max-width:460px){
+  .drawing-head .language{min-width:30px;font-size:.88rem}
+  .drawing-head #pair-view span{display:none}
+  .drawing-head #pair-view{padding:0 4px}
+  .drawing-head .tools{gap:2px}
+  .drawing-head{gap:2px}
 }

@@ -90,8 +90,8 @@
     c.strokeRect(462,163,412,412*H/W)
     c.fillStyle='#eddbbf'
     c.font='23px "Microsoft YaHei", sans-serif'
-    c.fillText('原画',X,Y+h*scale+43)
-    c.fillText('局部',462,480)
+    c.fillText(say("原画","Original"),X,Y+h*scale+43)
+    c.fillText(say("局部","Detail"),462,480)
   }
 
   let samples

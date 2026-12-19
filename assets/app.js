@@ -29,7 +29,7 @@ const Museum = (() => {
       localStorage.setItem(key,JSON.stringify(state))
       return true
     } catch {
-      notify('浏览器没有保存记录。请允许本站使用本地存储。')
+      notify(say("浏览器没有保存记录。请允许本站使用本地存储。","Your browser could not save your progress. Allow site storage to keep it."))
       return false
     }
   }
@@ -43,25 +43,25 @@ const Museum = (() => {
     all('[data-complete]').forEach(btn=>{
       const done=state.completed.includes(btn.dataset.complete)
       btn.setAttribute('aria-pressed',done)
-      $('span',btn).textContent=done?'已完成 · 撤销标记':'完成本厅巡礼'
+      $('span',btn).textContent=done?say("已完成 · 撤销标记","Completed · Undo"):say("完成本厅巡礼","Mark gallery complete")
     })
     all('[data-state]').forEach(node=>{
       const id=node.dataset.state
       const done=state.completed.includes(id)
       node.classList.toggle('is-complete',done)
       const status=$('[data-status]',node)
-      if(status)status.textContent=done?'已完成':state.recent.includes(id)?'参观中':''
+      if(status)status.textContent=done?say("已完成","Completed"):state.recent.includes(id)?say("参观中","In progress"):''
     })
     all('[data-save]').forEach(btn=>{
       const value=state.saved.includes(btn.dataset.save)
       btn.setAttribute('aria-pressed',value)
-      $('span',btn).textContent=value?'已收藏':'收藏'
+      $('span',btn).textContent=value?say("已收藏","Saved"):say("收藏","Save")
     })
     const resume = state.recent[0]
     all('[data-resume]').forEach(a=>{
       if (resume) {
         a.href='gallery-'+resume+'.html'
-        $('span',a).textContent='继续巡礼'
+        $('span',a).textContent=say("继续巡礼","Resume visit")
       }
     })
     document.dispatchEvent(new CustomEvent('museumchange'))
@@ -79,7 +79,7 @@ const Museum = (() => {
     const set=open=>{
       nav.classList.toggle('open',open)
       menu.setAttribute('aria-expanded',open)
-      menu.setAttribute('aria-label',open?'收起主导航':'展开主导航')
+      menu.setAttribute('aria-label',open?say("收起主导航","Close navigation"):say("展开主导航","Open navigation"))
     }
     menu.addEventListener('click',()=>{
       const open=!nav.classList.contains('open')
@@ -98,12 +98,13 @@ const Museum = (() => {
   }
   function initSearch(){
     const dialog=$('#search'), field=$('input',dialog), list=$('#matches')
-    const simplify=s=>s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f\s·，。、\-’'《》]/gu,'')
+    const data=window.museumIndex||[]
+    // The two editions share destinations. Skip filenames and thumbnail paths in text searches.
+    const index=data.map(([title,subtitle,,,category,keywords])=>searchText([title,subtitle,category,keywords].join(' ')))
     function showResults(){
-      const query=simplify(field.value)
-      const data=window.museumIndex||[]
-      const hits=query?data.filter(r=>simplify(r.join(' ')).includes(query)):data.filter(r=>r[4]==='展厅')
-      $('#match-count').textContent=query?(hits.length?`找到 ${hits.length} 项`:'没有找到相关内容，请换一个关键词。'):'按时期进入展厅'
+      const query=searchText(field.value)
+      const hits=query?data.filter((_,i)=>index[i].includes(query)):data.filter(r=>r[4]===say("展厅","Gallery"))
+      $('#match-count').textContent=query?(hits.length?say(`找到 ${hits.length} 项`,`${hits.length} result${hits.length===1?"":"s"}`):say("没有找到相关内容，请换一个关键词。","No matches. Try another search.")):say("按时期进入展厅","Browse by period")
       list.replaceChildren()
       for(const [title,subtitle,path,img] of hits){
         const a=document.createElement('a')
@@ -223,7 +224,7 @@ const Museum = (() => {
       const name=btn.dataset.title
       $('#view-title').textContent=name
       const link=$('#view-trace')
-      const source=/^assets\/(art|guide)\/([a-z0-9-]+)\.webp$/.exec(btn.dataset.full)
+      const source=/^(?:\.\.\/)?assets\/(art|guide)\/([a-z0-9-]+)\.webp$/.exec(btn.dataset.full)
       link.hidden=!source
       if(source){
         const from=['wardrobe','journal','atelier'].find(n=>document.body.classList.contains('page-'+n))||'room'
@@ -248,8 +249,8 @@ const Museum = (() => {
     const d=btn.dataset
     if(d.full)view(btn)
     if(d.close!==undefined)btn.closest('dialog').close()
-    if(d.save)toggle('saved',d.save,['已收入巡礼手册','已从收藏中移除'])
-    if(d.complete)toggle('completed',d.complete,['已记入本卷进度','已撤销本厅的完成标记'])
+    if(d.save)toggle('saved',d.save,[say("已收入巡礼手册","Saved to your journal"),say("已从收藏中移除","Removed from favourites")])
+    if(d.complete)toggle('completed',d.complete,[say("已记入本卷进度","Gallery complete"),say("已撤销本厅的完成标记","Completion undone")])
   })
   all('dialog').forEach(dialog=>dialog.addEventListener('click',e=>{
     if(e.target!==dialog)return

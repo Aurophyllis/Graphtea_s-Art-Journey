@@ -1,0 +1,108 @@
+:root{--serif:"Garamond",Georgia,serif;--sans:system-ui,"Segoe UI",sans-serif;line-height:1.65}
+body{overflow-wrap:break-word}
+h1,h2,h3,h4,legend,.main-nav a,.section-title{letter-spacing:0}
+.hero h1{font-size:clamp(4.4rem,6.35vw,7.6rem);line-height:1;letter-spacing:-.035em;font-weight:500}
+.signature{margin-left:.04em}
+.signature i{font-size:2.1em}
+.signature .icon{right:2%}
+.signature .icon+.icon{right:-2%}
+.journey-title{margin-top:0}
+.hero-copy>p{letter-spacing:0;font-size:clamp(1.2rem,1.65vw,1.88rem);margin:.62em 0 1.1em;line-height:1.45}
+.hero-copy .actions{gap:clamp(16px,1.9vw,34px)}
+.hero-copy .filled,.old-clock,.filled,.outlined,.journal-link{letter-spacing:0}
+.hero-copy .filled{gap:8px;font-size:1rem;padding-inline:20px}
+.hero-copy .progress{font-size:.85rem}
+.nav-tools .language{font-family:"Songti SC","Microsoft YaHei",sans-serif;font-size:.87rem}
+.volumes a{letter-spacing:0;font-size:clamp(1.05rem,1.45vw,1.6rem);text-align:center}
+.main-nav{gap:clamp(22px,2.4vw,48px)}
+.river h2{letter-spacing:0;line-height:1.35;margin-block:16px 24px}
+.river-pick button{font-size:1.17rem}
+.exhibit-line h3,.river-focus h3,.hall-intro h1,.catalogue h2,.era-name h2,.section-title,.room .opening h1{letter-spacing:0;line-height:1.14}
+.hall-intro p,.opening-text p,.era-info dd,.label-text p,.context p,.costume p,.costume dd,.design dd,.design p,.bench p,.reflection p,.echo p,.guide-note p,.onward p,.source-note p{line-height:1.68}
+.room .opening h1{font-size:clamp(2.8rem,4.7vw,5rem)}
+.era-name h2{font-size:clamp(1.3rem,1.7vw,1.9rem)}
+.era-info dl,.costume dl{grid-template-columns:auto 1fr}
+.era-info dd,.costume dd,.design dd{min-width:0}
+.era-info dl{column-gap:16px}
+.chart a span{padding-right:12px;line-height:1.25}
+.strata{--side:16rem}
+.hero-copy .actions,.exhibit-line h3,.chapter .section-row,.chapter .stage-tools{letter-spacing:0}
+.pick-look,.pick-look .select-era,.select-era select,.plates a,.look,.look-controls{min-width:0;max-width:100%}
+.pick-look button{flex:none}
+.pick-look select{text-overflow:ellipsis}
+.plates a,.ledger li,.chart a span,.design h2,.entry>div{overflow-wrap:anywhere;hyphens:auto}
+.design h2,.volume-ledger h3,.look-date{letter-spacing:0}
+.diagram-tools{flex-wrap:wrap}
+.diagram-tools .plain{max-width:100%;text-align:left}
+.diagram-tools span{flex:1 1 16rem}
+.bridge a{white-space:normal;flex:0 0 auto;max-width:min(100%,17rem)}
+.ledger li,.ledger li a,.chart a span,.entry>div{min-width:0}
+.chart a span img{flex:none}
+.subject-tabs{flex-wrap:wrap;gap:0 21px}
+.worktop .wrap>div,.worktop select{min-width:0}
+.worktop .plain{flex:none}
+@media(min-width:721px) and (max-width:960px){
+ .drawing-head h1,.drawing-head .filled span{display:none}
+ .drawing-head .filled{padding:7px 12px}
+ #choose{padding-left:12px;gap:7px}
+}
+@media(min-width:360px) and (max-width:540px) and (min-height:540px){
+ #choose span{white-space:normal;font-size:.83rem;line-height:1.25;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+}
+@media(max-width:720px){
+ .subject-tabs{gap:0 14px;justify-content:flex-start}
+}
+@media(max-width:1240px){
+ .ledger ol{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .ledger li:nth-child(4n+1)::before{left:50%}
+ .ledger li:nth-child(4n)::before{right:50%}
+}
+@media(max-width:620px){
+ .ledger ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ledger li:nth-child(odd)::before{left:50%}
+ .ledger li:nth-child(even)::before{right:50%}
+ .ledger li a{font-size:.87rem}
+ .ledger li:last-child:nth-child(odd)::before{display:none}
+}
+@media(max-width:360px){
+ .drawing-tools .tune{gap:2px;font-size:.75rem}
+}
+@media(max-width:1120px){
+ .hero-copy>p{font-size:1.25rem}
+ .hero-copy .filled{font-size:.93rem;padding-inline:13px}
+ .hero-copy .actions{gap:15px}
+ .main-nav{gap:18px}
+}
+@media(min-width:701px) and (max-width:900px){
+ .hero h1{font-size:clamp(3.8rem,8.3vw,4.5rem)}
+ .hero-copy>p{font-size:1.14rem}
+ .hero-copy .filled .icon-arrow{display:none}
+ .hero-copy .actions{gap:13px}
+ .hero-copy .old-clock{font-size:.86rem}
+ .hero-copy .progress{font-size:.78rem;gap:10px}
+}
+@media(max-width:700px){
+ .hero h1{font-size:clamp(3.2rem,14vw,4.35rem)}
+ .hero-copy>p{font-size:clamp(1.03rem,4.7vw,1.28rem);margin:.55em 0 .8em}
+ .hero-copy .filled{font-size:.88rem;padding-inline:12px}
+ .hero-copy .filled .icon-arrow{display:none}
+ .hero-copy .progress{font-size:.78rem;gap:9px}
+ .main-nav{gap:0}
+ .volumes a{font-size:clamp(.94rem,3.4vw,1.1rem);line-height:1.05;gap:5px;justify-content:flex-start;padding:11px 3px 9px}
+ .river-pick{flex-wrap:wrap;justify-content:center;column-gap:18px}
+ .river-pick button{font-size:1.03rem}
+ .featured .section-title{font-size:1.5rem}
+ .room .opening h1{font-size:2.4rem}
+ .strata{--side:9rem}
+ .chart a span img{display:none}
+ .chart a span{min-height:46px}
+ .chart .ticks{font-size:.66rem}
+ .chart .ticks span{white-space:normal;text-align:center;line-height:1.28}
+ .chart .ticks span:nth-child(even){visibility:hidden}
+ .select-era{min-width:0}
+ .footer-inner nav{flex-wrap:wrap;gap:8px 18px}
+ .progress{flex-wrap:wrap}
+ .hall-intro .progress{display:grid;grid-template-columns:auto minmax(36px,1fr) auto;column-gap:8px;width:100%;max-width:24rem}
+ .hall-intro .progress progress{width:100%;min-width:0}
+ .era-name h2{font-size:1.65rem}
+}

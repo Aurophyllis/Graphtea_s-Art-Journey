@@ -47,4 +47,11 @@
     })
   })
   })
+  if(picks[language.state.river])picks[language.state.river].click()
+  const stops=all('[data-stop]')
+  if(stops[language.state.stop])stops[language.state.stop].click()
+  language.onSwitch(data=>{
+    data.river=picks.findIndex(b=>b.getAttribute('aria-pressed')==='true')
+    data.stop=stops.findIndex(b=>!b.closest('[data-river]').hidden&&b.getAttribute('aria-pressed')==='true')
+  })
 })()

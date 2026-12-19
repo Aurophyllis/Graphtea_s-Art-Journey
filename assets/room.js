@@ -111,7 +111,7 @@
     pin.addEventListener('click',()=>{
       const value=detail!==-1||pin.getAttribute('aria-pressed')==='false'
       pin.setAttribute('aria-pressed',value)
-      $('span',pin).textContent=value?'隐藏标记':'显示标记'
+      $('span',pin).textContent=value?say("隐藏标记","Hide pins"):say("显示标记","Show pins")
       show(-1)
     })
     whole.addEventListener('click',()=>{
@@ -131,13 +131,25 @@
       if(matchMedia('(max-width:850px)').matches)frame.scrollIntoView({block:'start'})
       whole.focus({preventScroll:true})
     }))
+    const prior=language.state.work
+    if(prior?.id===work.id){
+      displayWork('#'+work.id)
+      if(!prior.pins)pin.click()
+      if(prior.diagram)showDiagram(true)
+      else if(choices[prior.detail])show(prior.detail)
+    }
+    language.onSwitch(data=>{
+      if(!work.hidden)data.work={id:work.id,detail,pins:pin.getAttribute('aria-pressed')==='true',diagram:diagram&&!diagram.hidden}
+    })
   }
   all('.reveal input').forEach(slider=>{
     const set=()=>{
       slider.parentElement.style.setProperty('--position',slider.value+'%')
-      slider.setAttribute('aria-valuetext','左图占 '+slider.value+'%，右图占 '+(100-slider.value)+'%')
+      slider.setAttribute('aria-valuetext',say('左图占 '+slider.value+'%，右图占 '+(100-slider.value)+'%',`Left ${slider.value}%, right ${100-slider.value}%`))
     }
     slider.addEventListener('input',set)
+    if(language.state.split)slider.value=language.state.split
+    language.onSwitch(data=>{data.split=slider.value})
     set()
   })
   const notes=$('#note')
@@ -145,7 +157,7 @@
   function storeNote(){
     if(notes.value.trim())state.notes[id]=notes.value
     else delete state.notes[id]
-    $('#note-state').textContent=persist()?'已保存在此浏览器':'记录未保存'
+    $('#note-state').textContent=persist()?say("已保存在此浏览器","Saved in this browser"):say("记录未保存","Not saved")
   }
   notes.addEventListener('input',storeNote)
   const quizzes=all('[data-correct]')
@@ -155,7 +167,7 @@
     const update=(radio,save=true)=>{
       radio.checked=true
       const correct=radio.value===question.dataset.correct
-      $('strong',feedback).textContent=correct?'答对了。':'再想一想。'
+      $('strong',feedback).textContent=correct?say("答对了。","That’s right."):say("再想一想。","Take another look.")
       feedback.hidden=false
       if(save){
         if(!Array.isArray(state.quizzes[id]))state.quizzes[id]=[]

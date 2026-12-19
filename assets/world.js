@@ -83,9 +83,9 @@
       }
       path(c,`M${x-142} ${y+285}H${x+142}q-20 38 -142 38T${x-142} ${y+285}Z`,metal,'#633f21',2)
     }
-    label(c,'模型 × '+(scale/100).toFixed(2),180,574)
-    label(c,balanced?'两盘平衡':mass<right?'右盘较重':'左盘较重',450,574,balanced?'#235436':'#763325')
-    label(c,right+' 单位',719,574)
+    label(c,say("模型 × ","Model × ")+(scale/100).toFixed(2),180,574)
+    label(c,balanced?say("两盘平衡","Balanced"):mass<right?say("右盘较重","Right heavier"):say("左盘较重","Left heavier"),450,574,balanced?'#235436':'#763325')
+    label(c,right+say(" 单位"," units"),719,574)
     grain(c,.038)
   }
 
@@ -164,7 +164,7 @@
     if(both){
       cylinder(c,229,388,179,angle,spacing)
       cylinder(c,671,388,179,angle+180,spacing)
-      label(c,'正面',229,565);label(c,'背面',671,565)
+      label(c,say("正面","Front"),229,565);label(c,say("背面","Back"),671,565)
     }else cylinder(c,450,398,253,angle,spacing)
     grain(c,.07)
   }
