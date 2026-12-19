@@ -78,7 +78,9 @@
     for(const b of all('[data-step]',panel)){
       b.onclick=()=>setPeriod(canonical(Number(period(ids[side]))+Number(b.dataset.step)))
     }
-    $('select',panel).onchange=e=>setPeriod(e.target.value)
+    const select=$('select',panel)
+    select.onchange=e=>setPeriod(e.target.value)
+    select.disabled=false
   }
   compare.onclick=()=>{
     paired=!paired

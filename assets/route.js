@@ -25,6 +25,7 @@
   jump.addEventListener('change',()=>{
     location.hash='period-'+jump.value
   })
+  jump.disabled=false
   let ticking=false
   function sync(){
     ticking=false

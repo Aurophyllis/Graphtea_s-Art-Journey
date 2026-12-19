@@ -11,7 +11,7 @@ export function heading(name,translation,copy,extra=''){
 }
 
 export function periodSelect(id,label,chosen='01') {
-  return `<label class="select-era">${label} <select id="${id}" aria-label="${label}">
+  return `<label class="select-era">${label} <select id="${id}" aria-label="${label}" disabled>
     ${periods.map(p=>`<option value="${p.id}" ${p.id===chosen?'selected':''}>${p.id}　${p.name}</option>`).join('')}
   </select></label>`
 }

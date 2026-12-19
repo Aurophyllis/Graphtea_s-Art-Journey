@@ -13,6 +13,32 @@ const go=async(page,url)=>{
   await noOverflow(page)
 }
 
+async function slowNavigation(page,home){
+  // A public host can deliver the selectable HTML before the deferred script.
+  for(const [name,script,id,expected] of [
+    ['timeline','route','jump','period-15'],
+    ['sources','sources','source-jump','era-15'],
+    ['wardrobe','wardrobe','period-first','look-04'],
+  ]){
+    const pattern='**/assets/'+script+'.js*'
+    let release
+    const held=new Promise(done=>{release=done})
+    await page.route(pattern,async route=>{await held;await route.continue()})
+    const chooser=page.locator('#'+id)
+    try{
+      await page.goto(home+name+'.html',{waitUntil:'commit'})
+      await chooser.waitFor({state:'attached'})
+      assert(await chooser.isDisabled(),name+' allows input before change handler is ready')
+    }finally{release()}
+    await page.waitForLoadState('domcontentloaded')
+    assert(await chooser.isEnabled())
+    await chooser.selectOption(expected.slice(-2))
+    await page.waitForURL('**/'+name+'.html#'+expected)
+    await page.unroute(pattern)
+  }
+  console.log('Period selectors on slow connections OK',page.viewportSize().width)
+}
+
 async function entrance(page,home,mobile){
   const $=s=>page.locator(s)
   await go(page,home)
@@ -452,7 +478,7 @@ async function widths(page,home){
 
 await run(async({home,open})=>{
   const stages=[
-    ['navigation',async page=>{await entrance(page,home,page.viewportSize().width<720);await checkSources(page,home)}],
+    ['navigation',async page=>{await slowNavigation(page,home);await entrance(page,home,page.viewportSize().width<720);await checkSources(page,home)}],
     ['practice',async page=>{await wardrobe(page,home);await studio(page,home);await journal(page,home)}],
     ['rooms',async page=>galleries(page,home)]
   ]

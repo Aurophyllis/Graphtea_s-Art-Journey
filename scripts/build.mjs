@@ -1,4 +1,5 @@
-import { cp, mkdir, writeFile, readdir, unlink } from 'node:fs/promises'
+import { cp, mkdir, readFile, writeFile, readdir, unlink } from 'node:fs/promises'
+import { createHash } from 'node:crypto'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { rooms } from '../src/content/index.mjs'
@@ -59,11 +60,20 @@ export async function build() {
   await cp(join(root,'assets'),join(output,'assets'),{recursive:true})
   await writeCredits(join(output,'assets'))
   await writeFile(join(output,'assets/catalog.js'),'window.museumIndex='+JSON.stringify(indexRows())+'\n')
+  // A new page must load its matching behavior even when the browser still
+  // has the previous release's script cached. Leave image URLs unchanged.
+  const assetRef=/((?:src|href)=")(assets\/[\w./-]+\.(?:js|css))"/g
+  const files=new Set([...pages.values()].flatMap(html=>[...html.matchAll(assetRef)].map(m=>m[2])))
+  const versions=new Map(await Promise.all([...files].map(async path=>{
+    const bytes=await readFile(join(output,path))
+    return [path,createHash('sha256').update(bytes).digest('hex').slice(0,12)]
+  })))
   for (const file of await readdir(output)) {
     if (/^gallery-\d\d\.html$/.test(file) && !pages.has(file)) await unlink(join(output,file))
   }
   for (const [filename, html] of pages) {
-    await writeFile(join(output,filename),html+'\n')
+    const published=html.replace(assetRef,(_,prefix,path)=>prefix+path+'?v='+versions.get(path)+'"')
+    await writeFile(join(output,filename),published+'\n')
   }
   console.log(`Built ${pages.size} pages → dist/${'\n'}`)
 }

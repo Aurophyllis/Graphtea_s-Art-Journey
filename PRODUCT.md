@@ -36,7 +36,7 @@ Graphtea 是向导，也是作品语言的体验者。她的时代服装、姿�
 
 ## Evidence on Hand
 
-委托方提供本地角色设定图和原有海报供视觉参考。角色创作与真实艺术品分开登记，原始设定图和海报不随网站分发。尚无指定的公共部署地址。
+委托方提供本地角色设定图和原有海报供视觉参考。角色创作与真实艺术品分开登记，原始设定图和海报不随网站分发。[公共入口](https://aurophyllis.github.io/Graphtea_s-Art-Journey/)通过 GitHub Pages 提供，另保留本机启动方式。
 
 ## Product Principles
 

@@ -1,5 +1,14 @@
 # 维护博物馆
 
+## 在线参观与发布
+
+[博物馆入口](https://aurophyllis.github.io/Graphtea_s-Art-Journey/)位于 GitHub Pages 项目子目录。源码保存在 `main`，线上发布使用 `gh-pages` 分支根目录。两者分别更新，单独推送 `main` 不会改变在线展厅。
+
+1. 从准备发布的源码提交做一次干净检出，执行 `npm test`。测试会生成并检查 `dist/`。
+2. 取出最新 `gh-pages` 到独立的工作目录。用本次 `dist/` 中的文件替换上一版网站，保留分支的 `.git` 和根目录的空文件 `.nojekyll`。检查 `index.html` 与 `assets/` 直接位于发布根目录，移除已下架的旧资源。避免把源文件、原始参考资料或本地缓存加入发布分支。
+3. 检查差异并提交，提交说明中记录对应的源码版本。正常推送到 `gh-pages` 后，在[发布记录](https://github.com/Aurophyllis/Graphtea_s-Art-Journey/actions)里确认部署成功。需要回退时，在发布分支用 `git revert` 还原有问题的发布提交。
+4. 匿名打开入口，检查时间长河、画作细节和[纹样画纸](https://aurophyllis.github.io/Graphtea_s-Art-Journey/trace.html#detail-palmettes)。图像、脚本、字体与页内跳转都应沿用项目子路径。在线版与本机版的浏览器存储各自独立。
+
 ## 在本机预览
 
 克隆后进入项目根目录，使用 Node.js 20 或更高版本运行 `npm start`。Windows 也可双击 [启动博物馆.cmd](../启动博物馆.cmd)。默认地址是 [127.0.0.1:4174](http://127.0.0.1:4174/)。启动时会先构建页面。重复启动时，脚本检查同一地址下的馆徽，尽可能沿用已有的博物馆服务。若端口被其他程序占用，请看终端实际打印的地址。

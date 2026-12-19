@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile,readdir,stat} from 'node:fs/promises'
 import {join,dirname} from 'node:path'
+import {createHash} from 'node:crypto'
 import {build,indexRows,output} from '../scripts/build.mjs'
 import {rooms,works} from '../src/content/index.mjs'
 import {spans,windows,bridges,groupAt} from '../src/content/route.mjs'
@@ -204,18 +205,37 @@ test('all static pages, image candidates, search entries, labels and anchor dest
   for(const path of assets)await local(path)
 })
 
+test('each published stylesheet and script has a content version for browser caches',async()=>{
+  const seen=new Map()
+  for(const html of pages.values()){
+    assert(html.includes('assets/base.css?v='))
+    for(const [,path,suffix] of html.matchAll(/(?:href|src)="(assets\/[\w./-]+\.(?:js|css))([^"]*)"/g)){
+      if(!seen.has(path)){
+        const bytes=await readFile(join(output,path))
+        seen.set(path,'?v='+createHash('sha256').update(bytes).digest('hex').slice(0,12))
+      }
+      assert.equal(suffix,seen.get(path),path)
+    }
+  }
+})
+
 test('reader and maintainer documentation links point to available pages, drawings and source files',async()=>{
-  for(const file of ['README.md','docs/maintenance.md','docs/illustration-prompts.md']){
+  const site=new URL('https://aurophyllis.github.io/Graphtea_s-Art-Journey/')
+  const offline=new URL('http://127.0.0.1:4174/')
+  for(const file of ['README.md','docs/maintenance.md','docs/illustration-prompts.md','PRODUCT.md']){
     const md=await readFile(file,'utf8')
+    if(file==='README.md')assert(md.includes(']('+site.href+')'))
     for(const [,path] of md.matchAll(/\]\(([^)]+)\)/g)){
-      if(path.startsWith('https://'))continue
-      if(!path.startsWith('http://')){
+      if(!/^https?:\/\//.test(path)){
         await stat(join(dirname(file),path))
         continue
       }
       const link=new URL(path)
-      assert.equal(link.origin,'http://127.0.0.1:4174')
-      const page=link.pathname.slice(1)||'index.html'
+      if(link.protocol==='https:'&&link.host!==site.host)continue
+      const root=link.host===site.host?site:offline
+      assert.equal(link.origin,root.origin)
+      assert(link.pathname.startsWith(root.pathname),path)
+      const page=link.pathname.slice(root.pathname.length)||'index.html'
       assert(pages.has(page),path)
       const hash=link.hash.slice(1)
       if(page==='trace.html'){
