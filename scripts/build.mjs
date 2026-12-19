@@ -88,7 +88,8 @@ export async function build() {
   }
   for (const [filename, html] of pages) {
     const published=html.replace(assetRef,(_,prefix,path)=>prefix+path+'?v='+versions.get(path)+'"')
-    await writeFile(join(output,filename),published+'\n')
+    // Normalize line endings in imported dimensions and indentation in optional blocks.
+    await writeFile(join(output,filename),published.replace(/\r\n?/g,'\n').replace(/[ \t]+$/gm,'')+'\n')
   }
   console.log(`Built ${pages.size} pages → dist/${'\n'}`)
 }

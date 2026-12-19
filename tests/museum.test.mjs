@@ -232,6 +232,7 @@ test('all static pages, image candidates, search entries, labels and anchor dest
     assert(validAnchor(name,u.hash.slice(1)),page+' → '+ref)
   }
   for(const [file,html] of pages){
+    assert.doesNotMatch(html,/\r|[ \t]+$/m,file+' noncanonical line endings')
     const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1])
     assert.equal(ids.length,new Set(ids).size,file+' duplicate ID')
     assert.equal((html.match(/<h1[\s>]/g)||[]).length,1,file)
