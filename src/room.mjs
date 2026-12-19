@@ -1,3 +1,4 @@
+import {recordPanel} from './fifth/record.mjs'
 import {say,english,localize} from './locale.mjs'
 import {edition,volumeFor} from './edition.mjs'
 import { icon, flourish } from './icons.mjs'
@@ -138,6 +139,7 @@ function questions(p) {
           <div class="note-actions"><span role="status" id="note-state">${say("只保存在当前浏览器","Saved in this browser only")}</span><a class="plain" href="journal.html">${say("打开手册","Open journal")} ${icon('arrow',16)}</a></div>
         </div>
       </div>
+      ${recordPanel(p.id)}
     </div>
   </section>`
 }
@@ -159,7 +161,7 @@ function ending(p){
   </section>
   <nav class="turn wrap" aria-label="${say("相邻展厅","Adjacent galleries")}">
     <a href="${prev?route(prev.id):'timeline.html'}">${icon('back')} ${prev?prev.id+' '+prev.name:say("时间长河","Timeline")}</a>
-    <a href="${next?route(next.id):'journal.html'}">${next?(volumeFor(p.id)!==volumeFor(next.id)?volumeFor(next.id).label+' · ':'')+next.id+' '+next.name:say("回到巡礼手册","Back to journal")} ${icon('arrow')}</a>
+    <a href="${next?route(next.id):'gallery-v5.html'}">${next?(volumeFor(p.id)!==volumeFor(next.id)?volumeFor(next.id).label+' · ':'')+next.id+' '+next.name:say("第五卷 · 当你走进作品","Volume V · Enter the work")} ${icon('arrow')}</a>
   </nav>`
 }
 

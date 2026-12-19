@@ -1,3 +1,4 @@
+import {volumeV,allIds} from './fifth/data.mjs'
 import {say,english} from './locale.mjs'
 import {edition,volumeFor} from './edition.mjs'
 import { readFileSync } from 'node:fs'
@@ -70,7 +71,7 @@ function footer() {
   return `<footer><div class="wrap footer-inner">
     ${brand()}
     <p>${say("与龙娘一起，穿越人类的审美长河。","Journey through art history with a white dragon.")}</p>
-    <nav aria-label="${say("更多信息","More information")}"><a href="journal.html">${say("巡礼手册","Journal")}</a><a href="sources.html">${say("图源与参考","Sources")}</a>
+    <nav aria-label="${say("更多信息","More information")}"><a href="gallery-v5.html">${say("第五卷","Volume V")}</a><a href="flowers.html">${say("花与初见","Flowers")}</a><a href="journal.html">${say("巡礼手册","Journal")}</a><a href="sources.html">${say("图源与参考","Sources")}</a>
     <a href="#top">${say("返回顶部","Back to top")} ${icon('up',15)}</a></nav>
   </div></footer>`
 }
@@ -101,7 +102,7 @@ export function page({area,title,body,description,period,volume=volumeFor(period
   const {periods}=edition()
   file??=period?route(period.id):['timeline','gallery'].includes(area)?volumePath(area,volume):area+'.html'
   const full=title?title+say(' · Graphtea 的艺术史巡礼',' · Graphtea’s Art Journey'):say("Graphtea 的艺术史巡礼 · Graphtea's Art Journey","Graphtea’s Art Journey")
-  const resources=workspace?scripts:[say('catalog','catalog-en'),'app',...scripts]
+  const resources=workspace?scripts:[say('catalog','catalog-en'),'app','keepsake',...scripts]
   return `<!doctype html>
 <html lang="${say('zh-CN','en')}">
 <head>
@@ -109,7 +110,7 @@ export function page({area,title,body,description,period,volume=volumeFor(period
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="${period?.paper||'#fcfaf5'}">
   <title>${esc(full)}</title>
-  <meta name="description" content="${esc(description||say('与龙娘一起，穿越人类的审美长河。从西方与现代艺术到亚洲、非洲、美洲与大洋洲，细看作品，动手实验，写下你自己的审美判断。','Travel through art history with Graphtea, a white dragon. Explore four volumes, compare works of art, try a studio experiment and draw what you see.'))}">
+  <meta name="description" content="${esc(description||say('与龙娘一起，穿越人类的审美长河。从西方与现代艺术到亚洲、非洲、美洲与大洋洲，细看作品，动手实验，写下你自己的审美判断。','Travel through art history with Graphtea, a white dragon. Explore five volumes, compare works of art, try a studio experiment and draw what you see.'))}">
   <link rel="alternate" hreflang="zh-CN" href="${say('', '../')+file}">
   <link rel="alternate" hreflang="en" href="${say('en/','')+file}">
   <link rel="icon" type="image/svg+xml" href="assets/emblem.svg">
@@ -117,7 +118,7 @@ export function page({area,title,body,description,period,volume=volumeFor(period
   ${['base',...styles,...(english()?['english']:[])].map(s=>`<link rel="stylesheet" href="assets/${s}.css">`).join('\n  ')}
   ${['language',...resources].map(s=>`<script src="assets/${s}.js" defer></script>`).join('\n  ')}
 </head>
-<body class="page-${area}${period?' room room-'+period.theme:''}" id="top" data-rooms="${periods.map(p=>p.id).join(' ')}" ${period?`data-period="${period.id}" style="${themeStyle(period)}"`:''}>
+<body class="page-${area}${period?' room room-'+period.theme:''}" id="top" data-rooms="${[...periods.map(p=>p.id),...allIds].join(' ')}" ${period?`data-period="${period.id}" style="${themeStyle(period)}"`:''}>
   ${workspace?'':header(area,volume,file)}
   <main id="main">${body}</main>
   ${workspace?'':footer()+overlays()}
@@ -133,7 +134,7 @@ export function sectionTitle(title,en,level=2){
 
 export function progress(volume) {
   const {periods}=edition()
-  const first=volume?.first||1, last=volume?.last||periods.length
+  const first=volume?.first||1, last=volume?.last||periods.length+allIds.length
   const label=volume?volumeName(volume):say('全馆巡礼','Your journey')
   return `<a class="progress" href="journal.html${volume?'#volume-'+volume.id:''}" data-first="${first}" data-last="${last}" title="${say('在巡礼手册中查看'+label+'进度','View progress in your journal')}">
     <span>${label}</span><progress aria-label="${label+say('进度',' progress')}" value="0" max="${last-first+1}"></progress>
@@ -142,9 +143,9 @@ export function progress(volume) {
 }
 
 export function volumeNav(area,volume){
-  const {volumes}=edition()
+  const volumes=[...edition().volumes,volumeV()]
   return `<nav class="wrap volumes" aria-label="${say("选择巡礼分卷","Choose a volume")}">${volumes.map(v=>
-    `<a href="${volumePath(area,v)}" ${v===volume?'aria-current="page"':''}><i>${v.numeral}</i><span>${v.name}</span></a>`
+    `<a href="${volumePath(area,v)}" ${v.id===volume?.id?'aria-current="page"':''}><i>${v.numeral}</i><span>${v.name}</span></a>`
   ).join('')}</nav>`
 }
 

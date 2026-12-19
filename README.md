@@ -10,13 +10,25 @@
 
 在巴黎，试着从石路的反光里看出一场雨。再去江户，你会看到雨丝一笔笔斜穿木桥。[把两幅雨景放在一起](https://aurophyllis.github.io/Graphtea_s-Art-Journey/compare.html?left=aic20684&right=met55433)，看看你先注意到哪一处。
 
-Graphtea 带你走四条可以随时换乘的路线。展厅编号只标参观次序，各地的艺术会在同一时期并行。分期和年代取教学近似值。每卷都从具体作品出发，鼓励读者在史料和自己的观察之间来回核对。
+Graphtea 带你走过 **5 卷 66 站**。前四卷沿不同历史路线看 36 座展厅，第五卷围绕七条线索串起 30 个互动专题。展厅编号只标参观次序，各地的艺术会在同一时期并行。分期和年代取教学近似值。每卷都从具体作品出发，鼓励读者在史料和自己的观察之间来回核对。
 
 每页顶部都可点 **EN** 或 **中文**，包括描摹室。两种语言共用同一浏览器、同一站点下的收藏、手记、答题记录、进度和线稿。手记保留原文。可在两种界面用中文或英文检索作品、作者与底图。切换时保留当前页面、作品和练习。再次从博物馆入口进入时会记住你的选择。分享时可直接复制[中文页](https://aurophyllis.github.io/Graphtea_s-Art-Journey/index.html)或[英文页](https://aurophyllis.github.io/Graphtea_s-Art-Journey/en/index.html)的地址。
+
+## 第五卷 · 当你走进作品
+
+[沿年代走](https://aurophyllis.github.io/Graphtea_s-Art-Journey/timeline-v5.html)　·　[按主题看](https://aurophyllis.github.io/Graphtea_s-Art-Journey/gallery-v5.html)　·　[翻开七组造型](https://aurophyllis.github.io/Graphtea_s-Art-Journey/wardrobe-v5.html)　·　[我的审美史](https://aurophyllis.github.io/Graphtea_s-Art-Journey/aesthetics.html)
+
+- 先去[花与初见](https://aurophyllis.github.io/Graphtea_s-Art-Journey/flowers.html)。把展签藏起来，在画面上点一下，写下第一眼的感觉。揭签看过来历，再标一次。五张花笺都能重看、打印或保存文字。
+- 在[巴西新具体主义](https://aurophyllis.github.io/Graphtea_s-Art-Journey/gallery-59.html#lab)里折一朵花。展开「留下折法，给下一位」，把七个数字交给朋友。对方可以接着折，看同一朵花会长成什么样。
+- 从任一站点「记下此刻」，重访时可以再次记录。回到[我的审美史](https://aurophyllis.github.io/Graphtea_s-Art-Journey/aesthetics.html)，用形、色、光、触感、空间或记忆找出当时的想法。仅存于当前浏览器，清除数据前请导出。
+
+本卷新增 13 张开放图版，包含同一作品的不同屏面与册页。部分现当代作品请循链接到收藏机构查看。本馆自制的实验图形标为「实验示意」。卷首与七组主题造型共 8 幅，均与馆藏作品分开标注。
 
 ## Explore in English
 
 What makes you stop in front of a work? Follow Graphtea through [36 galleries in four volumes](https://aurophyllis.github.io/Graphtea_s-Art-Journey/en/gallery-all.html). Start by [comparing rain in Paris and Edo](https://aurophyllis.github.io/Graphtea_s-Art-Journey/en/compare.html?left=aic20684&right=met55433), [unrolling a Song landscape](https://aurophyllis.github.io/Graphtea_s-Art-Journey/en/gallery-23.html#lab) or [drawing from a print, a building or a pattern](https://aurophyllis.github.io/Graphtea_s-Art-Journey/en/trace.html?from=atelier&pick=pattern#detail-palmettes). Explore the [timeline](https://aurophyllis.github.io/Graphtea_s-Art-Journey/en/timeline.html), [studio](https://aurophyllis.github.io/Graphtea_s-Art-Journey/en/atelier.html), [wardrobe](https://aurophyllis.github.io/Graphtea_s-Art-Journey/en/wardrobe.html#compare-15-16) and [collection records](https://aurophyllis.github.io/Graphtea_s-Art-Journey/en/sources.html).
+
+[Volume V](https://aurophyllis.github.io/Graphtea_s-Art-Journey/en/gallery-v5.html) adds 30 interactive studies to the first 36 galleries. Try [Flowers at First Sight](https://aurophyllis.github.io/Graphtea_s-Art-Journey/en/flowers.html) before reading the labels. [Fold a flower](https://aurophyllis.github.io/Graphtea_s-Art-Journey/en/gallery-59.html#lab) and pass the seven numbers on to a friend. Revisit [your history of looking](https://aurophyllis.github.io/Graphtea_s-Art-Journey/en/aesthetics.html) to see how a first impression changes. Some modern works are linked to their holding institutions. The teaching models are original exercises.
 
 Choose **EN** or **中文** at the top of any page. Search in either language. The [journal](https://aurophyllis.github.io/Graphtea_s-Art-Journey/en/journal.html) keeps your notes, favourites and sketches in this browser across both languages. It leaves your writing as you wrote it. Export important notes as TXT and drawings as PNG before clearing site data. The public and local sites have separate storage.
 
@@ -42,6 +54,7 @@ npm start
 | [第二卷 · 现代艺术](https://aurophyllis.github.io/Graphtea_s-Art-Journey/gallery-v2.html) | 17–22　欧美现代艺术选讲，色彩、拼贴、摄影与建筑 | [把一件静物从两个角度看](https://aurophyllis.github.io/Graphtea_s-Art-Journey/gallery-18.html#lab) |
 | [第三卷 · 亚洲艺术](https://aurophyllis.github.io/Graphtea_s-Art-Journey/gallery-v3.html) | 23–29　从中国笔墨和瓷器，到朝鲜半岛、日本、南亚与爪哇 | [慢慢展读《夏山图》](https://aurophyllis.github.io/Graphtea_s-Art-Journey/gallery-23.html#lab) · [为海浪套色](https://aurophyllis.github.io/Graphtea_s-Art-Journey/gallery-27.html#lab) · [画蜡线再染布](https://aurophyllis.github.io/Graphtea_s-Art-Journey/gallery-29.html#lab) |
 | [第四卷 · 世界诸地](https://aurophyllis.github.io/Graphtea_s-Art-Journey/gallery-v4.html) | 30–36　从伊朗书页到非洲、美洲与大洋洲的器物和织物 | [用砝码称金](https://aurophyllis.github.io/Graphtea_s-Art-Journey/gallery-31.html#lab) · [转动陶杯](https://aurophyllis.github.io/Graphtea_s-Art-Journey/gallery-33.html#lab) |
+| [第五卷 · 当你走进作品](https://aurophyllis.github.io/Graphtea_s-Art-Journey/gallery-v5.html) | 37–66　从凸镜里的行人到由你选择顺序的网络叙事 | [试织一幅画](https://aurophyllis.github.io/Graphtea_s-Art-Journey/gallery-45.html#lab) · [改变线距](https://aurophyllis.github.io/Graphtea_s-Art-Journey/gallery-56.html#lab) · [换个开头](https://aurophyllis.github.io/Graphtea_s-Art-Journey/gallery-66.html#lab) |
 
 [在同一段年月里看不同地区的作品](https://aurophyllis.github.io/Graphtea_s-Art-Journey/timeline-v3.html#parallel-time)。切换六个时段，核对各件展品的年代。点「并看前两件」可以换画，也可以直接从[作品并看](https://aurophyllis.github.io/Graphtea_s-Art-Journey/compare.html)的 26 组观察问题出发。用「只看明暗」暂时去掉颜色，交换左右位置，最后再打开 Graphtea 的发现。地址栏会保留当前两件作品，复制链接即可分享这一组。
 
@@ -54,7 +67,7 @@ npm start
 | [时代衣橱](https://aurophyllis.github.io/Graphtea_s-Art-Journey/wardrobe.html#compare-15-16) | 把印象主义的白纱和后印象主义的蓝裙放在一起，观察反光和旋转的笔势。还可以对照同一时代的两幅造型。 |
 | [描摹室](https://aurophyllis.github.io/Graphtea_s-Art-Journey/trace.html?from=atelier#guide-atelier) | 从耳边挑一绺长发，由重到轻画到发梢。按 `V` 隐藏底图，看看线条能否独立交代体积。 |
 
-[全部 36 座展厅](https://aurophyllis.github.io/Graphtea_s-Art-Journey/gallery-all.html)共收录 **89 件展品与遗址图像、267 处局部观察、36 组辅助线、36 项视觉实验、72 幅时代造型和 74 道观察题**。展厅末尾可以自行标记完成。[巡礼手册](https://aurophyllis.github.io/Graphtea_s-Art-Journey/journal.html)分别记录各卷与全馆进度，也收着你的收藏、笔记和练习。沿用原浏览器和原地址时，第一卷的旧记录可以继续使用。
+[前四卷的 36 座展厅](https://aurophyllis.github.io/Graphtea_s-Art-Journey/gallery-all.html)共收录 **89 件展品与遗址图像、267 处局部观察、36 组辅助线、36 项视觉实验、72 幅时代造型和 74 道观察题**。展厅末尾可以自行标记完成。[巡礼手册](https://aurophyllis.github.io/Graphtea_s-Art-Journey/journal.html)分别记录各卷与全馆进度，也收着你的收藏、笔记和练习。沿用原浏览器和原地址时，第一卷的旧记录可以继续使用。
 
 ## 用一支黑笔练习
 
@@ -62,16 +75,16 @@ npm start
 
 | 选择底图 | 现在试一笔 |
 | --- | --- |
-| [名画 · 50 例](https://aurophyllis.github.io/Graphtea_s-Art-Journey/trace.html?from=atelier&pick=painting#art-pearl) | [《戴珍珠耳环的少女》](https://aurophyllis.github.io/Graphtea_s-Art-Journey/trace.html#art-pearl)的下颌线可以在哪里断开？ |
+| [名画 · 61 例](https://aurophyllis.github.io/Graphtea_s-Art-Journey/trace.html?from=atelier&pick=painting#art-pearl) | [《戴珍珠耳环的少女》](https://aurophyllis.github.io/Graphtea_s-Art-Journey/trace.html#art-pearl)的下颌线可以在哪里断开？ |
 | [建筑 · 22 例](https://aurophyllis.github.io/Graphtea_s-Art-Journey/trace.html?from=atelier&pick=architecture#study-met268866) | 对照[巴黎圣母院西立面](https://aurophyllis.github.io/Graphtea_s-Art-Journey/trace.html#study-met268866)，由玫瑰窗向上定中轴，再安排双塔。 |
-| [纹样 · 41 例](https://aurophyllis.github.io/Graphtea_s-Art-Journey/trace.html?from=atelier&pick=pattern#detail-palmettes) | 跟着[希腊陶瓶的棕榈叶纹](https://aurophyllis.github.io/Graphtea_s-Art-Journey/trace.html#detail-palmettes)画一对扇叶，再切换到[同一只瓶的回纹](https://aurophyllis.github.io/Graphtea_s-Art-Journey/trace.html#detail-meander)。 |
-| [器物 · 13 例](https://aurophyllis.github.io/Graphtea_s-Art-Journey/trace.html?from=atelier&pick=object#art-met39666) | 画青花罐，先定器身中轴和最宽处的弧，再添一条绕到背面的龙。 |
+| [纹样 · 42 例](https://aurophyllis.github.io/Graphtea_s-Art-Journey/trace.html?from=atelier&pick=pattern#detail-palmettes) | 跟着[希腊陶瓶的棕榈叶纹](https://aurophyllis.github.io/Graphtea_s-Art-Journey/trace.html#detail-palmettes)画一对扇叶，再切换到[同一只瓶的回纹](https://aurophyllis.github.io/Graphtea_s-Art-Journey/trace.html#detail-meander)。 |
+| [器物 · 14 例](https://aurophyllis.github.io/Graphtea_s-Art-Journey/trace.html?from=atelier&pick=object#art-met39666) | 画青花罐，先定器身中轴和最宽处的弧，再添一条绕到背面的龙。 |
 | [摄影 · 3 例](https://aurophyllis.github.io/Graphtea_s-Art-Journey/trace.html?from=atelier&pick=photo#art-loc8c52415) | 看杂货铺的货架，挑出三条最长的线，把重复的小物件留到最后。 |
 
-画室共有 **218 张底图**。89 件展品和遗址、72 幅时代造型、一张白龙娘铅笔肖像、26 张补充馆藏图版，另有 30 张局部练习。上面的题材是从中选出的练习入口，所有底图都可以通过图名菜单换选。筛选支持分卷和展厅。年代和取景说明见[图源与参考](https://aurophyllis.github.io/Graphtea_s-Art-Journey/sources.html)。
+画室共有 **239 张底图**。前四卷的 89 件展品和遗址、第五卷的 13 张开放图版、80 幅向导造型、一张白龙娘铅笔肖像、26 张补充馆藏图版，另有 30 张局部练习。上面的题材是从中选出的练习入口，所有底图都可以通过图名菜单换选。筛选支持分卷和展厅。年代和取景说明见[图源与参考](https://aurophyllis.github.io/Graphtea_s-Art-Journey/sources.html)。
 
 - 默认在淡化的底图上描摹。按 `C` 开启「对临」，在等大的白纸上看图起稿。两边同步缩放，拖动参考图可移动两边。再按一次，叠回原作检查偏差。
-- 每厅主作都有一组辅助线。打开[《麦垛》的轮廓示意](https://aurophyllis.github.io/Graphtea_s-Art-Journey/trace.html?from=room&lines=1#art-aic81545)，按 `G` 开关金线和虚线。也可以先在展厅里打开辅助线，再点「描摹」把它带进来。
+- 前四卷每厅主作都有一组辅助线。打开[《麦垛》的轮廓示意](https://aurophyllis.github.io/Graphtea_s-Art-Journey/trace.html?from=room&lines=1#art-aic81545)，按 `G` 开关金线和虚线。也可以先在展厅里打开辅助线，再点「描摹」把它带进来。
 - 数位笔按压力改变线宽，鼠标或手指保持等宽。「粗细」分别记住本次练习的黑笔和橡皮大小。「底图」调整参考图的显隐程度。
 - `B` 用笔，`E` 用橡皮，`[` 和 `]` 调粗细，`V` 隐藏或显示底图。`Ctrl/⌘ + Z` 撤销，附加 `Shift` 重做。
 - 滚轮缩放，按住空格拖动或按 `H` 使用移动工具。触屏可以双指缩放和平移。按 `0` 回到全图。
@@ -88,7 +101,7 @@ npm run build
 npm test
 ```
 
-构建生成 104 个静态页面，中文 52 页在 `dist/`，英文 52 页在 `dist/en/`，共用 `dist/assets/` 下的图像、字体和脚本。可用任意常规静态服务器托管整个目录。`npm test` 核对分期、展品、图像来源、实验参数、练习、站内链接和两种语言的内容对应关系。
+构建生成 174 个静态页面，中文 87 页在 `dist/`，英文 87 页在 `dist/en/`，共用 `dist/assets/` 下的图像、字体和脚本。可用任意常规静态服务器托管整个目录。`npm test` 核对分期、展品、图像来源、实验参数、练习、站内链接和两种语言的内容对应关系。
 
 要运行交互测试，先安装开发依赖并在本机准备 Chrome 或 Edge。
 
@@ -98,11 +111,12 @@ npm run test:ui
 npm run test:access
 ```
 
-验证语言切换和两种语言共用的参观记录可运行 `npm run test:languages`。只验证分卷、并看、跨卷跳转和手势可运行 `npm run test:volumes`。只验证描摹可运行 `npm run test:trace`。测试使用临时浏览器和临时端口，不读取个人参观记录。浏览器测试中的笔压来自模拟输入，实物数位板仍取决于设备和驱动。
+单独检查第五卷与个人手记可运行 `npm run test:fifth`。验证语言切换和两种语言共用的参观记录可运行 `npm run test:languages`。只验证分卷、并看、跨卷跳转和手势可运行 `npm run test:volumes`。只验证描摹可运行 `npm run test:trace`。测试使用临时浏览器和临时端口，不读取个人参观记录。浏览器测试中的笔压来自模拟输入，实物数位板仍取决于设备和驱动。
 
 | 想改动的内容 | 从这里开始 |
 | --- | --- |
 | 中英文内容与切换 | [英文词表](src/en/) · [构建时翻译](src/locale.mjs) · [浏览器语言切换](assets/language.js) |
+| 第五卷与特展 | [选题](src/fifth/atlas.mjs) · [展厅](src/fifth/pages.mjs) · [展签](src/fifth/flowers.mjs) · [图版](src/fifth/plates.json) · [造型与生成提示词](docs/volume-v-art.md) |
 | 分卷与跨卷比较 | [分卷索引](src/content/volumes.mjs) · [并看主题](src/content/dialogues.mjs) · [并看页](src/compare.mjs) |
 | 教学内容、分期、作品与造型 | [内容索引](src/content/index.mjs) · [时间路线](src/content/route.mjs) · [旅行造型](src/content/looks.mjs) |
 | 观察实验与辅助线 | [实验参数](src/content/experiments.mjs) · [观察辅助线](src/content/diagrams.mjs) |

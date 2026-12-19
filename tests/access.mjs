@@ -24,12 +24,13 @@ await run(async({open,home})=>{
   }
   for(const prefix of ['','en/'])for(const width of [1440,390]){
     const page=await open(width)
-    const pages=['index','timeline','gallery','gallery-all','compare','timeline-v2','gallery-v2','timeline-v3','gallery-v3','timeline-v4','gallery-v4','atelier','wardrobe','journal','sources','trace',...rooms.map(r=>'gallery-'+r.id)]
+    const pages=['index','timeline','gallery','gallery-all','compare','timeline-v2','gallery-v2','timeline-v3','gallery-v3','timeline-v4','gallery-v4','atelier','wardrobe','journal','sources','trace',...rooms.map(r=>'gallery-'+r.id),
+      'gallery-v5','timeline-v5','wardrobe-v5','aesthetics','flowers',...Array.from({length:30},(_,i)=>'gallery-'+(i+37))]
     for(const name of pages){
       await page.goto(home+prefix+name+'.html')
       await page.addScriptTag({path:axe})
       await audit(page,prefix+name+width)
-      if(/^gallery-\d\d$/.test(name)){
+      if(/^gallery-\d\d$/.test(name)&&Number(name.slice(-2))<=36){
         // Theme-specific picture frames should never mask the keyboard indicator.
         await page.locator('.opening-text .filled').focus()
         await page.keyboard.press('Tab')
@@ -49,7 +50,11 @@ await run(async({open,home})=>{
         'gallery-08':['[data-diagram]'],
         'gallery-15':['[data-spot]:visible','[data-costume="study"]'],
         'gallery-23':['[data-diagram]','[data-choice="1"]'],
-        'gallery-30':['[data-costume="study"]']
+        'gallery-30':['[data-costume="study"]'],
+        'gallery-37':['.object [data-full]'],
+        'gallery-59':['#transfer summary','#flatten'],
+        'wardrobe-v5':['#look-pair [data-full]:visible'],
+        'flowers':['[data-do="reveal"]','#lab-button']
       }
       if(name==='trace')await page.waitForSelector('#ink:visible')
       for(const selector of checks[name]||[]){

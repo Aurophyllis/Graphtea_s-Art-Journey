@@ -1,3 +1,7 @@
+import {extraModels} from '../src/fifth/looks.mjs'
+import {plates,topics as v5topics} from '../src/fifth/data.mjs'
+import {settings} from '../src/fifth/workshop.mjs'
+import {fifthRows} from '../src/fifth/pages.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile,readdir,stat} from 'node:fs/promises'
@@ -142,12 +146,12 @@ test('each experiment has its own mode and legal slider defaults',()=>{
   }
 })
 
-test('218 models have an original, thumbnail, exercise and independent draft key',async()=>{
-  assert.equal(templates.length,218)
+test('239 models have an original, thumbnail, exercise and independent draft key',async()=>{
+  assert.equal(templates.length,239)
   // Published draft IDs and anchors from the first edition must remain addressable.
   const legacy=templates.slice(0,111).map(t=>t.key).join('|')
   assert.equal(createHash('sha256').update(legacy).digest('hex'),'3a59895887f3fd6a10027999fb6bc5ed550c08adfaf8990156b0dcf1fc947c16')
-  assert.equal(templates.length,1+rooms.length*2+works.length+sheets.length)
+  assert.equal(templates.length,1+rooms.length*2+works.length+sheets.length+extraModels().length)
   assert.equal(new Set(templates.map(t=>t.key)).size,templates.length)
   assert.equal(new Set(templates.map(t=>t.hint)).size,templates.length)
   for(const t of templates){
@@ -160,7 +164,7 @@ test('218 models have an original, thumbnail, exercise and independent draft key
 })
 
 test('tracing subjects span every room, with separate draft keys, valid frames and an attributed source',()=>{
-  assert.deepEqual(topics.map(t=>[t.key,t.count]),[['painting',50],['architecture',22],['pattern',41],['object',13],['photo',3]])
+  assert.deepEqual(topics.map(t=>[t.key,t.count]),[['painting',61],['architecture',22],['pattern',42],['object',14],['photo',3]])
   for(const topic of topics)assert(templates.some(t=>t.key===topic.start&&t.subject===topic.key))
   assert.equal(sheets.length,56)
   assert.equal(Object.keys(studies).length,26)
@@ -209,6 +213,12 @@ test('all published images and previews carry the corresponding source or illust
     }))
     assert.equal(...prompts)
     if(!path.startsWith('assets/guide/')){
+      if(path.startsWith('assets/fifth/')){
+        const p=plates[path.split('/').at(-1).slice(0,-5)]
+        if(p)for(const field of [p.url,p.image,p.rights])assert(prompts[0].includes(field))
+        else assert.match(prompts[0],/Graphtea/)
+        continue
+      }
       const index=path.startsWith('assets/study/')?studies:collection
       const item=index[path.split('/').at(-1).split('.')[0]]
       for(const field of [item.url,item.image,item.rights])assert(prompts[0].includes(field))
@@ -217,7 +227,7 @@ test('all published images and previews carry the corresponding source or illust
 })
 
 test('both languages have identical routes, anchors, answer keys, detail coordinates and drawing references',()=>{
-  assert.equal(pages.size,104)
+  assert.equal(pages.size,174)
   const han=/\p{Script=Han}/u
   const attrs=(html,attr)=>[...html.matchAll(new RegExp('\\s'+attr+'="([^"]+)"','g'))].map(m=>m[1])
   for(const [file,html] of pages){
@@ -287,7 +297,7 @@ test('all static pages, image candidates, search entries, labels and anchor dest
     for(const [,srcset] of html.matchAll(/\ssrcset="([^"]+)"/g))for(const src of srcset.split(','))check(file,src.trim().split(/\s+/)[0])
   }
   const rows=indexRows()
-  assert.equal(rows.length,rooms.length*4+works.length+2+topics.length+sheets.length+volumes.length+dialogues.length)
+  assert.equal(rows.length,rooms.length*4+works.length+2+topics.length+sheets.length+volumes.length+dialogues.length+fifthRows().length)
   for(const prefix of ['','en/']){
     const text=await readFile(join(output,'assets',prefix?'catalog-en.js':'catalog.js'),'utf8')
     const published=JSON.parse(text.replace('window.museumIndex=',''))
@@ -354,5 +364,28 @@ test('reader and maintainer documentation links point to available pages, drawin
         for(const id of hash.split('-').slice(1))assert(rooms.some(r=>r.id===id),id)
       }else if(hash)assert(pages.get(page).includes('id="'+hash+'"'),hash)
     }
+  }
+})
+
+test('Volume V has 30 bilingual stations, distinct experiments and first-party collections',()=>{
+  assert.equal(v5topics().length,30)
+  assert.equal(new Set(Object.values(settings).map(a=>a[0])).size,30)
+  assert.equal(extraModels().length,21)
+  for(const row of v5topics()){
+    assert.ok(/^https:\/\//.test(row.url))
+    for(const entry of [row.context,row.question,row.analysis,row.reflection,row.exercise])nonempty(entry)
+    for(const prefix of ['','en/']){
+      const html=pages.get(prefix+route(row.id))
+      assert.ok(html.includes('data-study="'+settings[row.id][0]+'"')||html.includes('data-special="'+row.id+'"'))
+      for(const name of ['lab','reflection','studies'])assert.ok(html.includes('id="'+name+'"'))
+      assert.ok(pages.get(prefix+'timeline-v5.html').includes('id="period-'+row.id+'"'))
+      assert.ok(pages.get(prefix+'journal.html').includes('data-note="'+row.id+'"'))
+    }
+  }
+  for(const [key,r] of Object.entries(plates)){
+    assert.equal(r.rights,'CC0')
+    assert.match(r.sourceHash,/^[a-f0-9]{64}$/)
+    assert.ok(pages.get('sources.html').includes('id="v5-'+key+'"'))
+    assert.ok(templates.some(t=>t.key==='fifth-'+key))
   }
 })

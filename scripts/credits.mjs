@@ -1,3 +1,4 @@
+import {plates} from '../src/fifth/data.mjs'
 import {readFile,writeFile,readdir} from 'node:fs/promises'
 import {join} from 'node:path'
 import {collection} from '../src/layout.mjs'
@@ -33,7 +34,9 @@ export async function credits(){
     for(const suffix of ['','-sm'])records.set(folder+'/'+id+suffix+'.webp',origin)
   }
   for(const [id,instruction] of originals)add('guide',id,instruction)
-  for(const [folder,index] of [['art',collection],['study',studies]])for(const [id,r] of Object.entries(index)){
+  const fifth=await readFile(new URL('../docs/volume-v-art.md',import.meta.url),'utf8')
+  for(const [,id,prompt] of fifth.replaceAll('\r','').matchAll(/`assets\/fifth\/([\w-]+)\.webp`\n+```text\n([\s\S]*?)\n```/g))add('fifth',id,prompt)
+  for(const [folder,index] of [['art',collection],['study',studies],['fifth',plates]])for(const [id,r] of Object.entries(index)){
     const license={'CC BY 4.0':'https://creativecommons.org/licenses/by/4.0/','CC BY-SA 4.0':'https://creativecommons.org/licenses/by-sa/4.0/'}[r.rights]
     add(folder,id,[r.original,r.artist,r.date,r.credit,r.url,r.image,r.rights,license,'Resized and encoded as WebP.'].filter(Boolean).join('\n'))
   }
@@ -43,7 +46,7 @@ export async function credits(){
 // WebP credits live beside the rasters. The browser never has to fetch them.
 export async function writeCredits(root){
   const origins=await credits()
-  for(const folder of ['art','guide','study']){
+  for(const folder of ['art','guide','study','fifth']){
     const names=await readdir(join(root,folder))
     for(const name of names.filter(n=>n.endsWith('.webp'))){
       const prompt=origins.get(folder+'/'+name)

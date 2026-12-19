@@ -44,6 +44,7 @@ function entries(){
         </select>
       </label>
     </div>
+    <div class="v5-cross"><a class="plain" href="gallery-v5.html#paths">${say('第五卷 · 30 个专题实验','Volume V · 30 more experiments')} ${icon('arrow',18)}</a><a class="plain" href="gallery-59.html#lab">${say('折一朵花','Fold a flower')}</a><a class="plain" href="gallery-56.html#lab">${say('欧普线条','Op art')}</a></div>
     <nav aria-label="${say("按时期选择实验","Choose an experiment by period")}" class="lab-index">${rooms.map(p=>{
       const e=experiments[p.id]
       return `<a href="#lab-${p.id}" data-volume="${volumeFor(p.id).id}" data-exercise="${p.id}" data-field="${e.field}">

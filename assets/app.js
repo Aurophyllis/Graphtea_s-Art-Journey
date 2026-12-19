@@ -224,7 +224,7 @@ const Museum = (() => {
       const name=btn.dataset.title
       $('#view-title').textContent=name
       const link=$('#view-trace')
-      const source=/^(?:\.\.\/)?assets\/(art|guide)\/([a-z0-9-]+)\.webp$/.exec(btn.dataset.full)
+      const source=/^(?:\.\.\/)?assets\/(art|guide|fifth)\/([a-z0-9-]+)\.webp$/.exec(btn.dataset.full)
       link.hidden=!source
       if(source){
         const from=['wardrobe','journal','atelier'].find(n=>document.body.classList.contains('page-'+n))||'room'

@@ -378,7 +378,7 @@
   function backLink(){
     const back=$('#return')
     const room='gallery-'+model.id+'.html'
-    const originalPlace=model.kind==='exercise'?room+'#studies':model.kind==='art'?room+'#work-'+model.source:room+(model.kind==='study'?'?look=study':'')+'#guide'
+    const originalPlace=model.returnTo||(model.kind==='exercise'?room+'#studies':model.kind==='art'?room+'#work-'+model.source:room+(model.kind==='study'?'?look=study':'')+'#guide')
     const pair=params.get('pair')
     const look=model.id+(model.kind==='study'?'-study':'')
     const duo=pair?.match(/^(\d{2}(?:-study)?)-(\d{2}(?:-study)?)$/)
@@ -386,13 +386,14 @@
     const studio=model.kind==='art'?'atelier.html#lab-'+model.id:'atelier.html'
     const duoWorks=[params.get('left'),params.get('right')]
     const returnPair=from==='compare'&&duoWorks.every(id=>templates.some(t=>t.kind==='art'&&t.source===id))
-    const [href,name]=returnPair?['compare.html?left='+duoWorks[0]+'&right='+duoWorks[1],say("作品并看","comparison")]:
+    const flowerKey=({'fifth-irises-right':'korin','fifth-irises-left':'korin','fifth-mucha':'mucha','fifth-redon':'redon','study-met375808':'morris','art-aic16568':'monet'})[model.key]
+    const [href,name]=from==='flowers'&&flowerKey?['flowers.html#'+flowerKey,say('花与初见','Flowers')]:model.volume==='v5'&&model.kind==='story'&&from!=='journal'?[originalPlace,say("第五卷衣橱","volume V wardrobe")]:returnPair?['compare.html?left='+duoWorks[0]+'&right='+duoWorks[1],say("作品并看","comparison")]:
       from==='journal'?['journal.html#drawings',say("巡礼手册","journal")]:from==='atelier'||model.kind==='sketch'?[studio,say("艺术工坊","studio")]:
       from==='wardrobe'&&!model.source?[wardrobe,say("时代衣橱","wardrobe")]:[originalPlace,say("展厅","gallery")]
     back.href=href
     back.title=say("返回","Back to ")+name
     back.setAttribute('aria-label',back.title)
-    $('#trace-credit').href='sources.html#'+(model.source?'source-'+model.source:'guide-images')
+    $('#trace-credit').href='sources.html#'+(model.volume==='v5'?'v5-'+model.source:model.source?'source-'+model.source:'guide-images')
   }
   function related(){
     const list=$('#related')

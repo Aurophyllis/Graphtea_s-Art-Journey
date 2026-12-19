@@ -1,3 +1,4 @@
+import {topics as fifthTopics,volumeV,studyImage} from './fifth/data.mjs'
 import {say} from './locale.mjs'
 import {edition} from './edition.mjs'
 import {icon} from './icons.mjs'
@@ -7,7 +8,7 @@ import {heading} from './route.mjs'
 import {volumeName,volumeRooms} from './content/volumes.mjs'
 
 function ledger(){
-  const {rooms,volumes}=edition()
+  const rooms=[...edition().rooms,...fifthTopics()],volumes=[...edition().volumes,volumeV()]
   return `<section class="ledger">
     <div class="wrap">
       <div class="section-row">${sectionTitle(say("参观足迹","Your visits"),'Visits')}
@@ -37,10 +38,10 @@ function drawingShelf(){
 function favourites(){
   const {works}=edition()
   return `<section class="wrap journal-part" id="favourites">
-    <div class="section-row">${sectionTitle(say("收藏的作品","Saved works"),'Collection')}
+    <div class="section-row">${sectionTitle(say("收藏的作品与专题","Saved works and studies"),'Collection')}
       <a class="plain" href="gallery.html">${say("回看展厅","Browse galleries")} ${icon('arrow',16)}</a>
     </div>
-    <p class="fine" id="empty-saved">${say("在作品下方点「收藏」，想再看一眼的画就会留在这里。","Select Save under a work to keep it here for another look.")}</p>
+    <p class="fine" id="empty-saved">${say("在作品或专题页点「收藏」，想再看一眼的内容就会留在这里。","Select Save on a work or a study to keep it here.")}</p>
     <div class="shelf">
       ${works.map(w=>`<article data-favourite="${w.id}" hidden>
         <figure>
@@ -51,6 +52,14 @@ function favourites(){
         <p class="fine">${w.author}</p>
         <div class="actions">${traceLink('art',w.id,'journal')}
           <button type="button" class="plain" data-save="${w.id}" aria-pressed="true" title="${say("从收藏移除","Remove from saved works")}">${icon('bookmark',17)}<span>${say("已收藏","Saved")}</span></button>
+        </div>
+      </article>`).join('')}
+      ${fifthTopics().map(a=>`<article data-favourite="topic-${a.id}" hidden>
+        <figure><a href="${route(a.id)}"><img loading="lazy" src="${studyImage(a)}" alt="${esc(a.name)}"></a></figure>
+        <h3><a href="${route(a.id)}">${a.id} · ${a.name}</a></h3>
+        <p class="fine">${a.question}</p>
+        <div class="actions"><a href="${route(a.id)}#lab" class="plain">${say('回到实验','Experiment')}</a>
+         <button type="button" class="plain" data-save="topic-${a.id}" aria-pressed="true">${icon('bookmark',17)}<span>${say("已收藏","Saved")}</span></button>
         </div>
       </article>`).join('')}
     </div>
@@ -65,7 +74,7 @@ function observations(){
     </div>
     <p class="fine" id="empty-notes">${say("在展厅的「我的观察」里留下一句感想，就能在这里把不同时代的发现连起来。","Leave a thought in My notes in any gallery. Return here to connect what you found across periods.")}</p>
     <div class="entries">
-      ${rooms.map(p=>`<article class="entry" data-note="${p.id}" data-label="${esc(p.name)}" hidden>
+      ${[...rooms,...fifthTopics()].map(p=>`<article class="entry" data-note="${p.id}" data-label="${esc(p.name)}" hidden>
         <div><h3>${p.id}　${p.name}</h3><a href="${route(p.id)}#reflection" class="plain">${say("回厅编辑","Edit in gallery")} ${icon('upper',16)}</a></div>
         <div><p class="fine">${p.reflection}</p><p class="note"></p></div>
       </article>`).join('')}
@@ -79,12 +88,14 @@ export function journalPage(){
   return page({area:'journal',title:say("巡礼手册","Journal"),styles:['halls','journal'],scripts:['vendor/perfect-freehand','sketchbook','journal'],
     body:heading(say("巡礼手册","Journal"),'Journal',say("记录保存在当前浏览器和地址下。清除网站数据前，请导出想保留的笔记和线稿。","Your journal stays in this browser at this address. Export any notes and drawings you want to keep before clearing site data."),progress())+`
       <nav class="wrap journal-nav" aria-label="${say("手册章节","Journal sections")}">
+        <a class="plain" href="aesthetics.html">${icon('star',17)}${say("我的审美史","My history of looking")}</a>
+        <a class="plain" href="flowers.html#notes">${say("我的花笺","Flower journal")}</a>
         <a class="plain" href="#drawings">${icon('nib',17)}${say("我的线稿","My sketches")}</a>
-        <a class="plain" href="#favourites">${icon('bookmark',17)}${say("收藏的作品","Saved works")}</a>
+        <a class="plain" href="#favourites">${icon('bookmark',17)}${say("收藏的作品与专题","Saved works and studies")}</a>
         <a class="plain" href="#observations">${icon('quill',17)}${say("我的观察","My notes")}</a>
       </nav>
       ${ledger()}${drawingShelf()}${favourites()}${observations()}
-      ${jsonData('keys',choices)}
+      ${jsonData('keys',[...choices,...fifthTopics().map(()=>[])])}
       ${jsonData('drawing-index',models().map(({key,title,era})=>({key,title,era})))}
     `})
 }

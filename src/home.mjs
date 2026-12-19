@@ -1,3 +1,4 @@
+import {fifthFeature} from './fifth/sections.mjs'
 import {say} from './locale.mjs'
 import {edition} from './edition.mjs'
 import {page, route, progress, sectionTitle, painting, volumeNav, esc} from './layout.mjs'
@@ -100,6 +101,7 @@ function river(){
       <h2>${say("人类如何用形、色、光与想象，<br>回答「美是什么」？","How do we use form, colour, light and imagination<br>to answer the question “What is beauty?”")}</h2>
       <div role="group" class="river-pick" aria-label="${say("切换时间长河","Choose a timeline")}">
         ${volumes.map(v=>`<button type="button" aria-controls="river-${v.id}" data-current="${v.id}" aria-pressed="${v.id===1}">${v.name}</button>`).join('')}
+        <a class="plain" href="timeline-v5.html">${say('当你走进作品','Enter the work')} ${icon('upper',15)}</a>
       </div>
       ${volumes.map(riverPanel).join('')}
     </div>
@@ -136,5 +138,5 @@ function onward(){
 }
 
 export function homePage(){
-  return page({area:'index', body:hero()+volumeNav('gallery')+featured()+river()+encounter()+onward(), styles:['home'], scripts:['home']})
+  return page({area:'index', body:hero()+volumeNav('gallery')+fifthFeature()+featured()+river()+encounter()+onward(), styles:['home'], scripts:['home']})
 }

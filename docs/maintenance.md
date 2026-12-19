@@ -28,7 +28,7 @@
 2. 共同的分卷与机构名称见 [museum.json](../src/en/museum.json)，分期见 [atlas.json](../src/en/atlas.json)，并看问题见 [pairs.json](../src/en/pairs.json)。[locale.mjs](../src/locale.mjs) 核对缺译、空译和重复键，按语言转换正文。保留原始的归属和年代限定词。对人名、作品标题及音译，优先参照 [馆藏原题](../src/content/collections.json)。
 3. 页面模板和浏览器内生成的按钮、状态、读屏提示用 `say(中文, 英文)` 提供两种文字。需要图像路径时留意英语版相对目录。浏览器新建的图像使用 `assetBase`，模板中的静态路径由构建脚本统一调整。馆内搜索与画室选图都会索引两种语言。索引中的另一种语言供检索，搜索结果显示所在页面的语言。
 4. [language.js](../assets/language.js) 只在使用切换链接或 `?lang=en`、`?lang=zh` 时写入 `graphtea.language.v1`。裸入口 `/` 读取偏好，明确分享的 `index.html`、`en/` 和各展厅路径按地址显示。切换前通过 `language.onSwitch` 暂存界面选项，在相同标签页读取一次。页内操作的状态与参观者持久记录分开，手记不翻译，线稿不另建副本。
-5. 重新运行 `npm test` 检查 52 对静态页、两份搜索目录、标记坐标、题目与画纸编号。`npm run test:languages` 还会在浏览器里切换语言、跨语言搜索、导出手记与恢复线稿。`npm run test:ui` 会走完两种语言的全部展厅。检查长标题、选择器、窄屏换行时可用 `node tests/languages.mjs --shots`。
+5. 重新运行 `npm test` 检查 87 对静态页、两份搜索目录、标记坐标、题目与画纸编号。`npm run test:languages` 还会在浏览器里切换语言、跨语言搜索、导出手记与恢复线稿。`npm run test:ui` 会走完两种语言的全部展厅。检查长标题、选择器、窄屏换行时可用 `node tests/languages.mjs --shots`。
 
 ## 内容与页面
 
@@ -48,6 +48,14 @@
 
 新增作品时，先核对馆藏号、作品与图像各自的来源、明确可用的图像许可，再编写展签。写清不确定的定年或归属。区分原件、复原、临本、后世的建筑记录和教学示意。用一处可以在图上点出的细节支持一个判断。每个展厅末尾列有进一步核对资料的入口。
 
+### 第五卷与「花与初见」
+
+[专题数据](../src/fifth/data.mjs)合并七组主题的[选题和参考](../src/fifth/atlas.mjs)、[前半卷](../src/fifth/chapters.mjs)与[后半卷](../src/fifth/chapters-late.mjs)的双语展签。37–66 采用作品或事件纪年，允许并行与跨时代对读。专题单独生成页面，保留原有 01–36 的路由和存储键。
+
+- [图版登记](../src/fifth/plates.json)保存 13 张馆藏图像的永久链接、图版地址与许可。新增导览插画分卷首和七组主题，参见[造型说明](../src/fifth/looks.mjs)和[绘制记录](volume-v-art.md)。
+- [实验配置](../src/fifth/workshop.mjs)对应[教学图形和手势](../assets/fifth-work.js)。[线距与铰链](../assets/fifth-special.js)使用各自的几何模型。19 张实验题图由 `node scripts/study-prints.mjs` 从本馆实验的矢量元素导出，需要已安装的浏览器测试依赖。修改实验后可运行此命令，再重新构建。
+- [五份花卉档案](../src/fifth/flowers.mjs)与[特展交互](../assets/flowers.js)维护揭签、标点与前后阅读。花笺与[个人审美记录](../assets/aesthetics.js)均能打印及导出文字。
+
 ## 图像、来源与替换
 
 [展品记录](../src/content/collections.json) 对应 `assets/art/` 下的 89 件展品及遗址图像。[补充图版](../src/content/studies.json) 对应 `assets/study/` 下的 26 件记录。两份清单共含 94 件 CC0 图像、17 件标为公有领域的图像、1 件 CC BY 4.0 图像、1 件 CC BY-SA 4.0 图像和 2 件美国国会图书馆标注“未发现已知的发表限制”的建筑照片。网站[图源与参考](http://127.0.0.1:4174/sources.html)按展厅列明原名、编号、机构和图像文件链接。
@@ -62,11 +70,14 @@
 
 ### 图版与画纸的区别
 
-画室的 218 张纸来自 188 幅原图和 30 个额外取景。补充图版可选整图或某一局部。`crop` 的四个数字依次是左、上、宽、高，占原图的百分比。装饰书页若需要转正，`turn:true` 会在取景后顺时针转 90 度。底图选择器、展厅推荐和画室沿用同一取景。馆藏信息页保留整页方向。
+画室的 239 张纸来自 209 幅原图和 30 个额外取景。补充图版可选整图或某一局部。`crop` 的四个数字依次是左、上、宽、高，占原图的百分比。装饰书页若需要转正，`turn:true` 会在取景后顺时针转 90 度。底图选择器、展厅推荐和画室沿用同一取景。馆藏信息页保留整页方向。
 
 参考图、SVG 辅助线和线稿画布分层显示。`C` 切换对临，`G` 开关主作辅助线，`V` 切换参考图层。对临和叠图共用同一张纸，平移、缩放和分栏只改变显示位置。导出时仅将线稿画布写入 PNG。`assets/vendor/` 收录 [perfect-freehand 1.2.3](https://github.com/steveruizok/perfect-freehand) 的浏览器封装和 [MIT 文本](../assets/vendor/perfect-freehand-LICENSE.txt)。原包的 CommonJS 代码在局部作用域中返回 `Freehand`。项目中的单色画笔读取 Pointer Events `pressure`，关闭速度模拟。鼠标和单指采取等宽线条。
 
 ### 本机数据
+
+[感受和花笺](../assets/keepsake.js)使用 `graphtea.moments.v1` 和 `graphtea.flower.v1.` 加作品键。访客主动点击「记下此刻」才会追加带日期的记录。删除一条记录会保留展厅草稿。第五卷收藏用 `topic-` 加专题编号，图版与导览插画的独立画纸用 `fifth-` 加图像键。浏览器与站点各自存储，不上传手记。
+
 
 `localStorage` 的 `graphtea.museum.v1` 保存完成状态、收藏、文字、题目和实验记录。[sketchbook.js](../assets/sketchbook.js) 把每张纸的笔迹保存在 IndexedDB 的 `graphtea.sketches.1` 数据库中。第一卷原有 111 个练习键保持原序，静态测试用已发布的键清单摘要校验。仅当明确迁移了旧草稿时才应变更已有键。使用稳定的练习键，笔画按每 32 笔一组局部更新。每张底图只有一份可续画草稿。整件作品和额外取景各有独立键。导出的 PNG 用于保存或分享成图，不能恢复为分笔画草稿。
 
@@ -86,12 +97,13 @@ npm run build
 
 ## 验收
 
-`npm test` 无需安装依赖。它重新构建 104 页，逐项检查分期关系、展品、题材、练习取景、图源和站内链接。要在本机 Chrome 或 Edge 中检查交互，请先 `npm ci`。自动检查使用独立浏览器上下文和临时地址。
+`npm test` 无需安装依赖。它重新构建 174 页，逐项检查分期关系、展品、题材、练习取景、图源和站内链接。要在本机 Chrome 或 Edge 中检查交互，请先 `npm ci`。自动检查使用独立浏览器上下文和临时地址。
 
 | 命令 | 检查范围 |
 | --- | --- |
 | `npm run test:ui` | 导航与搜索、36 厅、作品放大、实验、衣橱、手册、画室与响应式布局 |
 | `npm run test:languages` | 中英切换、原文笔记、跨语言搜索、练习恢复、双语静态阅读与底图提示 |
+| `npm run test:fifth` | 双语逐站操作 30 个实验，核对折角交接、造型对照、花笺、标点、手记和导出 |
 | `npm run test:volumes` | 四卷分流、旧记录、六个时段、26 组并看、换画与返回、分卷筛选、触摸及鼠标拖动 |
 | `npm run test:trace` | 数位笔模拟、鼠标与触摸、画纸取景、对临、独立草稿、存储受阻、双窗口冲突、导出 PNG |
 | `npm run test:access` | axe-core 扫描桌面和移动布局下的页面及弹窗，范围为 WCAG 2.0 / 2.1 A 与 AA 自动化规则 |

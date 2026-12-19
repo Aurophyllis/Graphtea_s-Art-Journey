@@ -229,7 +229,7 @@ async function galleries(page,home,english=false){
   assert.equal(await $('[data-count]').textContent(),String(rooms.length))
   await attr($('[data-resume]'),'href','gallery-36.html')
   await go(page,home+'journal.html')
-  assert.deepEqual(await $('.volume-ledger [data-count]').allTextContents(),['16','6','7','7'])
+  assert.deepEqual(await $('.volume-ledger [data-count]').allTextContents(),['16','6','7','7','0'])
 }
 
 async function wardrobe(page,home){
@@ -438,7 +438,7 @@ async function checkBookContrast(page){
   await page.evaluate(async()=>{
     await document.fonts.ready
     await document.querySelector('.hero-scene').decode()
-    document.querySelector('.hero .tally b').textContent='36'
+    document.querySelector('.hero .tally b').textContent='66'
   })
   const hidden=await page.addStyleTag({content:'.hero-copy{visibility:hidden}'})
   const png=await page.screenshot({animations:'disabled'})

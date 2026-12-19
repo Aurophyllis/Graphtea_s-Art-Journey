@@ -1,3 +1,4 @@
+import {fifthPages,fifthRows} from '../src/fifth/pages.mjs'
 import { cp, mkdir, readFile, writeFile, readdir, unlink } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 import { dirname, join, resolve } from 'node:path'
@@ -49,7 +50,7 @@ export function indexRows(){
     rows.push([t.title,t.era+' · '+t.label,'trace.html?from=room#'+t.key,thumb(t),say('描摹',"Trace"),
       [t.artist,t.reference,t.label,t.subject==='pattern'?say('花纹 图案',"pattern motif"):'',t.crop?say('局部',"Detail"):'',say('临摹','trace')].join(' ')])
   }
-  return rows
+  return [...rows,...fifthRows()]
 }
 
 function render(){
@@ -67,6 +68,7 @@ function render(){
   pages.set('atelier.html',atelierPage())
   pages.set('journal.html',journalPage())
   pages.set('sources.html',sourcesPage())
+  for(const [file,html] of fifthPages())pages.set(file,html)
   return {pages,rows:indexRows(),references:models()}
 }
 

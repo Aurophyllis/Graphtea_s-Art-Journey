@@ -1,3 +1,4 @@
+import {fifthSources} from './fifth/sections.mjs'
 import {say,english,localize} from './locale.mjs'
 import {edition} from './edition.mjs'
 import {heading,periodSelect} from './route.mjs'
@@ -104,16 +105,16 @@ function colophon(){
 export function sourcesPage(){
   const {rooms,works}=edition()
   return page({area:'sources',title:say("图源与参考","Sources and credits"),styles:['halls','sources'],scripts:['sources'],
-    body:heading(say("图源与参考","Sources and credits"),'Sources',`${say(`全馆收录 ${works.length} 件展品的图像，另有 ${Object.keys(studies).length} 张描摹补充图版。作品名为中文导览用译名，可按原名、编号和文件页核对。`,`The museum holds images of ${works.length} works and sites plus ${Object.keys(studies).length} additional drawing references. Check the catalogue titles, accession numbers and linked files for each edition.`)}`)+`
+    body:heading(say("图源与参考","Sources and credits"),'Sources',`${say(`前四卷收录 ${works.length} 件展品的图像，另有 ${Object.keys(studies).length} 张描摹补充图版。作品名为中文导览用译名，可按原名、编号和文件页核对。`,`The first four volumes hold images of ${works.length} works and sites plus ${Object.keys(studies).length} additional drawing references. Check the catalogue titles, accession numbers and linked files for each edition.`)}`)+`
       <aside class="source-note"><div class="wrap">
         <p>${say("年代为教学分段，允许相互交叠。图像说明依据馆方记录与考古资料。观察问题、局部标记、服饰解读与跨时代比较由本馆编写，供你检验和质疑。","Our dates are approximate and periods overlap. Captions draw on collection records and archaeological sources. Questions, detail pins, costume readings and comparisons are our own proposals. Test them against the works.")}</p>
         <p>${say("描摹图版依练习主题归入展厅。建筑可能由后世画家、摄影师记录，图版年代与建筑年代有别。部分纹样取自同时代的其他地区或艺术流派，便于对照。","Drawing references follow the subject of each exercise. A building may appear in a much later photograph or painting. Some patterns come from other regions or movements of the same period for comparison.")}</p>
         <p>${say("馆藏图像与作品本身分开标注。开放图像可查","Images and the objects they show have separate credits. See the open access policies of ")}${external('https://www.metmuseum.org/hubs/open-access',say("大都会艺术博物馆","The Met"))}${say('和',' and ')}${external('https://www.clevelandart.org/open-access',say("克利夫兰艺术博物馆","the Cleveland Museum of Art"))}${say("的开放说明。维基共享资源的图片按文件页标注，许可可能与机构官网另行提供的版本不同。本站缩放、转码为 WebP，并在封面等处展示局部。",". Wikimedia Commons licences follow the file page and may differ from other versions supplied by museums. Images are resized, converted to WebP and sometimes shown in detail.")}</p>
-        <a class="plain" href="#guide-images">${say("查看向导插画、笔刷与字体","Guide illustrations, brush and fonts")} ${icon('down',17)}</a>
+        <a class="plain" href="#v5-sources">${say("第五卷图版和研究资料","Volume V plates and references")} ↓</a>　<a class="plain" href="#guide-images">${say("查看向导插画、笔刷与字体","Guide illustrations, brush and fonts")} ${icon('down',17)}</a>
       </div></aside>
       <nav class="source-nav" aria-label="${say("查阅来源","Browse sources")}"><div class="wrap">
         ${periodSelect('source-jump',say("查阅展厅","Gallery"))}
         <a class="plain" href="#top">${say("回到页首","Back to top")} ${icon('up',16)}</a>
       </div></nav>
-      <div class="wrap">${rooms.map(folio).join('')}${colophon()}</div>`})
+      <div class="wrap">${rooms.map(folio).join('')}${fifthSources()}${colophon()}</div>`})
 }

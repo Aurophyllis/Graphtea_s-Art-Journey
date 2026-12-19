@@ -1,6 +1,6 @@
 {
   "name": "graphteas-art-journey",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "private": true,
   "description": "Graphtea 的艺术史巡礼 · 中英双语数字博物馆 / Graphtea’s Art Journey, an interactive museum in Chinese and English",
   "repository": "github:Aurophyllis/Graphtea_s-Art-Journey",
@@ -14,7 +14,8 @@
     "build": "node scripts/build.mjs",
     "font": "node scripts/font.mjs",
     "test": "node --test tests/museum.test.mjs",
-    "test:ui": "node tests/visit.mjs && npm run test:volumes && npm run test:trace && npm run test:languages",
+    "test:ui": "node tests/visit.mjs && npm run test:volumes && npm run test:trace && npm run test:languages && npm run test:fifth",
+    "test:fifth": "node tests/fifth.mjs",
     "test:languages": "node tests/languages.mjs",
     "test:volumes": "node tests/volumes.mjs",
     "test:access": "node tests/access.mjs",

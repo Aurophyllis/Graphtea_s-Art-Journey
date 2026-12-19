@@ -1,3 +1,4 @@
+import {extraModels} from './fifth/looks.mjs'
 import {say,localize} from './locale.mjs'
 import {readFileSync} from 'node:fs'
 import {collection,esc} from './layout.mjs'
@@ -53,8 +54,8 @@ const series=rooms.flatMap(p=>[
 ].map(d=>({...d,id:p.id,era:p.name,volume:'v'+volumeFor(p.id).id,volumeName:volumeFor(p.id).name,src:d.src||'assets/'+d.key.replace('-','/')+'.webp'})))
 
 const library=[portrait,...series]
-export const models=()=>localize(library)
-export const topics=subjects.map(s=>({...s,count:series.filter(t=>t.subject===s.key).length,
+export const models=()=>[...localize(library),...extraModels()]
+export const topics=subjects.map(s=>({...s,count:[...series,...extraModels()].filter(t=>t.subject===s.key).length,
   entry:'trace.html?from=atelier&pick='+s.key+'#'+s.start}))
 export const forRoom=id=>localize(series).filter(model=>model.id===id)
 export const sheets=series.filter(m=>m.kind==='exercise')

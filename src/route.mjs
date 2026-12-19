@@ -1,3 +1,4 @@
+import {smallIndex} from './fifth/sections.mjs'
 import {say,english} from './locale.mjs'
 import {edition,volumeFor} from './edition.mjs'
 import { icon } from './icons.mjs'
@@ -127,7 +128,7 @@ export function galleryPage(v=edition().volumes[0]){
   const {periods,groups,volumes,dialogues,workById}=edition()
   const list=v?volumeRooms(v,periods):periods
   const pair=v?dialogues.find(([a,b])=>[a,b].some(id=>belongs(v,workById[id].period))):dialogues[0]
-  const description=v?v.intro:say("四条独立路线，按兴趣选一间走进去。也可以自由挑选两件作品，放在一起观察。","Explore four routes in any order, or bring any two works together for a closer look.")
+  const description=v?v.intro:say("五条路线，按兴趣选一间走进去。也可以自由挑选两件作品，放在一起观察。","Explore five routes in any order, or bring any two works together for a closer look.")
   const tabs=v?groups.map(([first,name],n)=>belongs(v,first)?`<button type="button" data-part="${n}" aria-pressed="false">${name}</button>`:'').join(''):''
   return page({area:'gallery',file:v?volumePath('gallery',v):'gallery-all.html',title:v?say("艺术展厅 · ","Galleries · ")+v.name:say("全部展厅","All galleries"),volume:v||volumes[0],styles:['halls'],scripts:['route'],body:
     heading(v?say("艺术展厅","Galleries"):say("全部展厅","All galleries"),'Galleries',description,progress(v))+volumeNav('gallery',v)+`
@@ -135,12 +136,13 @@ export function galleryPage(v=edition().volumes[0]){
     <div class="catalogue-tools">
       ${v?`<div class="era-tabs filter-tabs" role="group" aria-label="${say("筛选展厅","Filter galleries")}">
         <button type="button" data-part="all" aria-pressed="true">${say("本卷全部","All")}</button>${tabs}
-      </div>`:`<span>${say(`共 ${list.length} 座展厅`,`${list.length} galleries`)}</span>`}
+      </div>`:`<span>${say(`36 座常设展厅 · 30 座专题展厅`,`36 galleries · 30 thematic studies`)}</span>`}
       <div class="catalogue-links">
         ${v?` <a class="plain" href="gallery-all.html">${say('全馆目录','All galleries')}</a>`:''}
         <a class="plain" href="${pairUrl(...pair).replace('&','&amp;')}">${icon('compare',18)} ${say("作品并看","Compare works")}</a>
       </div>
     </div>
+    ${v?'':`<a class="plain" href="#fifth-index">${say("跳至 37–66 专题展厅","Skip to studies 37–66")} ${icon('down',15)}</a>`}
     <div class="catalogue">
       ${list.map((p,n)=>`<a href="${route(p.id)}" style="${themeStyle(p)}" data-part-id="${groupAt(Number(p.id))}" data-state="${p.id}">
         <figure class="era-image">${painting(p.cover,'',{small:true,eager:n<3})}</figure>
@@ -149,5 +151,6 @@ export function galleryPage(v=edition().volumes[0]){
         <h3>${p.title}</h3>
       </a>`).join('')}
     </div>
+    ${v?'':smallIndex()}
     </div>`})
 }

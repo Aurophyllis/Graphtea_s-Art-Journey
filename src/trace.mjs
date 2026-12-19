@@ -1,3 +1,5 @@
+import {topics as fifthTopics,volumeV} from './fifth/data.mjs'
+import {extraModels} from './fifth/looks.mjs'
 import {say,localize} from './locale.mjs'
 import {edition} from './edition.mjs'
 import {page,jsonData,esc,languageLink} from './layout.mjs'
@@ -24,6 +26,7 @@ function chooser(){
     <div class="model-controls">
       <select aria-label="${say("筛选时期","Filter by period")}" id="model-era"><option value="">${say("全部时期","All periods")}</option>
         ${volumes.map(v=>`<optgroup label="${volumeName(v)}"><option value="v${v.id}">${v.name} · ${say("全卷","Whole volume")}</option>${volumeRooms(v,rooms).map(p=>`<option value="${p.id}">${p.id}　${p.name}</option>`).join('')}</optgroup>`).join('')}
+        <optgroup label="${volumeName(volumeV())}"><option value="v5">${say("第五卷 · 全卷","Whole volume V")}</option>${fifthTopics().filter(p=>extraModels().some(m=>m.id===p.id)).map(p=>`<option value="${p.id}">${p.id}　${p.name}</option>`).join('')}</optgroup>
       </select>
       <select aria-label="${say("筛选底图种类","Filter by type")}" id="model-kind">
         <option value="">${say("全部底图","All references")}</option>

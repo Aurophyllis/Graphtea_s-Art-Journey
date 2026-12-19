@@ -52,7 +52,7 @@ function station(side){
 export function wardrobePage(){
   const {rooms}=edition()
   return page({area:'wardrobe',title:say("时代衣橱","Wardrobe"),styles:['halls','wardrobe'],scripts:['wardrobe'],
-    body:heading(say("时代衣橱","Wardrobe"),'Wardrobe',`${say(`${rooms.length} 段旅程，${rooms.length*2} 幅白龙娘的肖像。可以跨卷挑选两幅并排看。`,`${rooms.length} journeys, ${rooms.length*2} portraits of Graphtea. Choose any two from the four volumes to see them side by side.`)}`,
+    body:`<div class="v5-cross wrap"><a class="plain" href="wardrobe-v5.html">${say('第五卷 · 八幅新造型','Volume V · Eight new looks')} ${icon('arrow',18)}</a></div>`+heading(say("时代衣橱","Wardrobe"),'Wardrobe',`${say(`${rooms.length} 段旅程，${rooms.length*2} 幅白龙娘的肖像。可以跨卷挑选两幅并排看。`,`${rooms.length} journeys, ${rooms.length*2} portraits of Graphtea. Choose any two from the four volumes to see them side by side.`)}`,
       `<div class="actions"><a href="#album" class="plain">${icon('grid',18)}${say("浏览全部","All portraits")}</a>
        <button id="compare-looks" class="outlined" type="button" aria-pressed="false">${icon('compare',20)}<span>${say("并置比较","Compare")}</span></button></div>`)+`
      <section id="display" aria-label="${say("造型鉴赏","Portrait viewer")}">

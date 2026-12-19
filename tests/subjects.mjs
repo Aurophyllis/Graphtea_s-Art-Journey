@@ -20,7 +20,7 @@ async function ready(page,key){
       src:img.getAttribute('src'),credit:document.querySelector('#trace-credit').getAttribute('href')}
   })
   assert.equal(result.src,t.src)
-  assert.equal(result.credit,'sources.html#'+(t.source?'source-'+t.source:'guide-images'))
+  assert.equal(result.credit,'sources.html#'+(t.volume==='v5'?'v5-'+t.source:t.source?'source-'+t.source:'guide-images'))
   const [x,y,w,h]=t.crop||[0,0,100,100]
   const crop=t.turn?[100-y-h,x,h,w]:[x,y,w,h]
   assert(result.box.every((v,i)=>Math.abs(v-crop[i])<.035),t.key+' '+JSON.stringify(result))

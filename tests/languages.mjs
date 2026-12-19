@@ -96,7 +96,7 @@ async function switchTests(page,home){
     await checkVisible($('#models-list [data-key="'+key+'"]'))
   }
   await $('#clear-filter').click()
-  assert.equal(await $('#models-list button').count(),218)
+  assert.equal(await $('#models-list button').count(),239)
   await capture(page,'en-picker')
   await page.keyboard.press('Escape')
   await $('#undo').click()

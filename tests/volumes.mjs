@@ -16,7 +16,7 @@ async function routes(page,home){
   await page.reload()
   assert.equal(await $('.hero [data-count]').textContent(),'2')
   await attr($('[data-resume]'),'href','gallery-15.html')
-  assert.equal(await $('.volumes a').count(),4)
+  assert.equal(await $('.volumes a').count(),5)
   await attr($('.encounter a'),'href',pairUrl(...dialogues[0]))
   await capture(page,'encounter','.encounter')
   for(const [n,last] of [[2,'22'],[3,'29'],[4,'36'],[1,'16']]){
@@ -61,7 +61,7 @@ async function routes(page,home){
     }
   }
   await page.goto(home+'journal.html')
-  assert.deepEqual(await $('.volume-ledger [data-count]').allTextContents(),['2','0','1','0'])
+  assert.deepEqual(await $('.volume-ledger [data-count]').allTextContents(),['2','0','1','0','0'])
   assert((await $('[data-note="15"]').textContent()).includes(legacy.notes['15']))
   assert(await $('[data-favourite="pearl"]').isVisible())
   const saved=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key)
