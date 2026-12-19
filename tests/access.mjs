@@ -29,6 +29,17 @@ await run(async({open,home})=>{
       await page.goto(home+name+'.html')
       await page.addScriptTag({path:axe})
       await audit(page,name+width)
+      if(/^gallery-\d\d$/.test(name)){
+        // Theme-specific picture frames should never mask the keyboard indicator.
+        await page.locator('.opening-text .filled').focus()
+        await page.keyboard.press('Tab')
+        const frame=await page.locator('.opening figure>a').evaluate(a=>{
+          const s=getComputedStyle(a)
+          return a.matches(':focus-visible')&&s.outlineStyle==='solid'&&
+            parseFloat(s.outlineWidth)>=3&&parseFloat(s.outlineOffset)>0
+        })
+        assert(frame,name+' '+width+' missing keyboard outline')
+      }
       const checks={
         'index':['[data-search]'],
         'timeline-v3':['#parallel-time summary'],
@@ -47,7 +58,7 @@ await run(async({open,home})=>{
         if(await page.locator('dialog:visible').count())await page.keyboard.press('Escape')
       }
     }
-    console.log('axe-core WCAG A / AA',width,pages.length,'pages, plus opened controls')
+    console.log('axe-core WCAG A / AA',width,pages.length,'pages, opened controls and',rooms.length,'cover focus indicators')
     await page.close()
   }
 })
