@@ -1,0 +1,230 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readFile,readdir,stat} from 'node:fs/promises'
+import {join,dirname} from 'node:path'
+import {build,indexRows,output} from '../scripts/build.mjs'
+import {rooms,works} from '../src/content/index.mjs'
+import {spans,windows,bridges,groupAt} from '../src/content/route.mjs'
+import {experiments} from '../src/content/experiments.mjs'
+import {collection,museums,route} from '../src/layout.mjs'
+import {models,studies,sheets,topics,forRoom} from '../src/drawing.mjs'
+
+await build()
+const files=await readdir(output)
+const pages=new Map(await Promise.all(files.filter(f=>f.endsWith('.html')).map(async f=>[f,await readFile(join(output,f),'utf8')])))
+const nonempty=s=>assert(typeof s==='string'&&s.trim(),JSON.stringify(s))
+const webAddress=s=>assert.equal(new URL(s).protocol,'https:',s)
+const local=async f=>assert((await stat(join(output,f))).size>0,f)
+const templates=models()
+
+test('16 overlapping eras connect in order with history, reflection and two guide interpretations',()=>{
+  assert.equal(rooms.length,16)
+  assert.equal(spans.length,rooms.length)
+  assert.equal(bridges.length,rooms.length)
+  let overlap=false
+  rooms.forEach((p,i)=>{
+    assert.equal(p.id,String(i+1).padStart(2,'0'))
+    const [from,to]=spans[i]
+    assert(to>from)
+    if(i&&from<spans[i-1][1])overlap=true
+    assert(windows.some(([,a,b])=>a<to&&b>from))
+    assert(groupAt(i+1)>=0)
+    for(const prop of ['question','prologue','title','date','features','artists','thread','thesis','reflection','echo'])nonempty(p[prop])
+    nonempty(bridges[i])
+    assert(p.sources.length>=2)
+    p.sources.forEach(([name,url])=>{nonempty(name);webAddress(url)})
+    assert(p.context.length>=2)
+    p.context.flat().forEach(nonempty)
+    assert(p.works.length>=2&&p.works.some(w=>w.id===p.cover))
+    const guide=p.works.find(w=>w.id===p.cover).diagram
+    ;[guide.name,guide.caption].forEach(nonempty)
+    if(guide.box){
+      const [a,b]=guide.box
+      const r=collection[p.cover]
+      assert(Math.abs((a/b)/(r.width/r.height)-1)<.003)
+      assert.match(guide.main,/^M/)
+      assert.match(guide.other,/^M/)
+    }else{
+      assert.equal(guide.focus.length,2)
+      assert(guide.lines.length>=2)
+    }
+    assert(pages.get('trace.html').includes('data-plate="art-'+p.cover+'"'))
+    assert(p.quiz.length>=2)
+    for(const [q,opts,answer,feedback] of p.quiz){
+      assert(opts.length>=2&&Number.isInteger(answer))
+      ;[q,opts[answer],feedback,...opts].forEach(nonempty)
+    }
+    assert.notEqual(p.guide.name,p.look.name)
+    for(const g of [p.guide,p.look]){
+      ;[g.name,g.alt,g.outfit,g.material,g.color,g.idea].forEach(nonempty)
+      assert.equal(g.palette.length,5)
+      g.palette.forEach(([hex,name])=>{assert.match(hex,/^#[a-f0-9]{6}$/i);nonempty(name)})
+    }
+    const html=pages.get(route(p.id))
+    if(i<rooms.length-1)assert(html.includes('href="'+route(rooms[i+1].id)+'"'))
+    assert(pages.get('timeline.html').includes('id="period-'+p.id+'"'))
+  })
+  assert(overlap)
+})
+
+test('catalogue matches the exact selection and all three detail points per exhibit',()=>{
+  assert.equal(works.length,44)
+  assert.deepEqual(works.map(w=>w.id).sort(),Object.keys(collection).sort())
+  for(const w of works){
+    const record=collection[w.id]
+    ;[w.name,w.alt,w.history,w.analysis,w.author,w.date,w.medium,record.original,w.place||museums[record.archive]].forEach(nonempty)
+    assert(record.width>500&&record.height>400)
+    assert.match(record.sourceHash,/^[0-9a-f]{64}$/)
+    webAddress(record.url)
+    webAddress(record.image)
+    assert(['CC BY 4.0','CC0','Public Domain'].includes(record.rights))
+    if(record.rights==='CC BY 4.0')nonempty(record.credit)
+    assert.equal(w.details.length,3)
+    w.details.forEach(([name,x,y,note])=>{
+      nonempty(name);nonempty(note)
+      assert(x>0&&x<100&&y>0&&y<100)
+    })
+    assert(pages.get('sources.html').includes('id="source-'+w.id+'"'))
+  }
+})
+
+test('each experiment has its own mode and legal slider defaults',()=>{
+  assert.equal(new Set(Object.values(experiments).map(e=>e.mode)).size,rooms.length)
+  for(const p of rooms){
+    const ex=experiments[p.id]
+    ;[ex.field,ex.name,ex.en,ex.prompt,ex.caption,ex.observe].forEach(nonempty)
+    assert(ex.ranges.length>=2)
+    for(const [label,min,max,start,,step=1] of ex.ranges){
+      nonempty(label)
+      assert(min<max&&min<=start&&max>=start&&(start-min)%step===0,label)
+    }
+    for(const name of ['atelier.html',route(p.id)])assert(pages.get(name).includes('data-lab="'+ex.mode+'"'))
+  }
+})
+
+test('111 different models with original, thumbnail, exercise and independent draft key',async()=>{
+  assert.equal(templates.length,1+rooms.length*2+works.length+sheets.length)
+  assert.equal(new Set(templates.map(t=>t.key)).size,templates.length)
+  assert.equal(new Set(templates.map(t=>t.hint)).size,templates.length)
+  for(const t of templates){
+    ;[t.era,t.title,t.artist,t.hint].forEach(nonempty)
+    for(const path of [t.src,t.src.replace('.webp','-sm.webp')]){
+      const bytes=await readFile(join(output,path))
+      assert.equal(bytes.toString('ascii',8,12),'WEBP',path)
+    }
+  }
+})
+
+test('tracing subjects span every room, with separate draft keys, valid frames and an attributed source',()=>{
+  assert.deepEqual(topics.map(t=>[t.key,t.count]),[['painting',25],['architecture',16],['pattern',21]])
+  for(const topic of topics)assert(templates.some(t=>t.key===topic.start&&t.subject===topic.key))
+  assert.equal(sheets.length,34)
+  assert.equal(Object.keys(studies).length,26)
+  assert.equal(sheets.filter(t=>t.key.startsWith('detail-')).length,8)
+  for(const [id,record] of Object.entries(studies)){
+    assert.equal(record.rights,'CC0')
+    assert.equal(record.archive,'met')
+    assert.equal(record.url,'https://www.metmuseum.org/art/collection/search/'+id.slice(3))
+    assert.equal(new URL(record.image).hostname,'images.metmuseum.org')
+    assert.match(record.sourceHash,/^[0-9a-f]{64}$/)
+    assert(record.width>0&&record.height>0)
+    ;[record.artist,record.number,record.original,record.medium,record.date,record.credit].forEach(nonempty)
+    assert(sheets.some(t=>t.key==='study-'+id))
+  }
+  for(const p of rooms){
+    const html=pages.get(route(p.id))
+    const set=forRoom(p.id)
+    assert(html.includes('id="studies"'))
+    for(const key of ['architecture','pattern'])assert(set.some(t=>t.subject===key),p.name+' '+key)
+    assert(html.includes('era='+p.id+'#'))
+  }
+  for(const t of sheets){
+    ;[t.label,t.context,t.reference,t.frame].forEach(nonempty)
+    assert(pages.get('sources.html').includes('id="source-'+t.source+'"'))
+    assert(pages.get('sources.html').includes('href="trace.html?from=room#'+t.key+'"'))
+    if(t.crop){
+      const [x,y,w,h]=t.crop
+      assert(x>=0&&y>=0&&w>0&&h>0&&x+w<=100&&y+h<=100,t.key)
+    }
+    if(t.key.startsWith('detail-'))assert(templates.some(m=>m.source===t.source&&m.key!==t.key))
+  }
+})
+
+test('all published images and previews carry the corresponding source or illustration brief',async()=>{
+  const gallery=new Set(['assets/guide/entrance.webp',...templates.map(t=>t.src)])
+  for(const path of gallery){
+    const prompts=await Promise.all([path,path.replace('.webp','-sm.webp')].map(async file=>{
+      const record=JSON.parse(await readFile(join(output,file+'.json'),'utf8'))
+      nonempty(record.prompt)
+      return record.prompt
+    }))
+    assert.equal(...prompts)
+    if(!path.startsWith('assets/guide/')){
+      const index=path.startsWith('assets/study/')?studies:collection
+      const item=index[path.split('/').at(-1).split('.')[0]]
+      for(const field of [item.url,item.image,item.rights])assert(prompts[0].includes(field))
+    }else assert.match(prompts[0],/Graphtea|original|same|preserve/i)
+  }
+})
+
+test('all static pages, image candidates, search entries, labels and anchor destinations resolve',async()=>{
+  assert.equal(pages.size,24)
+  const validAnchor=(file,id)=>{
+    if(!id)return true
+    if(file==='trace.html')return templates.some(m=>m.key===id)
+    if(file==='wardrobe.html'&&id.startsWith('look-'))id=id.replace('look-','plate-')
+    return pages.get(file).includes('id="'+id+'"')
+  }
+  const assets=new Set()
+  function check(page,ref){
+    if(ref.startsWith('https://'))return
+    const u=new URL(ref,'https://test.invalid/'+page)
+    assert.equal(u.origin,'https://test.invalid')
+    const name=u.pathname.slice(1)
+    if(!name.endsWith('.html')){assets.add(name);return}
+    assert(pages.has(name),page+' → '+ref)
+    assert(validAnchor(name,u.hash.slice(1)),page+' → '+ref)
+  }
+  for(const [file,html] of pages){
+    const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1])
+    assert.equal(ids.length,new Set(ids).size,file+' duplicate ID')
+    assert.equal((html.match(/<h1[\s>]/g)||[]).length,1,file)
+    assert(!html.includes('undefined'),file)
+    assert(!html.includes('00 _初始资料')&&!html.includes('D:\\')&&!html.includes('C:\\'))
+    for(const [,id] of html.matchAll(/\s(?:aria-controls|aria-labelledby|for)="([^"]+)"/g))assert(ids.includes(id),file+' #'+id)
+    for(const [,ref] of html.matchAll(/\s(?:href|src|data-full)="([^"]+)"/g))check(file,ref)
+    for(const [,srcset] of html.matchAll(/\ssrcset="([^"]+)"/g))for(const src of srcset.split(','))check(file,src.trim().split(/\s+/)[0])
+  }
+  const rows=indexRows()
+  assert.equal(rows.length,rooms.length*4+works.length+1+topics.length+sheets.length)
+  for(const [title,subtitle,url,thumb] of rows){
+    nonempty(title);nonempty(subtitle)
+    check('index.html',url);check('index.html',thumb)
+  }
+  for(const path of assets)await local(path)
+})
+
+test('reader and maintainer documentation links point to available pages, drawings and source files',async()=>{
+  for(const file of ['README.md','docs/maintenance.md','docs/illustration-prompts.md']){
+    const md=await readFile(file,'utf8')
+    for(const [,path] of md.matchAll(/\]\(([^)]+)\)/g)){
+      if(path.startsWith('https://'))continue
+      if(!path.startsWith('http://')){
+        await stat(join(dirname(file),path))
+        continue
+      }
+      const link=new URL(path)
+      assert.equal(link.origin,'http://127.0.0.1:4174')
+      const page=link.pathname.slice(1)||'index.html'
+      assert(pages.has(page),path)
+      const hash=link.hash.slice(1)
+      if(page==='trace.html'){
+        assert(templates.some(t=>t.key===hash),path)
+        const kind=link.searchParams.get('pick')
+        if(kind)assert(topics.some(t=>t.key===kind&&t.start===hash),kind)
+      }else if(page==='wardrobe.html'&&hash.startsWith('compare-')){
+        for(const id of hash.split('-').slice(1))assert(rooms.some(r=>r.id===id),id)
+      }else if(hash)assert(pages.get(page).includes('id="'+hash+'"'),hash)
+    }
+  }
+})

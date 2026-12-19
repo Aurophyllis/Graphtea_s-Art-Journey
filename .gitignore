@@ -1,0 +1,14 @@
+/00 _初始资料/
+/dist/
+/.local/
+/node_modules/
+/test-results/
+/assets/**/*.webp.json
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/config.local.json
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*

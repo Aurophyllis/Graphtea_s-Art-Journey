@@ -1,0 +1,50 @@
+const paths = {
+  nib: '<path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/>',
+  eraser:'<path d="m3 13 10-10a1.5 1.5 0 0 1 2 0l6 6a1.5 1.5 0 0 1 0 2L11 21H8l-5-5a2 2 0 0 1 0-3ZM7 9l8 8m-5 4h12"/>',
+  palm:'<path d="M8 12V5a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-5a1.5 1.5 0 0 1 3 0v6-3a1.5 1.5 0 0 1 3 0v7c0 5-3 7-7 7-3 0-5-1-7-4l-4-6c-.8-1.6 1.3-3 2.6-1.7L8 14Z"/>',
+  eyeOff:'<path d="m2 2 20 20M4.5 7.6Q3 9 2 12q7 10 15 5.5M9 5.4Q16 3 22 12l-2 3M10 10a3 3 0 0 0 4 4"/>',
+  undo:'<path d="m9 4-6 6 6 6m-6-6h12q6 0 6 6v3"/>',
+  redo:'<path d="m15 4 6 6-6 6m6-6H9q-6 0-6 6v3"/>',
+  bin:'<path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/>',
+  fit:'<path d="M3 8V3h5M16 3h5v5M3 16v5h5M16 21h5v-5"/><rect x="8" y="8" width="8" height="8"/>',
+  search: '<circle cx="10" cy="10" r="6.9"/><path d="m15 15 6 6"/>',
+  book: '<path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1V5Zm9 1v14"/>',
+  notebook:'<path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM7.5 3v18M12 3v9l2.2-2 2.3 2V3"/>',
+  bookmark: '<path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4.5L6 21Z"/>',
+  arrow: '<path d="M3 12h18m-7-7 7 7-7 7"/>',
+  back: '<path d="M21 12H3m7-7-7 7 7 7"/>',
+  upper: '<path d="M5 19 19 5M6 5h13v13"/>',
+  right: '<path d="m9 5 7 7-7 7"/>',
+  left: '<path d="m15 5-7 7 7 7"/>',
+  down: '<path d="m5 9 7 7 7-7"/>',
+  up: '<path d="m5 15 7-7 7 7"/>',
+  menu: '<path d="M3 6h18M3 12h18M3 18h12"/>',
+  close: '<path d="M5 5l14 14M5 19 19 5"/>',
+  check: '<path d="m4 12 5 5L20 6"/>',
+  expand:'<path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/>',
+  magnify:'<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/>',
+  plus:'<path d="M4 12h16M12 4v16"/>',
+  minus:'<path d="M4 12h16"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
+  compass:'<circle cx="12" cy="12" r="9"/><path d="m16.7 7.3-3.1 6.3-6.3 3.1 3.1-6.3Z"/><path d="M12 1v3M1 12h3m8 8v3m8-11h3"/>',
+  map:'<path d="m2 5 6-2 8 3 6-2v15l-6 2-8-3-6 2V5Zm6-2v15m8-12v15"/>',
+  spark:'<path fill="currentColor" stroke="none" d="M12 0Q13 11 24 12 13 13 12 24 11 13 0 12 11 11 12 0Z"/>',
+  star:'<path d="m12 1 2.1 8.9L23 12l-8.9 2.1L12 23l-2.1-8.9L1 12l8.9-2.1Z"/><path d="m5 5 4 4m6 6 4 4m0-14-4 4m-6 6-4 4"/>',
+  reset:'<path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/>',
+  compare:'<path d="M3 5h7v14H3Zm11 0h7v14h-7Z"/>',
+  eye:'<path d="M2 12Q12-3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+  quill:'<path d="M3 21 16 8M7 17c-1-9 5-14 14-14 0 4-1 7-3 10l-4 1 1 1q-3 3-8 2Z"/>',
+  pin:'<path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/>',
+  palette:'<path d="M12 3C6 3 2 7 2 12s4 9 9 9c4 0 2-4 4-5 2-2 7 1 7-5s-6-8-10-8Z"/><circle cx="7" cy="12" r="1"/><circle cx="11" cy="8" r="1"/><circle cx="16" cy="9" r="1"/>',
+  grid:'<path d="M3 3h7v7H3Zm11 0h7v7h-7ZM3 14h7v7H3Zm11 0h7v7h-7Z"/>',
+  image:'<rect x="3" y="4" width="18" height="16" rx="1"/><circle cx="8" cy="9" r="1.5"/><path d="m3 17 5-4 3 3 5-6 5 6"/>',
+  swap:'<path d="M3 8h18l-5-5m5 13H3l5 5"/>',
+  download:'<path d="M12 2v13l5-5m-5 5-5-5m-4 5v6h18v-6"/>',
+}
+export function icon(name, size = 20) {
+  if (!paths[name]) throw new Error('Missing icon ' + name)
+  return `<svg class="icon icon-${name}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${paths[name]}</svg>`
+}
+export function flourish() {
+  return `<span class="flourish" aria-hidden="true">${icon('spark', 10)}${icon('star', 22)}${icon('spark', 10)}</span>`
+}

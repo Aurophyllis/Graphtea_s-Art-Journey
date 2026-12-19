@@ -1,0 +1,51 @@
+import {run} from './browser.mjs'
+import {rooms} from '../src/content/index.mjs'
+import {resolve} from 'node:path'
+import assert from 'node:assert/strict'
+
+// Automated checks complement the keyboard and touch journeys in visit/trace.
+const axe=resolve('node_modules/axe-core/axe.min.js')
+const findings=new Map()
+await run(async({open,home})=>{
+  async function audit(page,tag){
+    const issues=await page.evaluate(async()=>{
+      await document.fonts.ready
+      const result=await window.axe.run({
+        runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']},
+        resultTypes:['violations']
+      })
+      return result.violations.map(v=>[v.id,v.nodes.map(n=>[n.target.join(' '),n.failureSummary])])
+    })
+    for(const [rule,items] of issues)for(const [selector,reason] of items){
+      const key=rule+' '+reason
+      if(!findings.has(key))findings.set(key,[])
+      findings.get(key).push([tag,selector])
+    }
+  }
+  for(const width of [1440,390]){
+    const page=await open(width)
+    const pages=['index','timeline','gallery','atelier','wardrobe','journal','sources','trace',...(width===1440?rooms.map(r=>r.id):['01','07','08','10','15','16']).map(id=>'gallery-'+id)]
+    for(const name of pages){
+      await page.goto(home+name+'.html')
+      await page.addScriptTag({path:axe})
+      await audit(page,name+width)
+      const checks={
+        'index':['[data-search]'],
+        'trace':['#help','#choose'],
+        'wardrobe':['#compare-looks','#first [data-full]'],
+        'gallery-08':['[data-diagram]'],
+        'gallery-15':['[data-spot]:visible','[data-costume="study"]']
+      }
+      if(name==='trace')await page.waitForSelector('#ink:visible')
+      for(const selector of checks[name]||[]){
+        await page.locator(selector).first().click()
+        await audit(page,name+width+selector)
+        if(await page.locator('dialog:visible').count())await page.keyboard.press('Escape')
+      }
+    }
+    console.log('axe-core WCAG A / AA',width,pages.length,'pages, plus opened controls')
+    await page.close()
+  }
+})
+for(const [rule,entries] of findings)console.log(rule,entries.length,[...new Set(entries.map(([,s])=>s))].slice(0,32))
+assert.equal(findings.size,0,'See accessibility results above')

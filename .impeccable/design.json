@@ -1,0 +1,474 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-19T10:28:11Z",
+  "title": "Design System: Graphtea’s Art Journey",
+  "extensions": {
+    "colorMeta": {
+      "violet": {
+        "role": "primary",
+        "displayName": "紫罗兰",
+        "tonalRamp": [
+          "oklch(15% 0.0250 292.32)",
+          "oklch(26% 0.0491 292.32)",
+          "oklch(38% 0.0697 292.32)",
+          "oklch(49% 0.0839 292.32)",
+          "oklch(61% 0.0893 292.32)",
+          "oklch(72% 0.0688 292.32)",
+          "oklch(84% 0.0393 292.32)",
+          "oklch(95% 0.0125 292.32)"
+        ]
+      },
+      "ink": {
+        "role": "primary",
+        "displayName": "蓝紫墨",
+        "tonalRamp": [
+          "oklch(15% 0.0172 287.62)",
+          "oklch(26% 0.0338 287.62)",
+          "oklch(38% 0.0479 287.62)",
+          "oklch(49% 0.0577 287.62)",
+          "oklch(61% 0.0614 287.62)",
+          "oklch(72% 0.0473 287.62)",
+          "oklch(84% 0.0270 287.62)",
+          "oklch(95% 0.0086 287.62)"
+        ]
+      },
+      "gold": {
+        "role": "secondary",
+        "displayName": "古金",
+        "tonalRamp": [
+          "oklch(15% 0.0267 73.52)",
+          "oklch(26% 0.0525 73.52)",
+          "oklch(38% 0.0744 73.52)",
+          "oklch(49% 0.0897 73.52)",
+          "oklch(61% 0.0954 73.52)",
+          "oklch(72% 0.0734 73.52)",
+          "oklch(84% 0.0420 73.52)",
+          "oklch(95% 0.0134 73.52)"
+        ]
+      },
+      "bronze": {
+        "role": "secondary",
+        "displayName": "铜褐",
+        "tonalRamp": [
+          "oklch(15% 0.0234 69.67)",
+          "oklch(26% 0.0459 69.67)",
+          "oklch(38% 0.0651 69.67)",
+          "oklch(49% 0.0785 69.67)",
+          "oklch(61% 0.0835 69.67)",
+          "oklch(72% 0.0643 69.67)",
+          "oklch(84% 0.0367 69.67)",
+          "oklch(95% 0.0117 69.67)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "象牙纸",
+        "tonalRamp": [
+          "oklch(15% 0.0016 84.57)",
+          "oklch(26% 0.0031 84.57)",
+          "oklch(38% 0.0044 84.57)",
+          "oklch(49% 0.0054 84.57)",
+          "oklch(61% 0.0057 84.57)",
+          "oklch(72% 0.0044 84.57)",
+          "oklch(84% 0.0025 84.57)",
+          "oklch(95% 0.0008 84.57)"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "暖白",
+        "tonalRamp": [
+          "oklch(15% 0.0015 95.10)",
+          "oklch(26% 0.0030 95.10)",
+          "oklch(38% 0.0042 95.10)",
+          "oklch(49% 0.0050 95.10)",
+          "oklch(61% 0.0054 95.10)",
+          "oklch(72% 0.0041 95.10)",
+          "oklch(84% 0.0024 95.10)",
+          "oklch(95% 0.0008 95.10)"
+        ]
+      },
+      "sheet": {
+        "role": "neutral",
+        "displayName": "画纸白",
+        "tonalRamp": [
+          "oklch(15% 0.0000 0.00)",
+          "oklch(26% 0.0000 0.00)",
+          "oklch(38% 0.0000 0.00)",
+          "oklch(49% 0.0000 0.00)",
+          "oklch(61% 0.0000 0.00)",
+          "oklch(72% 0.0000 0.00)",
+          "oklch(84% 0.0000 0.00)",
+          "oklch(95% 0.0000 0.00)"
+        ]
+      },
+      "tint": {
+        "role": "neutral",
+        "displayName": "淡丁香",
+        "tonalRamp": [
+          "oklch(15% 0.0027 305.40)",
+          "oklch(26% 0.0054 305.40)",
+          "oklch(38% 0.0077 305.40)",
+          "oklch(49% 0.0092 305.40)",
+          "oklch(61% 0.0098 305.40)",
+          "oklch(72% 0.0076 305.40)",
+          "oklch(84% 0.0043 305.40)",
+          "oklch(95% 0.0014 305.40)"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "亚麻线",
+        "tonalRamp": [
+          "oklch(15% 0.0058 81.78)",
+          "oklch(26% 0.0115 81.78)",
+          "oklch(38% 0.0163 81.78)",
+          "oklch(49% 0.0196 81.78)",
+          "oklch(61% 0.0209 81.78)",
+          "oklch(72% 0.0161 81.78)",
+          "oklch(84% 0.0092 81.78)",
+          "oklch(95% 0.0029 81.78)"
+        ]
+      },
+      "body": {
+        "role": "neutral",
+        "displayName": "石墨",
+        "tonalRamp": [
+          "oklch(15% 0.0076 296.57)",
+          "oklch(26% 0.0150 296.57)",
+          "oklch(38% 0.0212 296.57)",
+          "oklch(49% 0.0256 296.57)",
+          "oklch(61% 0.0272 296.57)",
+          "oklch(72% 0.0210 296.57)",
+          "oklch(84% 0.0120 296.57)",
+          "oklch(95% 0.0038 296.57)"
+        ]
+      },
+      "ink-light": {
+        "role": "neutral",
+        "displayName": "淡墨",
+        "tonalRamp": [
+          "oklch(15% 0.0087 302.06)",
+          "oklch(26% 0.0170 302.06)",
+          "oklch(38% 0.0241 302.06)",
+          "oklch(49% 0.0291 302.06)",
+          "oklch(61% 0.0310 302.06)",
+          "oklch(72% 0.0238 302.06)",
+          "oklch(84% 0.0136 302.06)",
+          "oklch(95% 0.0043 302.06)"
+        ]
+      },
+      "focus": {
+        "role": "primary",
+        "displayName": "焦点紫",
+        "tonalRamp": [
+          "oklch(15% 0.0327 308.36)",
+          "oklch(26% 0.0642 308.36)",
+          "oklch(38% 0.0910 308.36)",
+          "oklch(49% 0.1097 308.36)",
+          "oklch(61% 0.1166 308.36)",
+          "oklch(72% 0.0898 308.36)",
+          "oklch(84% 0.0513 308.36)",
+          "oklch(95% 0.0163 308.36)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "封面刊名",
+        "purpose": "封面的中文主标题，窄屏另排。"
+      },
+      "signature": {
+        "displayName": "手写签名",
+        "purpose": "相对封面署名行缩放的 Graphtea 英文名。"
+      },
+      "headline": {
+        "displayName": "展厅标题",
+        "purpose": "标明进入的时代。"
+      },
+      "title": {
+        "displayName": "章节标题",
+        "purpose": "组织作品细读、并置比较和实验等段落。"
+      },
+      "translation": {
+        "displayName": "章节英译",
+        "purpose": "与中文章节标题共用基线，使用斜体。"
+      },
+      "imprint": {
+        "displayName": "书名小字",
+        "purpose": "页眉与页脚中 Graphtea’s 下方的大写英文刊名。"
+      },
+      "body": {
+        "displayName": "正文",
+        "purpose": "通用说明，长篇展签另加行距。"
+      },
+      "caption": {
+        "displayName": "图注",
+        "purpose": "图下说明及辅助文字。"
+      },
+      "label": {
+        "displayName": "按钮文字",
+        "purpose": "实心和描边按钮共用。"
+      },
+      "nav": {
+        "displayName": "主导航",
+        "purpose": "桌面端各空间入口。"
+      },
+      "option": {
+        "displayName": "实验选项",
+        "purpose": "并排的实验方案与描摹工具。"
+      }
+    },
+    "shadows": [
+      {
+        "name": "menu",
+        "value": "0 20px 30px #281c4014",
+        "purpose": "小屏导航展开时，和下方页面分开。"
+      },
+      {
+        "name": "opening",
+        "value": "0 14px 28px #372b401c",
+        "purpose": "展厅序章中的主画框。"
+      },
+      {
+        "name": "portrait",
+        "value": "0 9px 24px #3727421a,0 4px 4px #4338441c",
+        "purpose": "衣橱图版的柔影与贴边短影。"
+      },
+      {
+        "name": "sheet",
+        "value": "0 5px 26px #2c213124",
+        "purpose": "描摹画纸在灰色桌面上的投影。"
+      },
+      {
+        "name": "compare",
+        "value": "0 3px 8px #2222",
+        "purpose": "叠图比较时白色拖柄的底影。"
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.19,1,.22,1)",
+        "purpose": "先快后慢的位移和缩放。"
+      },
+      {
+        "name": "control",
+        "value": "0.18s",
+        "purpose": "操作文字、底色、描边和透明度变化。"
+      },
+      {
+        "name": "navigation",
+        "value": "0.32s",
+        "purpose": "当前空间与悬停链接的金线展开。"
+      },
+      {
+        "name": "arrow",
+        "value": "0.4s",
+        "purpose": "实心按钮与文字操作的指向箭头移动。"
+      },
+      {
+        "name": "detail",
+        "value": "0.55s",
+        "purpose": "从全图推近到局部观察。"
+      },
+      {
+        "name": "exhibit",
+        "value": "0.85s",
+        "purpose": "精选展厅图像在框内放大。"
+      },
+      {
+        "name": "starlight",
+        "value": "5s",
+        "purpose": "封面星光缓慢明灭，错开起点。"
+      },
+      {
+        "name": "reduced",
+        "value": "0.01ms",
+        "purpose": "减弱动画和过渡，动画只播放一次并立即滚动到位。"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "page-compact",
+        "value": "1100px"
+      },
+      {
+        "name": "artwork-compact",
+        "value": "1050px"
+      },
+      {
+        "name": "wardrobe-controls",
+        "value": "1020px"
+      },
+      {
+        "name": "drawing-icons",
+        "value": "960px"
+      },
+      {
+        "name": "cover-tablet",
+        "value": "940px"
+      },
+      {
+        "name": "nav-menu",
+        "value": "900px"
+      },
+      {
+        "name": "reading-single",
+        "value": "850px"
+      },
+      {
+        "name": "wardrobe-single",
+        "value": "760px"
+      },
+      {
+        "name": "drawing-compact",
+        "value": "720px"
+      },
+      {
+        "name": "cover-stacked",
+        "value": "700px"
+      },
+      {
+        "name": "room-stacked",
+        "value": "680px"
+      },
+      {
+        "name": "page-small",
+        "value": "620px"
+      },
+      {
+        "name": "featured-peek",
+        "value": "520px"
+      },
+      {
+        "name": "drawing-small",
+        "value": "480px"
+      },
+      {
+        "name": "wardrobe-small",
+        "value": "425px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "实心按钮",
+      "kind": "button",
+      "refersTo": "button-filled",
+      "description": "进入描摹室等主要操作。",
+      "html": "<button class=\"ds-filled\" type=\"button\"><svg class=\"ds-nib\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z\"/><path d=\"m15 5.6 3.6 3.6M4.4 16l3.5 3.6\"/></svg>进入描摹室</button>",
+      "css": ".ds-filled{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:11px 25px;gap:16px;border:1px solid var(--theme,var(--violet,#53477e));border-radius:4px;font:500 .97rem/1.5 var(--sans,\"PingFang SC\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",system-ui,sans-serif);letter-spacing:.065em;cursor:pointer;transition:color .18s,background-color .18s,border-color .18s,opacity .18s;background:var(--theme,var(--violet,#53477e));color:#fff}.ds-filled:hover{background:var(--ink,#312d50);border-color:var(--ink,#312d50)}.ds-filled:focus-visible{outline:3px solid #8d65ae;outline-offset:4px;border-radius:3px}.ds-filled:disabled{opacity:.4;cursor:default}@media(prefers-reduced-motion:reduce){.ds-filled{transition:none}}"
+    },
+    {
+      "name": "描边按钮",
+      "kind": "button",
+      "refersTo": "button-outlined",
+      "description": "衣橱的并置开关。启用时填紫罗兰色。",
+      "html": "<button class=\"ds-outline\" type=\"button\" aria-pressed=\"false\"><svg class=\"ds-compare\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3 5h7v14H3Zm11 0h7v14h-7Z\"/></svg>并置比较</button>",
+      "css": ".ds-outline{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:11px 25px;gap:16px;border:1px solid var(--theme,var(--violet,#53477e));border-radius:4px;font:500 .97rem/1.5 var(--sans,\"PingFang SC\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",system-ui,sans-serif);letter-spacing:.065em;cursor:pointer;transition:color .18s,background-color .18s,border-color .18s,opacity .18s;background:transparent;color:var(--theme,var(--violet,#53477e))}.ds-outline:hover{background:var(--tint,#f2eff6)}.ds-outline[aria-pressed=true]{background:var(--violet,#53477e);color:#fff}.ds-outline:focus-visible{outline:3px solid #8d65ae;outline-offset:4px;border-radius:3px}@media(prefers-reduced-motion:reduce){.ds-outline{transition:none}}"
+    },
+    {
+      "name": "文字操作",
+      "kind": "button",
+      "refersTo": "button-plain",
+      "description": "轻量入口，箭头随悬停向前移动。",
+      "html": "<a class=\"ds-plain\" href=\"#drawings\">我的线稿<svg class=\"ds-arrow\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3 12h18m-7-7 7 7-7 7\"/></svg></a>",
+      "css": ".ds-plain{display:inline-flex;align-items:center;gap:9px;min-height:38px;color:var(--theme,var(--violet,#53477e));font:500 .9rem/1.8 var(--sans,\"PingFang SC\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",system-ui,sans-serif);text-decoration:none;text-underline-offset:5px;transition:color .18s,background-color .18s,border-color .18s,opacity .18s}.ds-plain:hover{color:var(--bronze,#88602f);text-decoration:underline}.ds-plain:focus-visible{outline:3px solid #8d65ae;outline-offset:4px;border-radius:3px}.ds-plain .ds-arrow{transition:transform .4s var(--ease,cubic-bezier(.19,1,.22,1))}.ds-plain:hover .ds-arrow{transform:translateX(3px)}@media(prefers-reduced-motion:reduce){.ds-plain,.ds-plain .ds-arrow{transition:none}}"
+    },
+    {
+      "name": "图标按钮",
+      "kind": "button",
+      "refersTo": "button-icon",
+      "description": "页眉中的搜索入口，使用线描图标与可访问名称。",
+      "html": "<button type=\"button\" class=\"ds-icon\" aria-label=\"搜索作品、艺术家或时期\" title=\"搜索\"><svg class=\"ds-search\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"10\" cy=\"10\" r=\"6.9\"/><path d=\"m15 15 6 6\"/></svg></button>",
+      "css": ".ds-icon{display:inline-flex;align-items:center;justify-content:center;background:none;color:var(--ink,#312d50);width:42px;height:42px;border:0;border-radius:50%;padding:0;cursor:pointer;transition:color .18s,background-color .18s,border-color .18s,opacity .18s}.ds-icon:hover:not(:disabled){background:#5e467911;color:var(--ink,#312d50)}.ds-icon:focus-visible{outline:3px solid #8d65ae;outline-offset:4px;border-radius:3px}.ds-icon:disabled{opacity:.4;cursor:default}@media(prefers-reduced-motion:reduce){.ds-icon{transition:none}}"
+    },
+    {
+      "name": "主导航节选",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "当前页同时显示古金线和菱形，悬停只展开细线。",
+      "html": "<nav class=\"ds-nav\" aria-label=\"主导航\"><a aria-current=\"page\" href=\"#index\">博物馆入口</a><a href=\"#timeline\">时间长河</a><a href=\"#gallery\">艺术展厅</a></nav>",
+      "css": ".ds-nav{display:flex;gap:clamp(24px,3vw,58px);min-height:80px;flex-wrap:wrap;align-items:stretch;background:#fefcf9;color:var(--ink,#312d50)}.ds-nav a{display:flex;align-items:center;position:relative;min-height:80px;white-space:nowrap;text-decoration:none;color:inherit;font:500 .97rem/1.8 var(--sans,\"PingFang SC\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",system-ui,sans-serif);letter-spacing:.07em;transition:color .18s,background-color .18s,border-color .18s,opacity .18s}.ds-nav a::before{content:\"\";position:absolute;bottom:15px;left:3px;right:3px;height:1px;background:var(--gold,#ac8043);transform:scaleX(0);transition:transform .32s var(--ease,cubic-bezier(.19,1,.22,1))}.ds-nav a[aria-current]::after{content:\"\";position:absolute;bottom:12px;left:calc(50% - 3px);width:7px;height:7px;background:var(--gold,#ac8043);transform:rotate(45deg);outline:3px solid #fefcf9}.ds-nav a[aria-current],.ds-nav a:hover{color:var(--violet,#53477e)}.ds-nav a[aria-current]::before,.ds-nav a:hover::before{transform:scaleX(1)}.ds-nav a:focus-visible{outline:3px solid #8d65ae;outline-offset:4px;border-radius:3px}@media(prefers-reduced-motion:reduce){.ds-nav a,.ds-nav a::before{transition:none}}"
+    },
+    {
+      "name": "全馆搜索",
+      "kind": "input",
+      "refersTo": "search-field",
+      "description": "图标和文字处于同一焦点轮廓内。",
+      "html": "<label class=\"ds-finder\"><svg class=\"ds-search\" width=\"23\" height=\"23\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"10\" cy=\"10\" r=\"6.9\"/><path d=\"m15 15 6 6\"/></svg><input type=\"search\" aria-label=\"搜索全馆\" placeholder=\"输入时期、艺术家、作品或实验名称\"></label>",
+      "css": ".ds-finder{display:flex;align-items:center;gap:12px;padding:5px 15px;background:white;border:1px solid #a9a0ab;color:var(--theme,var(--violet,#53477e));border-radius:4px}.ds-finder input{background:transparent;border:0;border-radius:3px;min-width:0;flex:1;height:43px;color:var(--ink,#312d50);caret-color:var(--theme,var(--violet,#53477e));font:1rem/1.8 var(--sans,\"PingFang SC\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",system-ui,sans-serif)}.ds-finder:focus-within{outline:2px solid var(--theme,var(--violet,#53477e))}.ds-finder input:focus-visible{outline:none}"
+    },
+    {
+      "name": "实验选项",
+      "kind": "chip",
+      "refersTo": "lab-choice",
+      "description": "相邻方案共用边线，当前方案以实色标记。",
+      "html": "<div class=\"ds-choices\" role=\"group\" aria-label=\"实验选项\"><button type=\"button\" aria-pressed=\"true\">蓝与橙</button><button type=\"button\" aria-pressed=\"false\">蓝与绿</button><button type=\"button\" aria-pressed=\"false\">紫与黄</button></div>",
+      "css": ".ds-choices{display:inline-flex;flex-wrap:wrap;max-width:100%}.ds-choices button{padding:8px 14px;border:1px solid var(--theme,var(--violet,#53477e));border-radius:0;background:none;font:.9rem/1.4 var(--sans,\"PingFang SC\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",system-ui,sans-serif);color:var(--theme,var(--violet,#53477e));margin-right:-1px;min-height:40px;cursor:pointer;transition:color .18s,background-color .18s,border-color .18s,opacity .18s}.ds-choices button[aria-pressed=true]{background:var(--theme,var(--violet,#53477e));color:white}.ds-choices button:hover:not([aria-pressed=true]){background:#ffffffbd}.ds-choices button:focus-visible{position:relative;outline:3px solid #8d65ae;outline-offset:4px;border-radius:3px}@media(prefers-reduced-motion:reduce){.ds-choices button{transition:none}}"
+    },
+    {
+      "name": "画中编号",
+      "kind": "custom",
+      "refersTo": "art-spot",
+      "description": "覆盖在作品局部的深底圆点，聚焦时反白。",
+      "html": "<button type=\"button\" class=\"ds-spot\" aria-label=\"1 查看局部 · 雪地的蓝\">1</button>",
+      "css": ".ds-spot{position:relative;width:33px;height:33px;color:white;text-shadow:0 1px 4px #000;text-align:center;font:500 1.02rem var(--sans,\"PingFang SC\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",system-ui,sans-serif);border-radius:50%;padding:0;background:#292638bf;border:1.5px solid #fffbf2;outline:1px solid #fffbf280;outline-offset:4px;cursor:pointer;transition:color .18s,background-color .18s,border-color .18s,opacity .18s}.ds-spot::after{content:\"\";position:absolute;inset:-6px}.ds-spot:hover,.ds-spot:focus-visible{background:white;color:var(--ink,#312d50);text-shadow:none;outline-color:white;outline-width:3px}@media(prefers-reduced-motion:reduce){.ds-spot{transition:none}}"
+    },
+    {
+      "name": "我的观察",
+      "kind": "card",
+      "refersTo": "notebook",
+      "description": "手记保留题名、观察问题和可拉伸的书写区。",
+      "html": "<section class=\"ds-notebook\"><label for=\"ds-note\"><svg class=\"ds-quill\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3 21 16 8M7 17c-1-9 5-14 14-14 0 4-1 7-3 10l-4 1 1 1q-3 3-8 2Z\"/></svg>我的观察</label><p>如果把阴影全部调成灰色，你最舍不得哪一处颜色？</p><textarea maxlength=\"2000\" rows=\"5\" id=\"ds-note\" placeholder=\"写下一处让你停留的细节……\"></textarea></section>",
+      "css": ".ds-notebook{padding:clamp(22px,3vw,44px);background:var(--paper,#fdfbf7);color:var(--body,#464252);font:1rem/1.8 var(--sans,\"PingFang SC\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",system-ui,sans-serif)}.ds-notebook label{display:flex;align-items:center;gap:10px;font:600 1.33rem var(--serif,\"Journey\",\"Songti SC\",\"STSong\",\"SimSun\",serif);color:var(--ink,#312d50)}.ds-notebook p{margin:15px 0}.ds-notebook textarea{box-sizing:border-box;width:100%;padding:14px;resize:vertical;font:1rem/1.85 var(--sans,\"PingFang SC\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",system-ui,sans-serif);color:var(--body,#464252);caret-color:var(--theme,var(--violet,#53477e));border-radius:3px;border:1px solid var(--hairline,#dfd7c9);background:var(--white,#fffefa)}.ds-notebook textarea:focus-visible{outline:3px solid #8d65ae;outline-offset:4px;border-radius:3px}"
+    },
+    {
+      "name": "向导观察栏",
+      "kind": "custom",
+      "refersTo": "guide-note",
+      "description": "用原生折叠栏保留第二种观察，展开时箭头转向。",
+      "html": "<details class=\"ds-guide\"><summary><svg class=\"ds-eye\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M2 12Q12-3 22 12 12 27 2 12Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>看看 Graphtea 的发现<svg class=\"ds-down\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m5 9 7 7 7-7\"/></svg></summary><p>夏末的大麦垛在右边，尖顶切入天空。雪景把两垛收到左侧，山脊在上方连续通过。除了换颜色，莫奈还改变了大小、位置和遮挡。两张画都经历了画室里的推敲，并非对同一地点的定时摄影。</p></details>",
+      "css": ".ds-guide{border-block:1px solid var(--hairline,#dfd7c9);padding:6px 0;color:var(--body,#464252);font:.95rem/1.8 var(--sans,\"PingFang SC\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",system-ui,sans-serif)}.ds-guide summary{display:flex;align-items:center;gap:9px;min-height:44px;color:var(--theme,var(--violet,#53477e));font-weight:500;cursor:pointer;list-style:none}.ds-guide summary::-webkit-details-marker{display:none}.ds-guide summary:focus-visible{outline:3px solid #8d65ae;outline-offset:4px;border-radius:3px}.ds-guide .ds-down{margin-left:auto;transition:transform .3s var(--ease,cubic-bezier(.19,1,.22,1))}.ds-guide[open] .ds-down{transform:rotate(180deg)}.ds-guide p{margin:5px 0 15px}@media(prefers-reduced-motion:reduce){.ds-guide .ds-down{transition:none}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "云上画廊的巡礼画册",
+    "overview": "翻开画册，Graphtea 在日光里捧着书。进入展厅，画作占据最宽的版面，向导退到页旁，留下一句能在画里找到答案的提问。到了工坊，她又成为可以观察和描摹的模特。\n\n蓝紫墨印出题名，古金细线指引去处，象牙纸留给长时间阅读。展厅从各自的作品取色。翻到另一页，读者仍能凭相同的书名、图注、编号和操作位置找到方向。",
+    "keyCharacteristics": [
+      "中文宋体题名与斜体英译共用基线，正文用清晰的黑体。",
+      "作品细读时先看完整画面，再按编号对照局部与展签。",
+      "选中状态有菱形、下划线或填色，键盘焦点另有轮廓。",
+      "画册的留白随屏宽调整，描摹室把剩余高度交给画纸。"
+    ],
+    "rules": [
+      {
+        "name": "展厅取色",
+        "body": "让时期配色贯穿展签、实验和造型说明，页眉与页脚保留蓝紫墨书名。",
+        "section": "colors"
+      },
+      {
+        "name": "先读画名",
+        "body": "作品名和造型名在前，作者、时代或日期在下方。比较两幅造型时让同类信息逐行对齐。",
+        "section": "typography"
+      },
+      {
+        "name": "纸边",
+        "body": "先用留白、色面和细线分段。投影交代纸张、画框或浮层与背景的距离。",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do 让图中编号、局部标题和展开的说明指向同一处笔触或形状。",
+      "Do 在平板宽度复查封面文字与书脊的相对位置，在手机上复查向导的脸和双角。",
+      "Do 让并置图版的名称、年代、色样与观察项逐行对应。",
+      "Do 分别检查悬停、键盘聚焦和已选中状态，保留可见的焦点轮廓。"
+    ],
+    "donts": [
+      "Don't 把封面和目录的裁切方式沿用到作品细读、全屏看画或描摹底图。",
+      "Don't 用浅古金排浅色纸面上的小字，英文副题和文字链接可使用更深的铜褐。",
+      "Don't 把讲解、实验示意与馆藏图像合成一张无法还原的图。"
+    ]
+  }
+}

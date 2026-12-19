@@ -1,0 +1,73 @@
+# 维护博物馆
+
+## 在本机预览
+
+克隆后进入项目根目录，使用 Node.js 20 或更高版本运行 `npm start`。Windows 也可双击 [启动博物馆.cmd](../启动博物馆.cmd)。默认地址是 [127.0.0.1:4174](http://127.0.0.1:4174/)。启动时会先构建页面。重复启动时，脚本检查同一地址下的馆徽，尽可能沿用已有的博物馆服务。若端口被其他程序占用，请看终端实际打印的地址。
+
+- `npm run build` 将页面、字体、图像、脚本和来源记录写到 `dist/`。没有外部数据库、网络字体或运行时 npm 依赖。请修改源文件，勿在 `dist/` 手改。
+- `npm run dev` 监听已导入的脚本模块。修改 JSON、CSS、浏览器端 JavaScript 或图像后，重新运行 `npm run build` 并刷新浏览器。
+- 本机服务仅监听回环地址。发布静态版时应整体复制 `dist/` 的内容，保持相对路径。替换或移除文件后，建议从干净检出重新构建，避免旧文件留在输出目录。
+- 馆内浏览与画画均可断网使用。已打开网页后也请保持本机服务运行，馆外的机构记录和延伸阅读需要访问相应网站。
+
+## 内容与页面
+
+| 内容 | 主文件 | 维护提示 |
+| --- | --- | --- |
+| 展厅顺序与时间关系 | [periods.mjs](../src/content/periods.mjs) · [route.mjs](../src/content/route.mjs) | 年代区间可重叠。改动时一并检查时间窗、分段与过渡文字。 |
+| 展厅正文 | [index.mjs](../src/content/index.mjs) · [第 15 厅示例](../src/content/15.mjs) | 每件作品有独立编号、背景、分析、三个观察点和替代文字。主展品编号对应 `cover`。 |
+| 观察辅助线 | [diagrams.mjs](../src/content/diagrams.mjs) · [第 8 厅透视示例](../src/content/08.mjs) | 实线和虚线是导览示意。一般辅助线以整张预览图为坐标系，透视线以百分比为坐标系。 |
+| 向导 | [looks.mjs](../src/content/looks.mjs) · [插画制作记录](illustration-prompts.md) | 旅行造型在 `looks.mjs`，画法研究在各厅的 `guide`。插画与真实馆藏分开登记。 |
+| 互动实验 | [experiments.mjs](../src/content/experiments.mjs) · [lab.mjs](../src/lab.mjs) · [lab.js](../assets/lab.js) | 参数与教程放在内容层。按时代载入绘制函数，展厅和工坊复用同一实验。 |
+| 描摹与对临 | [drawing.mjs](../src/drawing.mjs) · [tracing.mjs](../src/content/tracing.mjs) · [exercises.mjs](../src/content/exercises.mjs) | 题材、选图、来源、取景和提示放在内容层。画室、手册及展厅共用同一份底图清单。 |
+| 检索和页面生成 | [build.mjs](../scripts/build.mjs) · [layout.mjs](../src/layout.mjs) | `indexRows()` 生成馆内索引。站点只使用相对链接，正文可随静态页面一起查看。 |
+
+新增作品时，先核对馆藏号、作品与图像各自的来源、明确可用的图像许可，再编写展签。写清不确定的定年或归属。区分原件、复原、临本、后世的建筑记录和教学示意。用一处可以在图上点出的细节支持一个判断。每个展厅末尾列有进一步核对资料的入口。
+
+## 图像、来源与替换
+
+[展品记录](../src/content/collections.json) 对应 `assets/art/` 下的 44 件展品及遗址图像。[补充图版](../src/content/studies.json) 对应 `assets/study/` 下的 26 件记录。两份清单共含 54 件大都会艺术博物馆 CC0 开放图像、15 件标为公有领域的图像与 1 件 CC BY 4.0 图像。网站[图源与参考](http://127.0.0.1:4174/sources.html)按展厅列明原名、编号、机构和图像文件链接。
+
+1. 用 `url` 检查机构记录，用 `image` 追溯具体版本。大都会记录可对照 [巴黎圣母院西立面数据](https://collectionapi.metmuseum.org/public/collection/v1/objects/268866) 的 `objectID`、`primaryImage`、`isPublicDomain` 等字段和[开放获取计划](https://www.metmuseum.org/hubs/open-access)。芝加哥记录可参考 [《麦垛》数据](https://api.artic.edu/api/v1/artworks/81545)。图像来自共享资源时，另核对对应的文件页。
+2. 记录原文件的 SHA-256 到 `sourceHash`。此值对应转换前文件的字节。用 PowerShell 的 `Get-FileHash -Algorithm SHA256` 可复核。请保留 `credit`、`rights`、馆藏号及作者信息。遗址照片还要核对摄影者和改动说明。
+3. 将同一画面输出为 `编号.webp` 和 `编号-sm.webp`。保留原始方向和完整边缘。`width`、`height` 记录大图实际像素。现有展品用 FFmpeg 的 libwebp 编码，长边上限 2200 与 700 像素，质量参数 89 与 84。补充图版上限 2100 与 640 像素，质量参数 90 与 84。采用等比缩小并将宽高取为偶数。
+4. 查看作品细读里的三个观察点，坐标以整图左上角为原点，单位为百分比。检查辅助线、实验取样、对比图、封面、缩略图、画纸和题目。若内容、边界或比例改变，请为练习使用新键，以免旧线稿落在错误位置。
+5. [图源生成脚本](../scripts/credits.mjs) 从两份清单和插画制作记录生成每张 WebP 旁的 `.webp.json`，小图和大图共享来源。仓库保留规范记录，构建时重建这些说明文件。更新向导图时，同步维护制作记录中的文件标题与实际英文指令。原始设定和参考海报仅供项目方本地使用。
+6. [Lascaux 012b.jpg](https://commons.wikimedia.org/wiki/File:Lascaux_012b.jpg) 是由 Tetraktys 上传的衍生版本，源自 [JoJan 的照片](https://commons.wikimedia.org/wiki/File:Lascaux_012.jpg)。随作品保留 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 的署名、链接与本站缩放、转码、裁切展示的说明。
+
+### 图版与画纸的区别
+
+画室的 111 张纸来自 103 张底图和 8 个额外取景。补充图版可选整图或某一局部。`crop` 的四个数字依次是左、上、宽、高，占原图的百分比。装饰书页若需要转正，`turn:true` 会在取景后顺时针转 90 度。底图选择器、展厅推荐和画室沿用同一取景。馆藏信息页保留整页方向。
+
+参考图、SVG 辅助线和线稿画布分层显示。`C` 切换对临，`G` 开关主作辅助线，`V` 切换参考图层。对临和叠图共用同一张纸，平移、缩放和分栏只改变显示位置。导出时仅将线稿画布写入 PNG。`assets/vendor/` 收录 [perfect-freehand 1.2.3](https://github.com/steveruizok/perfect-freehand) 的浏览器封装和 [MIT 文本](../assets/vendor/perfect-freehand-LICENSE.txt)。原包的 CommonJS 代码在局部作用域中返回 `Freehand`。项目中的单色画笔读取 Pointer Events `pressure`，关闭速度模拟。鼠标和单指采取等宽线条。
+
+### 本机数据
+
+`localStorage` 的 `graphtea.museum.v1` 保存完成状态、收藏、文字、题目和实验记录。[sketchbook.js](../assets/sketchbook.js) 把每张纸的笔迹保存在 IndexedDB 的 `graphtea.sketches.1` 数据库中。使用稳定的练习键，笔画按每 32 笔一组局部更新。每张底图只有一份可续画草稿。整件作品和额外取景各有独立键。导出的 PNG 用于保存或分享成图，不能恢复为分笔画草稿。
+
+切换访问地址、端口、浏览器或用户配置后，原有记录会留在原来的存储空间。清除站点数据可能永久丢失记录。若另一窗口已改动同一张纸，保存会提示冲突。请先导出本页的线稿，再刷新读取已保存的版本。
+
+## 字体维护
+
+日常启动直接使用仓库中的 WOFF2 文件。中文标题采用 Noto Serif SC 的 400–700 字重子集。加入新标题、图名或生僻字后，可把 [Google Fonts 原字体](https://raw.githubusercontent.com/google/fonts/main/ofl/notoserifsc/NotoSerifSC%5Bwght%5D.ttf) 存到 `.local/source/Noto.ttf`，在项目根目录执行
+
+```sh
+npm install --prefix .local --ignore-scripts --no-audit --no-save subset-font@2.10.0
+npm run font
+npm run build
+```
+
+也可使用 `npm run font -- "字体文件路径"`。本版使用的字体文件 SHA-256 是 `050080d9255a86808f2945bffac582b31ef32bc36411ce29563b4961670c66f9`。上游文件可能更新，脚本会打印实际摘要。EB Garamond、Cinzel 与 Pinyon Script 来自 Fontsource 对应包的拉丁字集。替换时一并保留 [OFL 许可](../assets/fonts/)。
+
+## 验收
+
+`npm test` 无需安装依赖。它重新构建 24 页，逐项检查分期关系、展品、题材、练习取景、图源和站内链接。要在本机 Chrome 或 Edge 中检查交互，请先 `npm ci`。自动检查使用独立浏览器上下文和临时地址。
+
+| 命令 | 检查范围 |
+| --- | --- |
+| `npm run test:ui` | 导航与搜索、16 厅、作品放大、实验、衣橱、手册、画室与响应式布局 |
+| `npm run test:trace` | 数位笔模拟、鼠标与触摸、画纸取景、对临、独立草稿、存储受阻、双窗口冲突、导出 PNG |
+| `npm run test:access` | axe-core 扫描桌面和移动布局下的页面及弹窗，范围为 WCAG 2.0 / 2.1 A 与 AA 自动化规则 |
+| `node tests/visit.mjs --shots` | 留存参观流程的截图到本地 `test-results/` |
+| `node tests/trace.mjs --shots` 与 `node tests/subjects.mjs --shots` | 留存画室截图和各补充练习的实际取景，便于逐张复看 |
+
+自动扫描不能覆盖所有人工判断。接入实体数位板时，请比较轻压、重压和抬笔的线宽，观察压力读数是否随实际力度变化。检查长笔画、橡皮和压感驱动，再用窄屏确认按钮、手势与上下分栏。
