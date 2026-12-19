@@ -52,6 +52,46 @@ const Atelier = (() => {
     c.restore()
   }
   const images=new Map()
+  // Optional direct manipulation mirrors the native sliders. Track just one pointer.
+  const tools=new WeakMap()
+  function drawingTool(block,make){
+    if(tools.has(block))return tools.get(block)
+    const canvas=$('canvas',block)
+    const sliders=all('input[type=range]',block)
+    const controls=make({
+      values:()=>sliders.map(el=>el.valueAsNumber),
+      set:(n,value)=>{
+        const el=sliders[n]
+        el.value=String(value)
+        el.dispatchEvent(new Event('input',{bubbles:true}))
+      },
+      paint:()=>block.dispatchEvent(new Event('repaint')),
+    })
+    tools.set(block,controls)
+    let pointer=null
+    const at=e=>{
+      const box=canvas.getBoundingClientRect()
+      return [(e.clientX-box.left)*W/box.width,(e.clientY-box.top)*H/box.height]
+    }
+    canvas.addEventListener('pointerdown',e=>{
+      if(pointer!==null||e.button!==0||controls.begin(...at(e))===false)return
+      pointer=e.pointerId
+      canvas.setPointerCapture(pointer)
+      if(!state.experiments[block.dataset.room]){
+        state.experiments[block.dataset.room]=true
+        persist()
+      }
+    })
+    canvas.addEventListener('pointermove',e=>{
+      if(e.pointerId===pointer)controls.move(...at(e))
+    })
+    const release=e=>{
+      if(e.pointerId===pointer){pointer=null;controls.end?.()}
+    }
+    for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,release)
+    $('[data-reset]',block).addEventListener('click',()=>{pointer=null;controls.reset?.()})
+    return controls
+  }
   function source(id,block){
     if(!images.has(id)){
       const img=new Image()
@@ -150,6 +190,7 @@ const Atelier = (() => {
       update(false)
     })
     block.addEventListener('repaint',draw)
+    if(['weigh','vessel'].includes(lab)&&document.fonts)document.fonts.ready.then(draw)
     update(false)
   }
   document.addEventListener('DOMContentLoaded',()=>{
@@ -158,5 +199,5 @@ const Atelier = (() => {
     },{rootMargin:'500px'})
     all('.experiment').forEach(el=>observer.observe(el))
   })
-  return {W,H,clamp,mix,rgb,color,seeded,modes,path,oval,rect,blend,grain,source,mount}
+  return {W,H,clamp,mix,rgb,color,seeded,modes,path,oval,rect,blend,grain,source,mount,drawingTool}
 })()

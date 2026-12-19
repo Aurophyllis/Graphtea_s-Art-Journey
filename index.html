@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fcfaf5">
   <title>Graphtea 的艺术史巡礼 · Graphtea's Art Journey</title>
-  <meta name="description" content="与龙娘一起，穿越人类的审美长河。探索第一卷的十六个艺术时期，细看作品，动手实验，写下你自己的审美判断。">
+  <meta name="description" content="与龙娘一起，穿越人类的审美长河。从西方与现代艺术到亚洲、非洲、美洲与大洋洲，细看作品，动手实验，写下你自己的审美判断。">
   <link rel="icon" type="image/svg+xml" href="assets/emblem.svg">
-  <link rel="preload" href="assets/fonts/journey-serif.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/base.css?v=7a4601da0a73">
-  <link rel="stylesheet" href="assets/home.css?v=212e758627ff">
-  <script src="assets/catalog.js?v=e3f6c519b47e" defer></script>
-  <script src="assets/app.js?v=c0e138983295" defer></script>
-  <script src="assets/home.js?v=b542ef1972e3" defer></script>
+  <link rel="preload" href="assets/fonts/journey-serif.woff2?v=628346dd2f33" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/base.css?v=78809a97bbd2">
+  <link rel="stylesheet" href="assets/home.css?v=f4eebf550594">
+  <script src="assets/catalog.js?v=21f252de6b61" defer></script>
+  <script src="assets/app.js?v=ff7504d26566" defer></script>
+  <script src="assets/home.js?v=231ae208f913" defer></script>
 </head>
-<body class="page-index" id="top" >
+<body class="page-index" id="top" data-rooms="01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36" >
   <a class="skip" href="#main">跳至正文</a>
   <header class="masthead">
     <div class="mast-inner">
@@ -40,66 +40,102 @@
         <a href="gallery-01.html" data-resume class="filled"><svg class="icon icon-star" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 1 2.1 8.9L23 12l-8.9 2.1L12 23l-2.1-8.9L1 12l8.9-2.1Z"/><path d="m5 5 4 4m6 6 4 4m0-14-4 4m-6 6-4 4"/></svg><span>开启巡礼</span><svg class="icon icon-arrow" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
         <a href="timeline.html" class="old-clock"><svg class="icon icon-compass" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m16.7 7.3-3.1 6.3-6.3 3.1 3.1-6.3Z"/><path d="M12 1v3M1 12h3m8 8v3m8-11h3"/></svg> 探索时间长河</a>
       </div>
-      <a class="progress" href="journal.html" title="在巡礼手册中查看第一卷进度">
-    <span>第一卷 · 西方艺术史</span><progress aria-label="第一卷进度" value="0" max="16"></progress>
-    <span class="tally"><b data-count>0</b> / 16 厅</span>
+      <a class="progress" href="journal.html" data-first="1" data-last="36" title="在巡礼手册中查看全馆巡礼进度">
+    <span>全馆巡礼</span><progress aria-label="全馆巡礼进度" value="0" max="36"></progress>
+    <span class="tally"><b data-count>0</b> / 36 厅</span>
   </a>
     </div>
   </div>
-</section><section class="wrap featured" aria-label="精选展厅">
+</section><nav class="wrap volumes" aria-label="选择巡礼分卷"><a href="gallery.html" ><i>I</i><span>西方艺术史</span></a><a href="gallery-v2.html" ><i>II</i><span>现代艺术</span></a><a href="gallery-v3.html" ><i>III</i><span>亚洲艺术</span></a><a href="gallery-v4.html" ><i>IV</i><span>世界诸地</span></a></nav><section class="wrap featured" aria-label="精选展厅">
   <div class="section-row">
     <h2 class="section-title">精选展厅 <span lang="en">Featured Galleries</span></h2>
     <div class="arrows">
-      <a class="plain" href="gallery.html">全部展厅 <svg class="icon icon-upper" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <a class="plain" href="gallery-all.html">全部展厅 <svg class="icon icon-upper" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       <button type="button" aria-label="上一组展厅" aria-controls="featured" data-shift="-1" class="icon-button"><svg class="icon icon-left" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7"/></svg></button>
       <button type="button" aria-label="下一组展厅" aria-controls="featured" data-shift="1" class="icon-button"><svg class="icon icon-right" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></button>
     </div>
   </div>
   <ul id="featured"><li><a href="gallery-08.html" data-state="08">
       <figure class="exhibit exhibit-08"><img src="assets/art/athens-sm.webp" width="2200" height="1436" alt="拉斐尔《雅典学院》局部"
-    
+
     fetchpriority="high" decoding="async" ><span class="exhibit-num">08</span></figure>
       <div class="exhibit-line"><h3>文艺复兴</h3><svg class="icon icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></div>
       <div class="exhibit-date">约 1400 – 1600 年 <span data-status></span></div>
+    </a></li><li><a href="gallery-17.html" data-state="17">
+      <figure class="exhibit exhibit-17"><img src="assets/art/aic87045-sm.webp" width="1888" height="2200" alt="马蒂斯《有天竺葵的静物》局部"
+
+    loading="lazy" decoding="async" ><span class="exhibit-num">17</span></figure>
+      <div class="exhibit-line"><h3>野兽派与表现主义</h3><svg class="icon icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></div>
+      <div class="exhibit-date">约 1905 – 1920 年代 <span data-status></span></div>
+    </a></li><li><a href="gallery-27.html" data-state="27">
+      <figure class="exhibit exhibit-27"><img src="assets/art/met45434-sm.webp" width="2200" height="1478" alt="葛饰北斋《神奈川冲浪里》局部"
+
+    loading="lazy" decoding="async" ><span class="exhibit-num">27</span></figure>
+      <div class="exhibit-line"><h3>江户浮世绘</h3><svg class="icon icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></div>
+      <div class="exhibit-date">日本，19 世纪 <span data-status></span></div>
+    </a></li><li><a href="gallery-30.html" data-state="30">
+      <figure class="exhibit exhibit-30"><img src="assets/art/met452163-sm.webp" width="1484" height="2200" alt="《鲁斯塔姆与伊斯凡迪亚尔开战》局部"
+
+    loading="lazy" decoding="async" ><span class="exhibit-num">30</span></figure>
+      <div class="exhibit-line"><h3>波斯《列王纪》</h3><svg class="icon icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></div>
+      <div class="exhibit-date">伊朗，约 1520 – 1540 年 <span data-status></span></div>
     </a></li><li><a href="gallery-15.html" data-state="15">
       <figure class="exhibit exhibit-15"><img src="assets/art/aic16568-sm.webp" width="2200" height="2118" alt="莫奈《睡莲》局部"
-    
+
     loading="lazy" decoding="async" ><span class="exhibit-num">15</span></figure>
       <div class="exhibit-line"><h3>印象主义</h3><svg class="icon icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></div>
       <div class="exhibit-date">约 1860 – 1890 年代 <span data-status></span></div>
+    </a></li><li><a href="gallery-18.html" data-state="18">
+      <figure class="exhibit exhibit-18"><img src="assets/art/cma715339-sm.webp" width="1682" height="2200" alt="布朗夏尔《静物》局部"
+
+    loading="lazy" decoding="async" ><span class="exhibit-num">18</span></figure>
+      <div class="exhibit-line"><h3>立体主义与拼贴</h3><svg class="icon icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></div>
+      <div class="exhibit-date">约 1907 – 1920 年代 <span data-status></span></div>
+    </a></li><li><a href="gallery-23.html" data-state="23">
+      <figure class="exhibit exhibit-23"><img src="assets/art/met39915-sm.webp" width="3600" height="1440" alt="传屈鼎《夏山图》局部"
+
+    loading="lazy" decoding="async" ><span class="exhibit-num">23</span></figure>
+      <div class="exhibit-line"><h3>宋代山水</h3><svg class="icon icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></div>
+      <div class="exhibit-date">中国，960 – 1279 年 <span data-status></span></div>
+    </a></li><li><a href="gallery-34.html" data-state="34">
+      <figure class="exhibit exhibit-34"><img src="assets/art/met675980-sm.webp" width="2176" height="2200" alt="瓦里织衣局部"
+
+    loading="lazy" decoding="async" ><span class="exhibit-num">34</span></figure>
+      <div class="exhibit-line"><h3>安第斯瓦里织衣</h3><svg class="icon icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></div>
+      <div class="exhibit-date">今秘鲁，约 650 – 1000 年 <span data-status></span></div>
     </a></li><li><a href="gallery-10.html" data-state="10">
       <figure class="exhibit exhibit-10"><img src="assets/art/pearl-sm.webp" width="1858" height="2200" alt="维米尔《戴珍珠耳环的少女》局部"
-    
+
     loading="lazy" decoding="async" ><span class="exhibit-num">10</span></figure>
       <div class="exhibit-line"><h3>巴洛克艺术</h3><svg class="icon icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></div>
       <div class="exhibit-date">约 1600 – 1750 年 <span data-status></span></div>
     </a></li><li><a href="gallery-16.html" data-state="16">
       <figure class="exhibit exhibit-16"><img src="assets/art/met436535-sm.webp" width="2200" height="1752" alt="梵高《有柏树的麦田》局部"
-    
+
     loading="lazy" decoding="async" ><span class="exhibit-num">16</span></figure>
       <div class="exhibit-line"><h3>后印象主义</h3><svg class="icon icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></div>
       <div class="exhibit-date">约 1886 – 1905 年 <span data-status></span></div>
     </a></li><li><a href="gallery-11.html" data-state="11">
       <figure class="exhibit exhibit-11"><img src="assets/art/swing-sm.webp" width="1722" height="2200" alt="弗拉戈纳尔《秋千》局部"
-    
+
     loading="lazy" decoding="async" ><span class="exhibit-num">11</span></figure>
       <div class="exhibit-line"><h3>洛可可艺术</h3><svg class="icon icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></div>
       <div class="exhibit-date">约 1715 – 1780 年 <span data-status></span></div>
     </a></li><li><a href="gallery-13.html" data-state="13">
       <figure class="exhibit exhibit-13"><img src="assets/art/met10497-sm.webp" width="2200" height="1504" alt="托马斯·科尔《牛轭湖》局部"
-    
+
     loading="lazy" decoding="async" ><span class="exhibit-num">13</span></figure>
       <div class="exhibit-line"><h3>浪漫主义</h3><svg class="icon icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></div>
       <div class="exhibit-date">约 1790 – 1850 年 <span data-status></span></div>
     </a></li><li><a href="gallery-12.html" data-state="12">
       <figure class="exhibit exhibit-12"><img src="assets/art/met436105-sm.webp" width="2200" height="1464" alt="大卫《苏格拉底之死》局部"
-    
+
     loading="lazy" decoding="async" ><span class="exhibit-num">12</span></figure>
       <div class="exhibit-line"><h3>新古典主义</h3><svg class="icon icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></div>
       <div class="exhibit-date">约 1750 – 1830 年 <span data-status></span></div>
     </a></li><li><a href="gallery-14.html" data-state="14">
       <figure class="exhibit exhibit-14"><img src="assets/art/met435702-sm.webp" width="2200" height="1124" alt="罗莎·博纳尔《马市》局部"
-    
+
     loading="lazy" decoding="async" ><span class="exhibit-num">14</span></figure>
       <div class="exhibit-line"><h3>现实主义</h3><svg class="icon icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></div>
       <div class="exhibit-date">约 1840 – 1880 年 <span data-status></span></div>
@@ -108,142 +144,350 @@
     <div class="wrap">
       <span class="flourish" aria-hidden="true"><svg class="icon icon-spark" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M12 0Q13 11 24 12 13 13 12 24 11 13 0 12 11 11 12 0Z"/></svg><svg class="icon icon-star" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 1 2.1 8.9L23 12l-8.9 2.1L12 23l-2.1-8.9L1 12l8.9-2.1Z"/><path d="m5 5 4 4m6 6 4 4m0-14-4 4m-6 6-4 4"/></svg><svg class="icon icon-spark" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M12 0Q13 11 24 12 13 13 12 24 11 13 0 12 11 11 12 0Z"/></svg></span>
       <h2>人类如何用形、色、光与想象，<br>回答「美是什么」？</h2>
-      <div class="river-scroll">
-        <div class="river-course" role="group" aria-label="第一卷时间长河，选择时期">
-          <svg aria-hidden="true" viewBox="0 0 1600 100" preserveAspectRatio="none">
-            <path d="M0 50 C0 48,0 44,50 44 C100 44,100 65,150 65 C200 65,200 69,250 69 C300 69,300 59,350 59 C400 59,400 54,450 54 C500 54,500 54,550 54 C600 54,600 45,650 45 C700 45,700 28,750 28 C800 28,800 21,850 21 C900 21,900 36,950 36 C1000 36,1000 58,1050 58 C1100 58,1100 67,1150 67 C1200 67,1200 61,1250 61 C1300 61,1300 57,1350 57 C1400 57,1400 58,1450 58 C1500 58,1500 52,1550 52 Q1600 41 1600 49"/>
-          </svg>
-          <button type="button" style="--y:44%" data-stop="01" aria-label="01 史前艺术" aria-pressed="true" aria-controls="stop-01">01<i></i></button><button type="button" style="--y:65%" data-stop="02" aria-label="02 古埃及艺术" aria-pressed="false" aria-controls="stop-02">02<i></i></button><button type="button" style="--y:69%" data-stop="03" aria-label="03 古希腊艺术" aria-pressed="false" aria-controls="stop-03">03<i></i></button><button type="button" style="--y:59%" data-stop="04" aria-label="04 古罗马艺术" aria-pressed="false" aria-controls="stop-04">04<i></i></button><button type="button" style="--y:54%" data-stop="05" aria-label="05 拜占庭艺术" aria-pressed="false" aria-controls="stop-05">05<i></i></button><button type="button" style="--y:54%" data-stop="06" aria-label="06 罗曼式艺术" aria-pressed="false" aria-controls="stop-06">06<i></i></button><button type="button" style="--y:45%" data-stop="07" aria-label="07 哥特式艺术" aria-pressed="false" aria-controls="stop-07">07<i></i></button><button type="button" style="--y:28%" data-stop="08" aria-label="08 文艺复兴" aria-pressed="false" aria-controls="stop-08">08<i></i></button><button type="button" style="--y:21%" data-stop="09" aria-label="09 样式主义" aria-pressed="false" aria-controls="stop-09">09<i></i></button><button type="button" style="--y:36%" data-stop="10" aria-label="10 巴洛克艺术" aria-pressed="false" aria-controls="stop-10">10<i></i></button><button type="button" style="--y:58%" data-stop="11" aria-label="11 洛可可艺术" aria-pressed="false" aria-controls="stop-11">11<i></i></button><button type="button" style="--y:67%" data-stop="12" aria-label="12 新古典主义" aria-pressed="false" aria-controls="stop-12">12<i></i></button><button type="button" style="--y:61%" data-stop="13" aria-label="13 浪漫主义" aria-pressed="false" aria-controls="stop-13">13<i></i></button><button type="button" style="--y:57%" data-stop="14" aria-label="14 现实主义" aria-pressed="false" aria-controls="stop-14">14<i></i></button><button type="button" style="--y:58%" data-stop="15" aria-label="15 印象主义" aria-pressed="false" aria-controls="stop-15">15<i></i></button><button type="button" style="--y:52%" data-stop="16" aria-label="16 后印象主义" aria-pressed="false" aria-controls="stop-16">16<i></i></button>
-        </div>
+      <div role="group" class="river-pick" aria-label="切换时间长河">
+        <button type="button" aria-controls="river-1" data-current="1" aria-pressed="true">西方艺术史</button><button type="button" aria-controls="river-2" data-current="2" aria-pressed="false">现代艺术</button><button type="button" aria-controls="river-3" data-current="3" aria-pressed="false">亚洲艺术</button><button type="button" aria-controls="river-4" data-current="4" aria-pressed="false">世界诸地</button>
       </div>
-      <div aria-live="polite">
-        <article class="river-focus" id="stop-01" >
-          <a href="gallery-01.html" aria-label="进入史前艺术展厅"><img src="assets/art/lascaux-sm.webp" width="2200" height="1650" alt=""
-    
-    loading="lazy" decoding="async" ></a>
-          <div><h3>史前艺术</h3><p>约公元前 4 万年 – 前 2000 年</p><p>沿着石头的起伏，一匹马有了背脊。</p>
-            <a class="plain" href="gallery-01.html">进入展厅 <svg class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
-          </div>
-        </article><article class="river-focus" id="stop-02" hidden>
-          <a href="gallery-02.html" aria-label="进入古埃及艺术展厅"><img src="assets/art/met543912-sm.webp" width="1180" height="2000" alt=""
-    
-    loading="lazy" decoding="async" ></a>
-          <div><h3>古埃及艺术</h3><p>约公元前 3100 年 – 前 30 年</p><p>当图像要把供奉留给来世，身体有了稳定的秩序。</p>
-            <a class="plain" href="gallery-02.html">进入展厅 <svg class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
-          </div>
-        </article><article class="river-focus" id="stop-03" hidden>
-          <a href="gallery-03.html" aria-label="进入古希腊艺术展厅"><img src="assets/art/met247238-sm.webp" width="1762" height="2200" alt=""
-    
-    loading="lazy" decoding="async" ></a>
-          <div><h3>古希腊艺术</h3><p>约公元前 900 年 – 前 31 年</p><p>从程式化的人体到转身的动势，陶瓶也在讲述变化。</p>
-            <a class="plain" href="gallery-03.html">进入展厅 <svg class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
-          </div>
-        </article><article class="river-focus" id="stop-04" hidden>
-          <a href="gallery-04.html" aria-label="进入古罗马艺术展厅"><img src="assets/art/met247017-sm.webp" width="2200" height="2118" alt=""
-    
-    loading="lazy" decoding="async" ></a>
-          <div><h3>古罗马艺术</h3><p>约公元前 500 年 – 公元 476 年</p><p>希腊题材走进宅邸，墙面向想象里的庭院打开。</p>
-            <a class="plain" href="gallery-04.html">进入展厅 <svg class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
-          </div>
-        </article><article class="river-focus" id="stop-05" hidden>
-          <a href="gallery-05.html" aria-label="进入拜占庭艺术展厅"><img src="assets/art/met469960-sm.webp" width="2200" height="1954" alt=""
-    
-    loading="lazy" decoding="async" ></a>
-          <div><h3>拜占庭艺术</h3><p>约 330 – 1453 年</p><p>东罗马的石与玻璃，把脚下的地面和头顶的穹隆点亮。</p>
-            <a class="plain" href="gallery-05.html">进入展厅 <svg class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
-          </div>
-        </article><article class="river-focus" id="stop-06" hidden>
-          <a href="gallery-06.html" aria-label="进入罗曼式艺术展厅"><img src="assets/art/met472181-sm.webp" width="2200" height="2200" alt=""
-    
-    loading="lazy" decoding="async" ></a>
-          <div><h3>罗曼式艺术</h3><p>约 1000 – 1200 年</p><p>在同时代的西欧，行走的脚步把石柱上的故事串在一起。</p>
-            <a class="plain" href="gallery-06.html">进入展厅 <svg class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
-          </div>
-        </article><article class="river-focus" id="stop-07" hidden>
-          <a href="gallery-07.html" aria-label="进入哥特式艺术展厅"><img src="assets/art/met466580-sm.webp" width="866" height="2200" alt=""
-    
-    loading="lazy" decoding="async" ></a>
-          <div><h3>哥特式艺术</h3><p>约 1140 – 1500 年</p><p>石肋把视线引向高处，墙上的故事开始透光。</p>
-            <a class="plain" href="gallery-07.html">进入展厅 <svg class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
-          </div>
-        </article><article class="river-focus" id="stop-08" hidden>
-          <a href="gallery-08.html" aria-label="进入文艺复兴展厅"><img src="assets/art/athens-sm.webp" width="2200" height="1436" alt=""
-    
-    loading="lazy" decoding="async" ></a>
-          <div><h3>文艺复兴</h3><p>约 1400 – 1600 年</p><p>祭坛仍在，画中的建筑开始回应你的站位。</p>
-            <a class="plain" href="gallery-08.html">进入展厅 <svg class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
-          </div>
-        </article><article class="river-focus" id="stop-09" hidden>
-          <a href="gallery-09.html" aria-label="进入样式主义展厅"><img src="assets/art/met435802-sm.webp" width="1728" height="2200" alt=""
-    
-    loading="lazy" decoding="async" ></a>
-          <div><h3>样式主义</h3><p>约 1520 – 1600 年</p><p>比例成为可以故意偏离的尺度，优雅也可以令人不安。</p>
-            <a class="plain" href="gallery-09.html">进入展厅 <svg class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
-          </div>
-        </article><article class="river-focus" id="stop-10" hidden>
-          <a href="gallery-10.html" aria-label="进入巴洛克艺术展厅"><img src="assets/art/met437986-sm.webp" width="2200" height="1636" alt=""
-    
-    loading="lazy" decoding="async" ></a>
-          <div><h3>巴洛克艺术</h3><p>约 1600 – 1750 年</p><p>舞台般的侧光，把扭转的人体推到观众跟前。</p>
-            <a class="plain" href="gallery-10.html">进入展厅 <svg class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
-          </div>
-        </article><article class="river-focus" id="stop-11" hidden>
-          <a href="gallery-11.html" aria-label="进入洛可可艺术展厅"><img src="assets/art/swing-sm.webp" width="1722" height="2200" alt=""
-    
-    loading="lazy" decoding="async" ></a>
-          <div><h3>洛可可艺术</h3><p>约 1715 – 1780 年</p><p>宫廷的华丽转入私室，一封信也能成为戏剧。</p>
-            <a class="plain" href="gallery-11.html">进入展厅 <svg class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
-          </div>
-        </article><article class="river-focus" id="stop-12" hidden>
-          <a href="gallery-12.html" aria-label="进入新古典主义展厅"><img src="assets/art/met436105-sm.webp" width="2200" height="1464" alt=""
-    
-    loading="lazy" decoding="async" ></a>
-          <div><h3>新古典主义</h3><p>约 1750 – 1830 年</p><p>目光从私语转向公共德性，手势变得如誓言般明确。</p>
-            <a class="plain" href="gallery-12.html">进入展厅 <svg class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
-          </div>
-        </article><article class="river-focus" id="stop-13" hidden>
-          <a href="gallery-13.html" aria-label="进入浪漫主义展厅"><img src="assets/art/met438417-sm.webp" width="2200" height="1780" alt=""
-    
-    loading="lazy" decoding="async" ></a>
-          <div><h3>浪漫主义</h3><p>约 1790 – 1850 年</p><p>与推崇理性的同代人并行，有人把判断交给月夜和风暴。</p>
-            <a class="plain" href="gallery-13.html">进入展厅 <svg class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
-          </div>
-        </article><article class="river-focus" id="stop-14" hidden>
-          <a href="gallery-14.html" aria-label="进入现实主义展厅"><img src="assets/art/met435702-sm.webp" width="2200" height="1124" alt=""
-    
-    loading="lazy" decoding="async" ></a>
-          <div><h3>现实主义</h3><p>约 1840 – 1880 年</p><p>视线落回眼前，市集和乡间的人也占据巨幅画布。</p>
-            <a class="plain" href="gallery-14.html">进入展厅 <svg class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
-          </div>
-        </article><article class="river-focus" id="stop-15" hidden>
-          <a href="gallery-15.html" aria-label="进入印象主义展厅"><img src="assets/art/aic81545-sm.webp" width="2200" height="1414" alt=""
-    
-    loading="lazy" decoding="async" ></a>
-          <div><h3>印象主义</h3><p>约 1860 – 1890 年代</p><p>同样的日常，在光线变化的一刻显出新的颜色。</p>
-            <a class="plain" href="gallery-15.html">进入展厅 <svg class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
-          </div>
-        </article><article class="river-focus" id="stop-16" hidden>
-          <a href="gallery-16.html" aria-label="进入后印象主义展厅"><img src="assets/art/met436535-sm.webp" width="2200" height="1752" alt=""
-    
-    loading="lazy" decoding="async" ></a>
-          <div><h3>后印象主义</h3><p>约 1886 – 1905 年</p><p>色点、线条和体积各自走远，现代艺术分出许多条路。</p>
-            <a class="plain" href="gallery-16.html">进入展厅 <svg class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
-          </div>
-        </article>
+      <div id="river-1" data-river="1" >
+    <div class="river-scroll">
+      <div class="river-course" style="--stops:16" role="group" aria-label="第一卷时间长河，选择展厅">
+        <svg aria-hidden="true" viewBox="0 0 1600 100" preserveAspectRatio="none">
+          <path d="M0 50 C0 48,0 44,50 44 C100 44,100 65,150 65 C200 65,200 69,250 69 C300 69,300 59,350 59 C400 59,400 54,450 54 C500 54,500 54,550 54 C600 54,600 45,650 45 C700 45,700 28,750 28 C800 28,800 21,850 21 C900 21,900 36,950 36 C1000 36,1000 58,1050 58 C1100 58,1100 67,1150 67 C1200 67,1200 61,1250 61 C1300 61,1300 57,1350 57 C1400 57,1400 58,1450 58 C1500 58,1500 52,1550 52 Q1600 41 1600 49"/>
+        </svg>
+        <button type="button" style="--y:44%" data-stop="01" aria-label="01 史前艺术" aria-pressed="true" aria-controls="stop-01">01<i></i></button><button type="button" style="--y:65%" data-stop="02" aria-label="02 古埃及艺术" aria-pressed="false" aria-controls="stop-02">02<i></i></button><button type="button" style="--y:69%" data-stop="03" aria-label="03 古希腊艺术" aria-pressed="false" aria-controls="stop-03">03<i></i></button><button type="button" style="--y:59%" data-stop="04" aria-label="04 古罗马艺术" aria-pressed="false" aria-controls="stop-04">04<i></i></button><button type="button" style="--y:54%" data-stop="05" aria-label="05 拜占庭艺术" aria-pressed="false" aria-controls="stop-05">05<i></i></button><button type="button" style="--y:54%" data-stop="06" aria-label="06 罗曼式艺术" aria-pressed="false" aria-controls="stop-06">06<i></i></button><button type="button" style="--y:45%" data-stop="07" aria-label="07 哥特式艺术" aria-pressed="false" aria-controls="stop-07">07<i></i></button><button type="button" style="--y:28%" data-stop="08" aria-label="08 文艺复兴" aria-pressed="false" aria-controls="stop-08">08<i></i></button><button type="button" style="--y:21%" data-stop="09" aria-label="09 样式主义" aria-pressed="false" aria-controls="stop-09">09<i></i></button><button type="button" style="--y:36%" data-stop="10" aria-label="10 巴洛克艺术" aria-pressed="false" aria-controls="stop-10">10<i></i></button><button type="button" style="--y:58%" data-stop="11" aria-label="11 洛可可艺术" aria-pressed="false" aria-controls="stop-11">11<i></i></button><button type="button" style="--y:67%" data-stop="12" aria-label="12 新古典主义" aria-pressed="false" aria-controls="stop-12">12<i></i></button><button type="button" style="--y:61%" data-stop="13" aria-label="13 浪漫主义" aria-pressed="false" aria-controls="stop-13">13<i></i></button><button type="button" style="--y:57%" data-stop="14" aria-label="14 现实主义" aria-pressed="false" aria-controls="stop-14">14<i></i></button><button type="button" style="--y:58%" data-stop="15" aria-label="15 印象主义" aria-pressed="false" aria-controls="stop-15">15<i></i></button><button type="button" style="--y:52%" data-stop="16" aria-label="16 后印象主义" aria-pressed="false" aria-controls="stop-16">16<i></i></button>
       </div>
-      <a href="timeline.html" class="river-more">沿时间长河探索第一卷 · 西方艺术史 <svg class="icon icon-upper" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     </div>
+    <div aria-live="polite">
+      <article class="river-focus" id="stop-01" >
+        <a href="gallery-01.html" aria-label="进入史前艺术展厅"><img src="assets/art/lascaux-sm.webp" width="2200" height="1650" alt=""
+
+    loading="lazy" decoding="async" ></a>
+        <div><h3>史前艺术</h3><p>约公元前 4 万年 – 前 2000 年</p><p>沿着石头的起伏，一匹马有了背脊。</p>
+          <a class="plain" href="gallery-01.html">进入展厅 <svg class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </article><article class="river-focus" id="stop-02" hidden>
+        <a href="gallery-02.html" aria-label="进入古埃及艺术展厅"><img src="assets/art/met543912-sm.webp" width="1180" height="2000" alt=""
+
+    loading="lazy" decoding="async" ></a>
+        <div><h3>古埃及艺术</h3><p>约公元前 3100 年 – 前 30 年</p><p>当图像要把供奉留给来世，身体有了稳定的秩序。</p>
+          <a class="plain" href="gallery-02.html">进入展厅 <svg class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </article><article class="river-focus" id="stop-03" hidden>
+        <a href="gallery-03.html" aria-label="进入古希腊艺术展厅"><img src="assets/art/met247238-sm.webp" width="1762" height="2200" alt=""
+
+    loading="lazy" decoding="async" ></a>
+        <div><h3>古希腊艺术</h3><p>约公元前 900 年 – 前 31 年</p><p>从程式化的人体到转身的动势，陶瓶也在讲述变化。</p>
+          <a class="plain" href="gallery-03.html">进入展厅 <svg class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </article><article class="river-focus" id="stop-04" hidden>
+        <a href="gallery-04.html" aria-label="进入古罗马艺术展厅"><img src="assets/art/met247017-sm.webp" width="2200" height="2118" alt=""
+
+    loading="lazy" decoding="async" ></a>
+        <div><h3>古罗马艺术</h3><p>约公元前 500 年 – 公元 476 年</p><p>希腊题材走进宅邸，墙面向想象里的庭院打开。</p>
+          <a class="plain" href="gallery-04.html">进入展厅 <svg class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </article><article class="river-focus" id="stop-05" hidden>
+        <a href="gallery-05.html" aria-label="进入拜占庭艺术展厅"><img src="assets/art/met469960-sm.webp" width="2200" height="1954" alt=""
+
+    loading="lazy" decoding="async" ></a>
+        <div><h3>拜占庭艺术</h3><p>约 330 – 1453 年</p><p>东罗马的石与玻璃，把脚下的地面和头顶的穹隆点亮。</p>
+          <a class="plain" href="gallery-05.html">进入展厅 <svg class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </article><article class="river-focus" id="stop-06" hidden>
+        <a href="gallery-06.html" aria-label="进入罗曼式艺术展厅"><img src="assets/art/met472181-sm.webp" width="2200" height="2200" alt=""
+
+    loading="lazy" decoding="async" ></a>
+        <div><h3>罗曼式艺术</h3><p>约 1000 – 1200 年</p><p>在同时代的西欧，行走的脚步把石柱上的故事串在一起。</p>
+          <a class="plain" href="gallery-06.html">进入展厅 <svg class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </article><article class="river-focus" id="stop-07" hidden>
+        <a href="gallery-07.html" aria-label="进入哥特式艺术展厅"><img src="assets/art/met466580-sm.webp" width="866" height="2200" alt=""
+
+    loading="lazy" decoding="async" ></a>
+        <div><h3>哥特式艺术</h3><p>约 1140 – 1500 年</p><p>石肋把视线引向高处，墙上的故事开始透光。</p>
+          <a class="plain" href="gallery-07.html">进入展厅 <svg class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </article><article class="river-focus" id="stop-08" hidden>
+        <a href="gallery-08.html" aria-label="进入文艺复兴展厅"><img src="assets/art/athens-sm.webp" width="2200" height="1436" alt=""
+
+    loading="lazy" decoding="async" ></a>
+        <div><h3>文艺复兴</h3><p>约 1400 – 1600 年</p><p>祭坛仍在，画中的建筑开始回应你的站位。</p>
+          <a class="plain" href="gallery-08.html">进入展厅 <svg class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </article><article class="river-focus" id="stop-09" hidden>
+        <a href="gallery-09.html" aria-label="进入样式主义展厅"><img src="assets/art/met435802-sm.webp" width="1728" height="2200" alt=""
+
+    loading="lazy" decoding="async" ></a>
+        <div><h3>样式主义</h3><p>约 1520 – 1600 年</p><p>比例成为可以故意偏离的尺度，优雅也可以令人不安。</p>
+          <a class="plain" href="gallery-09.html">进入展厅 <svg class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </article><article class="river-focus" id="stop-10" hidden>
+        <a href="gallery-10.html" aria-label="进入巴洛克艺术展厅"><img src="assets/art/met437986-sm.webp" width="2200" height="1636" alt=""
+
+    loading="lazy" decoding="async" ></a>
+        <div><h3>巴洛克艺术</h3><p>约 1600 – 1750 年</p><p>舞台般的侧光，把扭转的人体推到观众跟前。</p>
+          <a class="plain" href="gallery-10.html">进入展厅 <svg class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </article><article class="river-focus" id="stop-11" hidden>
+        <a href="gallery-11.html" aria-label="进入洛可可艺术展厅"><img src="assets/art/swing-sm.webp" width="1722" height="2200" alt=""
+
+    loading="lazy" decoding="async" ></a>
+        <div><h3>洛可可艺术</h3><p>约 1715 – 1780 年</p><p>宫廷的华丽转入私室，一封信也能成为戏剧。</p>
+          <a class="plain" href="gallery-11.html">进入展厅 <svg class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </article><article class="river-focus" id="stop-12" hidden>
+        <a href="gallery-12.html" aria-label="进入新古典主义展厅"><img src="assets/art/met436105-sm.webp" width="2200" height="1464" alt=""
+
+    loading="lazy" decoding="async" ></a>
+        <div><h3>新古典主义</h3><p>约 1750 – 1830 年</p><p>目光从私语转向公共德性，手势变得如誓言般明确。</p>
+          <a class="plain" href="gallery-12.html">进入展厅 <svg class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </article><article class="river-focus" id="stop-13" hidden>
+        <a href="gallery-13.html" aria-label="进入浪漫主义展厅"><img src="assets/art/met438417-sm.webp" width="2200" height="1780" alt=""
+
+    loading="lazy" decoding="async" ></a>
+        <div><h3>浪漫主义</h3><p>约 1790 – 1850 年</p><p>与推崇理性的同代人并行，有人把判断交给月夜和风暴。</p>
+          <a class="plain" href="gallery-13.html">进入展厅 <svg class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </article><article class="river-focus" id="stop-14" hidden>
+        <a href="gallery-14.html" aria-label="进入现实主义展厅"><img src="assets/art/met435702-sm.webp" width="2200" height="1124" alt=""
+
+    loading="lazy" decoding="async" ></a>
+        <div><h3>现实主义</h3><p>约 1840 – 1880 年</p><p>视线落回眼前，市集和乡间的人也占据巨幅画布。</p>
+          <a class="plain" href="gallery-14.html">进入展厅 <svg class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </article><article class="river-focus" id="stop-15" hidden>
+        <a href="gallery-15.html" aria-label="进入印象主义展厅"><img src="assets/art/aic81545-sm.webp" width="2200" height="1414" alt=""
+
+    loading="lazy" decoding="async" ></a>
+        <div><h3>印象主义</h3><p>约 1860 – 1890 年代</p><p>同样的日常，在光线变化的一刻显出新的颜色。</p>
+          <a class="plain" href="gallery-15.html">进入展厅 <svg class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </article><article class="river-focus" id="stop-16" hidden>
+        <a href="gallery-16.html" aria-label="进入后印象主义展厅"><img src="assets/art/met436535-sm.webp" width="2200" height="1752" alt=""
+
+    loading="lazy" decoding="async" ></a>
+        <div><h3>后印象主义</h3><p>约 1886 – 1905 年</p><p>色点、线条和体积各自走远，现代艺术分出许多条路。</p>
+          <a class="plain" href="gallery-16.html">进入展厅 <svg class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </article>
+    </div>
+    <div class="river-more">
+      <a href="timeline.html">探索第一卷 · 西方艺术史 <svg class="icon icon-upper" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <a href="timeline.html#parallel-time">跨卷年代对照 <svg class="icon icon-clock" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg></a>
+    </div>
+  </div><div id="river-2" data-river="2" hidden>
+    <div class="river-scroll">
+      <div class="river-course" style="--stops:6" role="group" aria-label="第二卷时间长河，选择展厅">
+        <svg aria-hidden="true" viewBox="0 0 600 100" preserveAspectRatio="none">
+          <path d="M0 50 C0 48,0 44,50 44 C100 44,100 65,150 65 C200 65,200 69,250 69 C300 69,300 59,350 59 C400 59,400 54,450 54 C500 54,500 54,550 54 Q600 41 600 49"/>
+        </svg>
+        <button type="button" style="--y:44%" data-stop="17" aria-label="17 野兽派与表现主义" aria-pressed="true" aria-controls="stop-17">17<i></i></button><button type="button" style="--y:65%" data-stop="18" aria-label="18 立体主义与拼贴" aria-pressed="false" aria-controls="stop-18">18<i></i></button><button type="button" style="--y:69%" data-stop="19" aria-label="19 抽象艺术" aria-pressed="false" aria-controls="stop-19">19<i></i></button><button type="button" style="--y:59%" data-stop="20" aria-label="20 达达与超现实主义" aria-pressed="false" aria-controls="stop-20">20<i></i></button><button type="button" style="--y:54%" data-stop="21" aria-label="21 纪实摄影" aria-pressed="false" aria-controls="stop-21">21<i></i></button><button type="button" style="--y:54%" data-stop="22" aria-label="22 战后现代建筑" aria-pressed="false" aria-controls="stop-22">22<i></i></button>
+      </div>
+    </div>
+    <div aria-live="polite">
+      <article class="river-focus" id="stop-17" >
+        <a href="gallery-17.html" aria-label="进入野兽派与表现主义展厅"><img src="assets/art/aic87045-sm.webp" width="1888" height="2200" alt=""
+
+    loading="lazy" decoding="async" ></a>
+        <div><h3>野兽派与表现主义</h3><p>约 1905 – 1920 年代</p><p>蓝墙压向花盆，老虎的条纹从身体里跑了出来。</p>
+          <a class="plain" href="gallery-17.html">进入展厅 <svg class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </article><article class="river-focus" id="stop-18" hidden>
+        <a href="gallery-18.html" aria-label="进入立体主义与拼贴展厅"><img src="assets/art/cma715339-sm.webp" width="1682" height="2200" alt=""
+
+    loading="lazy" decoding="async" ></a>
+        <div><h3>立体主义与拼贴</h3><p>约 1907 – 1920 年代</p><p>沿着塞尚没接上的桌沿，我们在同一只杯子前换了几次位置。</p>
+          <a class="plain" href="gallery-18.html">进入展厅 <svg class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </article><article class="river-focus" id="stop-19" hidden>
+        <a href="gallery-19.html" aria-label="进入抽象艺术展厅"><img src="assets/art/cma143278-sm.webp" width="2168" height="2200" alt=""
+
+    loading="lazy" decoding="async" ></a>
+        <div><h3>抽象艺术</h3><p>约 1910 – 1930 年代</p><p>桌子消失后，色面还可以彼此支撑。</p>
+          <a class="plain" href="gallery-19.html">进入展厅 <svg class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </article><article class="river-focus" id="stop-20" hidden>
+        <a href="gallery-20.html" aria-label="进入达达与超现实主义展厅"><img src="assets/art/cma138684-sm.webp" width="1640" height="2200" alt=""
+
+    loading="lazy" decoding="async" ></a>
+        <div><h3>达达与超现实主义</h3><p>约 1916 – 1940 年代</p><p>一张被撕下来的纸，带着原来的生活闯进画框。</p>
+          <a class="plain" href="gallery-20.html">进入展厅 <svg class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </article><article class="river-focus" id="stop-21" hidden>
+        <a href="gallery-21.html" aria-label="进入纪实摄影展厅"><img src="assets/art/loc8b29516-sm.webp" width="820" height="1024" alt=""
+
+    loading="lazy" decoding="async" ></a>
+        <div><h3>纪实摄影</h3><p>美国，约 1935 – 1944 年</p><p>退后一步，照片里就多了一些能说明处境的东西。</p>
+          <a class="plain" href="gallery-21.html">进入展厅 <svg class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </article><article class="river-focus" id="stop-22" hidden>
+        <a href="gallery-22.html" aria-label="进入战后现代建筑展厅"><img src="assets/art/loc12973-sm.webp" width="814" height="1024" alt=""
+
+    loading="lazy" decoding="async" ></a>
+        <div><h3>战后现代建筑</h3><p>美国，1940 – 1960 年代</p><p>走到画框外面，身体也能读懂直线和弧线。</p>
+          <a class="plain" href="gallery-22.html">进入展厅 <svg class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </article>
+    </div>
+    <div class="river-more">
+      <a href="timeline-v2.html">探索第二卷 · 现代艺术 <svg class="icon icon-upper" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <a href="timeline-v2.html#parallel-time">跨卷年代对照 <svg class="icon icon-clock" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg></a>
+    </div>
+  </div><div id="river-3" data-river="3" hidden>
+    <div class="river-scroll">
+      <div class="river-course" style="--stops:7" role="group" aria-label="第三卷时间长河，选择展厅">
+        <svg aria-hidden="true" viewBox="0 0 700 100" preserveAspectRatio="none">
+          <path d="M0 50 C0 48,0 44,50 44 C100 44,100 65,150 65 C200 65,200 69,250 69 C300 69,300 59,350 59 C400 59,400 54,450 54 C500 54,500 54,550 54 C600 54,600 45,650 45 Q700 41 700 49"/>
+        </svg>
+        <button type="button" style="--y:44%" data-stop="23" aria-label="23 宋代山水" aria-pressed="true" aria-controls="stop-23">23<i></i></button><button type="button" style="--y:65%" data-stop="24" aria-label="24 元代文人画" aria-pressed="false" aria-controls="stop-24">24<i></i></button><button type="button" style="--y:69%" data-stop="25" aria-label="25 青花与海路" aria-pressed="false" aria-controls="stop-25">25<i></i></button><button type="button" style="--y:59%" data-stop="26" aria-label="26 高丽青瓷与朝鲜白瓷" aria-pressed="false" aria-controls="stop-26">26<i></i></button><button type="button" style="--y:54%" data-stop="27" aria-label="27 江户浮世绘" aria-pressed="false" aria-controls="stop-27">27<i></i></button><button type="button" style="--y:54%" data-stop="28" aria-label="28 莫卧儿宫廷画册" aria-pressed="false" aria-controls="stop-28">28<i></i></button><button type="button" style="--y:45%" data-stop="29" aria-label="29 爪哇蜡染" aria-pressed="false" aria-controls="stop-29">29<i></i></button>
+      </div>
+    </div>
+    <div aria-live="polite">
+      <article class="river-focus" id="stop-23" >
+        <a href="gallery-23.html" aria-label="进入宋代山水展厅"><img src="assets/art/met39915-sm.webp" width="3600" height="1440" alt=""
+
+    loading="lazy" decoding="async" ></a>
+        <div><h3>宋代山水</h3><p>中国，960 – 1279 年</p><p>先展开一段岸，再让山峰从手里慢慢走出来。</p>
+          <a class="plain" href="gallery-23.html">进入展厅 <svg class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </article><article class="river-focus" id="stop-24" hidden>
+        <a href="gallery-24.html" aria-label="进入元代文人画展厅"><img src="assets/art/met41154-sm.webp" width="1370" height="2200" alt=""
+
+    loading="lazy" decoding="async" ></a>
+        <div><h3>元代文人画</h3><p>中国，1271 – 1368 年</p><p>山水之间空出一片，几行字也能在画里落脚。</p>
+          <a class="plain" href="gallery-24.html">进入展厅 <svg class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </article><article class="river-focus" id="stop-25" hidden>
+        <a href="gallery-25.html" aria-label="进入青花与海路展厅"><img src="assets/art/met39666-sm.webp" width="1650" height="2200" alt=""
+
+    loading="lazy" decoding="async" ></a>
+        <div><h3>青花与海路</h3><p>中国，15 世纪初</p><p>一笔青花随着器壁转弯，钴料和器形也在远行。</p>
+          <a class="plain" href="gallery-25.html">进入展厅 <svg class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </article><article class="river-focus" id="stop-26" hidden>
+        <a href="gallery-26.html" aria-label="进入高丽青瓷与朝鲜白瓷展厅"><img src="assets/art/met39590-sm.webp" width="1600" height="2000" alt=""
+
+    loading="lazy" decoding="async" ></a>
+        <div><h3>高丽青瓷与朝鲜白瓷</h3><p>朝鲜半岛，13 与 18 世纪</p><p>从云鹤之间的一线白，到一整只像月亮的白罐。</p>
+          <a class="plain" href="gallery-26.html">进入展厅 <svg class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </article><article class="river-focus" id="stop-27" hidden>
+        <a href="gallery-27.html" aria-label="进入江户浮世绘展厅"><img src="assets/art/met45434-sm.webp" width="2200" height="1478" alt=""
+
+    loading="lazy" decoding="async" ></a>
+        <div><h3>江户浮世绘</h3><p>日本，19 世纪</p><p>船还没穿过浪头，雨已经斜着扫过另一座桥。</p>
+          <a class="plain" href="gallery-27.html">进入展厅 <svg class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </article><article class="river-focus" id="stop-28" hidden>
+        <a href="gallery-28.html" aria-label="进入莫卧儿宫廷画册展厅"><img src="assets/art/met451262-sm.webp" width="1958" height="1340" alt=""
+
+    loading="lazy" decoding="async" ></a>
+        <div><h3>莫卧儿宫廷画册</h3><p>南亚，约 1600 – 1660 年</p><p>一根尾羽接近边框，旁边的花草把视线又送了回来。</p>
+          <a class="plain" href="gallery-28.html">进入展厅 <svg class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </article><article class="river-focus" id="stop-29" hidden>
+        <a href="gallery-29.html" aria-label="进入爪哇蜡染展厅"><img src="assets/art/cma97613-sm.webp" width="2200" height="1224" alt=""
+
+    loading="lazy" decoding="async" ></a>
+        <div><h3>爪哇蜡染</h3><p>印度尼西亚，19 世纪</p><p>翻过一页金绘花边，花枝在棉布上长成另一片花园。</p>
+          <a class="plain" href="gallery-29.html">进入展厅 <svg class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </article>
+    </div>
+    <div class="river-more">
+      <a href="timeline-v3.html">探索第三卷 · 亚洲艺术 <svg class="icon icon-upper" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <a href="timeline-v3.html#parallel-time">跨卷年代对照 <svg class="icon icon-clock" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg></a>
+    </div>
+  </div><div id="river-4" data-river="4" hidden>
+    <div class="river-scroll">
+      <div class="river-course" style="--stops:7" role="group" aria-label="第四卷时间长河，选择展厅">
+        <svg aria-hidden="true" viewBox="0 0 700 100" preserveAspectRatio="none">
+          <path d="M0 50 C0 48,0 44,50 44 C100 44,100 65,150 65 C200 65,200 69,250 69 C300 69,300 59,350 59 C400 59,400 54,450 54 C500 54,500 54,550 54 C600 54,600 45,650 45 Q700 41 700 49"/>
+        </svg>
+        <button type="button" style="--y:44%" data-stop="30" aria-label="30 波斯《列王纪》" aria-pressed="true" aria-controls="stop-30">30<i></i></button><button type="button" style="--y:65%" data-stop="31" aria-label="31 阿肯称金砝码" aria-pressed="false" aria-controls="stop-31">31<i></i></button><button type="button" style="--y:69%" data-stop="32" aria-label="32 库巴织绣" aria-pressed="false" aria-controls="stop-32">32<i></i></button><button type="button" style="--y:59%" data-stop="33" aria-label="33 玛雅彩陶" aria-pressed="false" aria-controls="stop-33">33<i></i></button><button type="button" style="--y:54%" data-stop="34" aria-label="34 安第斯瓦里织衣" aria-pressed="false" aria-controls="stop-34">34<i></i></button><button type="button" style="--y:54%" data-stop="35" aria-label="35 迪内织毯" aria-pressed="false" aria-controls="stop-35">35<i></i></button><button type="button" style="--y:45%" data-stop="36" aria-label="36 毛利木雕" aria-pressed="false" aria-controls="stop-36">36<i></i></button>
+      </div>
+    </div>
+    <div aria-live="polite">
+      <article class="river-focus" id="stop-30" >
+        <a href="gallery-30.html" aria-label="进入波斯《列王纪》展厅"><img src="assets/art/met452163-sm.webp" width="1484" height="2200" alt=""
+
+    loading="lazy" decoding="async" ></a>
+        <div><h3>波斯《列王纪》</h3><p>伊朗，约 1520 – 1540 年</p><p>两骑将要相遇，诗行在蓝色山丘边停下来。</p>
+          <a class="plain" href="gallery-30.html">进入展厅 <svg class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </article><article class="river-focus" id="stop-31" hidden>
+        <a href="gallery-31.html" aria-label="进入阿肯称金砝码展厅"><img src="assets/art/cma136918-sm.webp" width="2200" height="1308" alt=""
+
+    loading="lazy" decoding="async" ></a>
+        <div><h3>阿肯称金砝码</h3><p>西非，19 世纪</p><p>手掌里一条小鱼，曾经参与黄金的称量。</p>
+          <a class="plain" href="gallery-31.html">进入展厅 <svg class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </article><article class="river-focus" id="stop-32" hidden>
+        <a href="gallery-32.html" aria-label="进入库巴织绣展厅"><img src="assets/art/cma156224-sm.webp" width="2200" height="1846" alt=""
+
+    loading="lazy" decoding="async" ></a>
+        <div><h3>库巴织绣</h3><p>中非，19 世纪末至 20 世纪</p><p>重复到第三次，你猜到的转弯还会出现吗？</p>
+          <a class="plain" href="gallery-32.html">进入展厅 <svg class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </article><article class="river-focus" id="stop-33" hidden>
+        <a href="gallery-33.html" aria-label="进入玛雅彩陶展厅"><img src="assets/art/met316711-sm.webp" width="1882" height="2200" alt=""
+
+    loading="lazy" decoding="async" ></a>
+        <div><h3>玛雅彩陶</h3><p>中美洲，约 600 – 900 年</p><p>把器皿转半圈，端坐的人正在看谁？</p>
+          <a class="plain" href="gallery-33.html">进入展厅 <svg class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </article><article class="river-focus" id="stop-34" hidden>
+        <a href="gallery-34.html" aria-label="进入安第斯瓦里织衣展厅"><img src="assets/art/met675980-sm.webp" width="2176" height="2200" alt=""
+
+    loading="lazy" decoding="async" ></a>
+        <div><h3>安第斯瓦里织衣</h3><p>今秘鲁，约 650 – 1000 年</p><p>同一种形从衣服中央走到边缘，竟窄得几乎认不出来。</p>
+          <a class="plain" href="gallery-34.html">进入展厅 <svg class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </article><article class="river-focus" id="stop-35" hidden>
+        <a href="gallery-35.html" aria-label="进入迪内织毯展厅"><img src="assets/art/met823661-sm.webp" width="2200" height="1924" alt=""
+
+    loading="lazy" decoding="async" ></a>
+        <div><h3>迪内织毯</h3><p>北美西南部，约 1860 – 1900 年</p><p>一块平铺的毯子披上肩头，边缘就成了正面。</p>
+          <a class="plain" href="gallery-35.html">进入展厅 <svg class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </article><article class="river-focus" id="stop-36" hidden>
+        <a href="gallery-36.html" aria-label="进入毛利木雕展厅"><img src="assets/art/cma143296-sm.webp" width="1594" height="2200" alt=""
+
+    loading="lazy" decoding="async" ></a>
+        <div><h3>毛利木雕</h3><p>奥特亚罗瓦／新西兰，19 世纪</p><p>船首迎向水面，宝盒高悬在梁下。眼睛该站在哪里？</p>
+          <a class="plain" href="gallery-36.html">进入展厅 <svg class="icon icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </article>
+    </div>
+    <div class="river-more">
+      <a href="timeline-v4.html">探索第四卷 · 世界诸地 <svg class="icon icon-upper" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <a href="timeline-v4.html#parallel-time">跨卷年代对照 <svg class="icon icon-clock" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg></a>
+    </div>
+  </div>
+    </div>
+  </section><section class="wrap encounter" aria-label="作品并看">
+    <a href="compare.html?left=aic20684&amp;right=met55433">
+      <div class="paired-prints"><img src="assets/art/aic20684-sm.webp" width="2200" height="1708" alt="巴黎街道，雨天"
+
+    loading="lazy" decoding="async" ><img src="assets/art/met55433-sm.webp" width="1510" height="2200" alt="大桥骤雨"
+
+    loading="lazy" decoding="async" ></div>
+      <div><h2 class="section-title">作品并看 <span lang="en">In Dialogue</span></h2>
+        <p>巴黎和江户都下了雨。哪幅画里看得见雨丝，哪幅要从别处猜出下过雨？</p>
+        <span class="plain">跟 Graphtea 一起找 <svg class="icon icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></span>
+      </div>
+    </a>
   </section><section class="wrap onward" aria-label="更多探索">
     <a href="atelier.html#lab-15">
       <div class="onward-art"><img src="assets/art/aic81545-sm.webp" width="2200" height="1414" alt="冰雪和晚霞里的蓝色笔触"
-    
+
     loading="lazy" decoding="async" ></div>
       <div><h2 class="section-title">艺术工坊 <span lang="en">Atelier</span></h2><p>走近是一笔蓝，退后是一片雪。试着改变笔触的大小，让颜色在眼里相遇。</p>
       <span class="plain">动手调色 <svg class="icon icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></span></div>
     </a>
     <a href="wardrobe.html#look-07">
       <div class="onward-art"><img src="assets/guide/07-story-sm.webp" width="456" height="684" loading="lazy" alt="彩窗中的 Graphtea"></div>
-      <div><h2 class="section-title">时代衣橱 <span lang="en">Wardrobe</span></h2><p>当彩窗的光穿过龙翼，建筑也能穿在身上。翻开 Graphtea 的十六幅旅行札记。</p>
+      <div><h2 class="section-title">时代衣橱 <span lang="en">Wardrobe</span></h2><p>当彩窗的光穿过龙翼，建筑也能穿在身上。翻开 Graphtea 的旅行画册。</p>
       <span class="plain">翻阅造型 <svg class="icon icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></span></div>
     </a>
   </section></main>

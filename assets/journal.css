@@ -9,6 +9,8 @@
 .ledger li::before{content:"";position:absolute;height:1px;left:0;right:0;background:#d3c6b3;top:23px}
 .ledger li:nth-child(8n+1)::before{left:50%}
 .ledger li:nth-child(8n)::before{right:50%}
+.ledger li:last-child::before{right:50%}
+.volume-ledger li a{padding-inline:4px;text-wrap:balance}
 .ledger li a{display:flex;flex-direction:column;align-items:center;color:var(--ink);font-size:.95rem}
 .ledger li span{display:flex;align-items:center;justify-content:center;position:relative;border:1px solid #baab98;background:var(--paper);width:46px;height:46px;font:1.35rem var(--roman);color:var(--theme);border-radius:50%;margin-bottom:9px}
 .ledger a:hover span,.ledger a:focus-visible span{outline:1px solid var(--bronze);outline-offset:3px}
@@ -69,3 +71,9 @@
   .shelf{grid-template-columns:1fr}
   .ledger .section-title{font-size:1.16rem}
 }
+
+.volume-ledger{margin-block:30px 42px}
+.volume-ledger>div{display:flex;align-items:center;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;margin-bottom:16px}
+.volume-ledger h3{font-size:1.23rem;letter-spacing:.06em}
+.volume-ledger .progress{margin:0}
+.volume-ledger .progress>span:first-child{display:none}

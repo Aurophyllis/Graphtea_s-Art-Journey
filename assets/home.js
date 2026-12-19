@@ -15,14 +15,22 @@
   rail.addEventListener('scroll',bounds,{passive:true})
   new ResizeObserver(bounds).observe(rail)
   bounds()
-  const stops=all('[data-stop]')
+  const picks=all('[data-current]')
+  picks.forEach(pick=>pick.addEventListener('click',()=>{
+    picks.forEach(b=>{
+      b.setAttribute('aria-pressed',b===pick)
+      $('#river-'+b.dataset.current).hidden=b!==pick
+    })
+  }))
+  all('[data-river]').forEach(panel=>{
+  const stops=all('[data-stop]',panel)
   function go(btn) {
     const id=btn.dataset.stop
     stops.forEach(el=>{
       el.setAttribute('aria-pressed',el===btn)
       $('#stop-'+el.dataset.stop).hidden=el!==btn
     })
-    const track=$('.river-scroll')
+    const track=$('.river-scroll',panel)
     if(track.scrollWidth>track.clientWidth){
       track.scrollTo({left:btn.offsetLeft-(track.clientWidth-btn.clientWidth)/2,behavior:reduce.matches?'instant':'smooth'})
     }
@@ -37,5 +45,6 @@
         go(stops[next])
       }
     })
+  })
   })
 })()

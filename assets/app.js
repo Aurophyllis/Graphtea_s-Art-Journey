@@ -5,7 +5,8 @@ const Museum = (() => {
   const all = (selector,root=document) => [...root.querySelectorAll(selector)]
   const key = 'graphtea.museum.v1'
   const blank = () => ({completed:[], saved:[], recent:[], notes:{}, quizzes:{}, experiments:{}})
-  const valid = id => typeof id==='string' && /^(0[1-9]|1[0-6])$/.test(id)
+  const rooms=new Set(document.body.dataset.rooms.split(' '))
+  const valid = id => rooms.has(id)
   function read(){
     try {
       const d=JSON.parse(localStorage.getItem(key))
@@ -33,8 +34,12 @@ const Museum = (() => {
     }
   }
   function sync(){
-    all('[data-count]').forEach(el=>el.textContent=state.completed.length)
-    all('.progress progress').forEach(el=>el.value=state.completed.length)
+    all('.progress').forEach(el=>{
+      const {first,last}=el.dataset
+      const count=state.completed.filter(id=>+id>=+first&&+id<=+last).length
+      $('[data-count]',el).textContent=count
+      $('progress',el).value=count
+    })
     all('[data-complete]').forEach(btn=>{
       const done=state.completed.includes(btn.dataset.complete)
       btn.setAttribute('aria-pressed',done)
@@ -222,9 +227,10 @@ const Museum = (() => {
       link.hidden=!source
       if(source){
         const from=['wardrobe','journal','atelier'].find(n=>document.body.classList.contains('page-'+n))||'room'
-        const look=btn.closest('.look')?.querySelector('.draw-link')
+        const look=btn.closest('.look,.comparison-panel')?.querySelector('.draw-link')
         link.href=look?.getAttribute('href')||'trace.html?from='+from+'#'+source[1]+'-'+source[2]
       }
+      viewer.classList.toggle('muted',!!btn.closest('#pair-display.muted'))
       art.alt=btn.closest('figure,.art-stage,.look')?.querySelector('img')?.alt||name
       art.src=btn.dataset.full
       if(!art.isConnected)stage.append(art)
@@ -243,7 +249,7 @@ const Museum = (() => {
     if(d.full)view(btn)
     if(d.close!==undefined)btn.closest('dialog').close()
     if(d.save)toggle('saved',d.save,['已收入巡礼手册','已从收藏中移除'])
-    if(d.complete)toggle('completed',d.complete,['已记入第一卷进度','已撤销本厅的完成标记'])
+    if(d.complete)toggle('completed',d.complete,['已记入本卷进度','已撤销本厅的完成标记'])
   })
   all('dialog').forEach(dialog=>dialog.addEventListener('click',e=>{
     if(e.target!==dialog)return

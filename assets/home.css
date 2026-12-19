@@ -73,9 +73,21 @@ a:hover .exhibit-line .icon-arrow{transform:translateX(5px)}
 .river-focus h3{font-size:1.7rem;letter-spacing:.09em}
 .river-focus p:first-of-type{font-size:.88rem;color:#dac6ab;margin:1px 0 12px}
 .river-focus p+p{min-height:3.6em;font:1.06rem/1.8 var(--serif)}
-.river-more{border-top:1px solid #efd09338;margin-top:38px;padding-top:22px;display:inline-flex;align-items:center;gap:12px;font-size:.94rem}
+.river-more{border-top:1px solid #efd09338;margin-top:38px;padding-top:14px;display:inline-flex;align-items:center;justify-content:center;gap:0 32px;flex-wrap:wrap;font-size:.94rem}
+.river-more a{display:inline-flex;align-items:center;gap:10px;min-height:42px}
 .river a:hover{color:#ffda9b;text-decoration:underline}
 
+.encounter{padding-block:var(--chapter);border-bottom:1px solid var(--hairline)}
+.encounter>a{display:grid;align-items:center;grid-template-columns:1.26fr 1fr;gap:6vw}
+.paired-prints{display:grid;grid-template-columns:1.88fr 1fr;gap:clamp(5px,.65vw,12px);align-items:center}
+.paired-prints img{width:100%}
+.encounter p{font:500 clamp(1.1rem,1.47vw,1.52rem)/1.9 var(--serif);max-width:20em;margin:20px 0}
+.encounter a:hover .plain{text-decoration:underline}
+@media(max-width:760px){
+  .encounter>a{grid-template-columns:1fr;gap:24px}
+  .encounter p{margin:10px 0;max-width:30em;font-size:1rem}
+  .river-more{column-gap:20px}
+}
 .onward{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:var(--chapter);gap:5vw}
 .onward a{display:grid;align-items:center;grid-template-columns:42% auto;gap:2vw}
 .onward-art{aspect-ratio:.8;overflow:hidden}
@@ -173,3 +185,12 @@ a:hover .exhibit-line .icon-arrow{transform:translateX(5px)}
   .section-title span{display:none}
   .onward a{grid-template-columns:36% auto}
 }
+
+.page-index .volumes{margin-bottom:0;border-top:0}
+.river-pick{display:flex;justify-content:center;align-items:center;gap:clamp(15px,4vw,64px);margin-top:30px}
+.river-pick button{min-height:44px;font:500 clamp(.8rem,1.5vw,1.18rem) var(--serif);color:#ede7fa;border-bottom:1px solid transparent}
+.river-pick button:hover,.river-pick [aria-pressed=true]{color:#ffdb9d;border-color:currentColor}
+.river-course{min-width:calc(var(--stops) * 51px)}
+.exhibit-30 img{object-position:42% 53%;scale:1.45}
+.exhibit-30:hover img{scale:1.45}
+@media(max-width:450px){.river-pick{gap:0;justify-content:space-between}.river-pick button{font-size:clamp(.71rem,3.4vw,.88rem);padding:0}}

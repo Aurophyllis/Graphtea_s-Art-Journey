@@ -27,17 +27,17 @@
       if(state.experiments[id])trials++
       if(!state.completed.includes(id)&&state.recent[0]===id)$('[data-status]',a).textContent='最近参观'
     })
-    const message=state.completed.length===tiles.length?'第一卷巡礼完成。':state.completed.length?'已完成 '+state.completed.length+' 厅。':'读到展厅末尾，可自行标记完成。'
+    const message=state.completed.length===tiles.length?'全馆巡礼完成。':state.completed.length?'已完成 '+state.completed.length+' 厅。':'读到展厅末尾，可自行标记完成。'
     $('#report').textContent=message+'已尝试 '+trials+' 项实验，回答 '+tried+' 道题'+(tried?'，其中 '+right+' 道答对。':'。')
   }
   $('#export-notes').onclick=()=>{
-    const text=['Graphtea 的艺术史巡礼　·　第一卷观察手记']
+    const text=['Graphtea 的艺术史巡礼　·　观察手记']
     for(const entry of all('[data-note]:not([hidden])')){
       text.push('',entry.dataset.note+'　'+entry.dataset.label,$('.fine',entry).textContent,'',$('.note',entry).textContent,'')
     }
     const link=document.createElement('a')
     link.href=URL.createObjectURL(new Blob(['\ufeff'+text.join('\r\n')],{type:'text/plain;charset=utf-8'}))
-    link.download='Graphtea-第一卷观察手记.txt'
+    link.download='Graphtea-观察手记.txt'
     link.click()
     setTimeout(()=>URL.revokeObjectURL(link.href),30000)
   }

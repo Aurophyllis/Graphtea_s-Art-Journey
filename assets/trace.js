@@ -376,7 +376,10 @@
     const duo=pair?.match(/^(\d{2}(?:-study)?)-(\d{2}(?:-study)?)$/)
     const wardrobe='wardrobe.html#'+(duo?.slice(1).includes(look)?'compare-'+pair:'look-'+look)
     const studio=model.kind==='art'?'atelier.html#lab-'+model.id:'atelier.html'
-    const [href,name]=from==='journal'?['journal.html#drawings','巡礼手册']:from==='atelier'||model.kind==='sketch'?[studio,'艺术工坊']:
+    const duoWorks=[params.get('left'),params.get('right')]
+    const returnPair=from==='compare'&&duoWorks.every(id=>templates.some(t=>t.kind==='art'&&t.source===id))
+    const [href,name]=returnPair?['compare.html?left='+duoWorks[0]+'&right='+duoWorks[1],'作品并看']:
+      from==='journal'?['journal.html#drawings','巡礼手册']:from==='atelier'||model.kind==='sketch'?[studio,'艺术工坊']:
       from==='wardrobe'&&!model.source?[wardrobe,'时代衣橱']:[originalPlace,'展厅']
     back.href=href
     back.title='返回'+name
@@ -450,12 +453,12 @@
   }
 
   const kindLabels={art:'馆藏',story:'旅行造型',study:'画法研究',sketch:'铅笔肖像'}
-  const subjectWords={pattern:'花纹 纹饰 图案 装饰 花边 代表性花纹',architecture:'建筑物 建筑画',painting:'绘画'}
+  const subjectWords={pattern:'花纹 纹饰 图案 装饰 花边 代表性花纹',architecture:'建筑物 建筑画',painting:'绘画',object:'器物 陶瓷 工艺',photo:'照片 摄影'}
   function showList(){
     const kind=$('#model-kind').value,era=$('#model-era').value
     const q=$('#model-search').value.toLowerCase().trim()
-    const models=templates.filter(t=>(!era||era===t.id)&&(!kind||(kind==='draft'?draftKeys.has(t.key):kind===t.kind||kind===t.subject))&&
-      [t.title,t.artist,t.era,t.id,t.reference,t.label,kindLabels[t.kind],subjectWords[t.subject]].join(' ').toLowerCase().includes(q))
+    const models=templates.filter(t=>(!era||era===t.id||era===t.volume)&&(!kind||(kind==='draft'?draftKeys.has(t.key):kind===t.kind||kind===t.subject))&&
+      [t.title,t.artist,t.era,t.id,t.volumeName,t.reference,t.label,kindLabels[t.kind],subjectWords[t.subject]].join(' ').toLowerCase().includes(q))
     $('#model-count').textContent=models.length?'共 '+models.length+' 张':'未找到匹配的底图。可以换个筛选条件。'
     $('#clear-filter').hidden=!(kind||era||q)
     for(const tab of all('[data-subject]'))tab.setAttribute('aria-pressed',tab.dataset.subject===kind)
