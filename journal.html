@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfaf5">
+  <title>巡礼手册 · Graphtea 的艺术史巡礼</title>
+  <meta name="description" content="与龙娘一起，穿越人类的审美长河。探索第一卷的十六个艺术时期，细看作品，动手实验，写下你自己的审美判断。">
+  <link rel="icon" type="image/svg+xml" href="assets/emblem.svg">
+  <link rel="preload" href="assets/fonts/journey-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/halls.css">
+  <link rel="stylesheet" href="assets/journal.css">
+  <script src="assets/catalog.js" defer></script>
+  <script src="assets/app.js" defer></script>
+  <script src="assets/vendor/perfect-freehand.js" defer></script>
+  <script src="assets/sketchbook.js" defer></script>
+  <script src="assets/journal.js" defer></script>
+</head>
+<body class="page-journal" id="top" >
+  <a class="skip" href="#main">跳至正文</a>
+  <header class="masthead">
+    <div class="mast-inner">
+      <a class="brand" href="index.html" title="Graphtea’s Art Journey 首页">
+  <img src="assets/emblem.svg" width="54" height="52" alt="">
+  <span lang="en">Graphtea’s <small>Art Journey</small></span></a>
+      <nav class="main-nav" id="navigation" aria-label="主导航"><a href="index.html" >博物馆入口</a><a href="timeline.html" >时间长河</a><a href="gallery.html" >艺术展厅</a><a href="atelier.html" >艺术工坊</a><a href="wardrobe.html" >时代衣橱</a></nav>
+      <div class="nav-tools">
+        <button data-search class="icon-button" aria-label="搜索作品、艺术家或时期" title="搜索"><svg class="icon icon-search" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.9"/><path d="m15 15 6 6"/></svg></button>
+        <a href="journal.html" class="journal-link" aria-current="page" aria-label="巡礼手册"><svg class="icon icon-notebook" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM7.5 3v18M12 3v9l2.2-2 2.3 2V3"/></svg><span>巡礼手册</span></a>
+        <button class="menu icon-button" aria-label="展开主导航" aria-expanded="false" aria-controls="navigation"><svg class="icon icon-menu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h12"/></svg><svg class="icon icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="main"><div class="wrap hall-intro">
+    <div><h1>巡礼手册 <em lang="en">Journal</em></h1><p>记录保存在当前浏览器和地址下。清除网站数据前，请导出想保留的笔记和线稿。</p></div>
+    <a class="progress" href="journal.html" title="在巡礼手册中查看第一卷进度">
+    <span>第一卷 · 西方艺术史</span><progress aria-label="第一卷进度" value="0" max="16"></progress>
+    <span class="tally"><b data-count>0</b> / 16 厅</span>
+  </a>
+  </div>
+      <nav class="wrap journal-nav" aria-label="手册章节">
+        <a class="plain" href="#drawings"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>我的线稿</a>
+        <a class="plain" href="#favourites"><svg class="icon icon-bookmark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4.5L6 21Z"/></svg>收藏的作品</a>
+        <a class="plain" href="#observations"><svg class="icon icon-quill" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21 16 8M7 17c-1-9 5-14 14-14 0 4-1 7-3 10l-4 1 1 1q-3 3-8 2Z"/></svg>我的观察</a>
+      </nav>
+      <section class="ledger">
+    <div class="wrap">
+      <div class="section-row"><h2 class="section-title">第一卷 · 西方艺术史 <span lang="en">Volume I</span></h2>
+        <a class="filled" data-resume href="gallery-01.html"><svg class="icon icon-star" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 1 2.1 8.9L23 12l-8.9 2.1L12 23l-2.1-8.9L1 12l8.9-2.1Z"/><path d="m5 5 4 4m6 6 4 4m0-14-4 4m-6 6-4 4"/></svg><span>开启巡礼</span><svg class="icon icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </div>
+      <ol aria-label="各厅完成情况"><li>
+        <a href="gallery-01.html" data-state="01" title="史前艺术"><span>01<svg class="icon icon-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 12 5 5L20 6"/></svg></span>史前艺术<small data-status></small></a>
+      </li><li>
+        <a href="gallery-02.html" data-state="02" title="古埃及艺术"><span>02<svg class="icon icon-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 12 5 5L20 6"/></svg></span>古埃及艺术<small data-status></small></a>
+      </li><li>
+        <a href="gallery-03.html" data-state="03" title="古希腊艺术"><span>03<svg class="icon icon-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 12 5 5L20 6"/></svg></span>古希腊艺术<small data-status></small></a>
+      </li><li>
+        <a href="gallery-04.html" data-state="04" title="古罗马艺术"><span>04<svg class="icon icon-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 12 5 5L20 6"/></svg></span>古罗马艺术<small data-status></small></a>
+      </li><li>
+        <a href="gallery-05.html" data-state="05" title="拜占庭艺术"><span>05<svg class="icon icon-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 12 5 5L20 6"/></svg></span>拜占庭艺术<small data-status></small></a>
+      </li><li>
+        <a href="gallery-06.html" data-state="06" title="罗曼式艺术"><span>06<svg class="icon icon-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 12 5 5L20 6"/></svg></span>罗曼式艺术<small data-status></small></a>
+      </li><li>
+        <a href="gallery-07.html" data-state="07" title="哥特式艺术"><span>07<svg class="icon icon-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 12 5 5L20 6"/></svg></span>哥特式艺术<small data-status></small></a>
+      </li><li>
+        <a href="gallery-08.html" data-state="08" title="文艺复兴"><span>08<svg class="icon icon-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 12 5 5L20 6"/></svg></span>文艺复兴<small data-status></small></a>
+      </li><li>
+        <a href="gallery-09.html" data-state="09" title="样式主义"><span>09<svg class="icon icon-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 12 5 5L20 6"/></svg></span>样式主义<small data-status></small></a>
+      </li><li>
+        <a href="gallery-10.html" data-state="10" title="巴洛克艺术"><span>10<svg class="icon icon-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 12 5 5L20 6"/></svg></span>巴洛克艺术<small data-status></small></a>
+      </li><li>
+        <a href="gallery-11.html" data-state="11" title="洛可可艺术"><span>11<svg class="icon icon-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 12 5 5L20 6"/></svg></span>洛可可艺术<small data-status></small></a>
+      </li><li>
+        <a href="gallery-12.html" data-state="12" title="新古典主义"><span>12<svg class="icon icon-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 12 5 5L20 6"/></svg></span>新古典主义<small data-status></small></a>
+      </li><li>
+        <a href="gallery-13.html" data-state="13" title="浪漫主义"><span>13<svg class="icon icon-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 12 5 5L20 6"/></svg></span>浪漫主义<small data-status></small></a>
+      </li><li>
+        <a href="gallery-14.html" data-state="14" title="现实主义"><span>14<svg class="icon icon-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 12 5 5L20 6"/></svg></span>现实主义<small data-status></small></a>
+      </li><li>
+        <a href="gallery-15.html" data-state="15" title="印象主义"><span>15<svg class="icon icon-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 12 5 5L20 6"/></svg></span>印象主义<small data-status></small></a>
+      </li><li>
+        <a href="gallery-16.html" data-state="16" title="后印象主义"><span>16<svg class="icon icon-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 12 5 5L20 6"/></svg></span>后印象主义<small data-status></small></a>
+      </li></ol>
+      <p class="fine" id="report" role="status"></p>
+    </div>
+  </section><section class="wrap journal-part" id="drawings">
+    <div class="section-row"><h2 class="section-title">我的线稿 <span lang="en">Sketchbook</span></h2>
+      <a class="plain" href="trace.html?from=journal#guide-atelier"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>打开描摹室</a>
+    </div>
+    <p class="fine" id="drawing-state" role="status">正在翻看本机练习……</p>
+    <div class="shelf" id="sketches"></div>
+  </section><section class="wrap journal-part" id="favourites">
+    <div class="section-row"><h2 class="section-title">收藏的作品 <span lang="en">Collection</span></h2>
+      <a class="plain" href="gallery.html">回看展厅 <svg class="icon icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+    </div>
+    <p class="fine" id="empty-saved">在作品下方点「收藏」，想再看一眼的画就会留在这里。</p>
+    <div class="shelf">
+      <article data-favourite="lascaux" hidden>
+        <figure>
+          <a href="gallery-01.html#work-lascaux"><img src="assets/art/lascaux-sm.webp" width="2200" height="1650" alt="大幅黑线勾出的公牛与红褐色马彼此覆盖，画面左上另有一匹深色马。"
+    
+    loading="lazy" decoding="async" ></a>
+          <button type="button" class="expand" aria-label="放大查看 · 拉斯科洞窟·公牛厅群像" data-full="assets/art/lascaux.webp" data-title="拉斯科洞窟·公牛厅群像"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大查看</span></button>
+        </figure>
+        <h3><a href="gallery-01.html#work-lascaux">拉斯科洞窟·公牛厅群像</a></h3>
+        <p class="fine">绘者不详</p>
+        <div class="actions"><a class="plain draw-link" href="trace.html?from=journal#art-lascaux"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹</a>
+          <button type="button" class="plain" data-save="lascaux" aria-pressed="true" title="从收藏移除"><svg class="icon icon-bookmark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4.5L6 21Z"/></svg><span>已收藏</span></button>
+        </div>
+      </article><article data-favourite="horse" hidden>
+        <figure>
+          <a href="gallery-01.html#work-horse"><img src="assets/art/horse-sm.webp" width="1924" height="1840" alt="赭黄色的马抬起前腿，黑鬃、口鼻和四蹄十分醒目，红色细线穿过腹部。"
+    
+    loading="lazy" decoding="async" ></a>
+          <button type="button" class="expand" aria-label="放大查看 · 拉斯科洞窟·马（摹本）" data-full="assets/art/horse.webp" data-title="拉斯科洞窟·马（摹本）"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大查看</span></button>
+        </figure>
+        <h3><a href="gallery-01.html#work-horse">拉斯科洞窟·马（摹本）</a></h3>
+        <p class="fine">原绘者不详</p>
+        <div class="actions"><a class="plain draw-link" href="trace.html?from=journal#art-horse"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹</a>
+          <button type="button" class="plain" data-save="horse" aria-pressed="true" title="从收藏移除"><svg class="icon icon-bookmark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4.5L6 21Z"/></svg><span>已收藏</span></button>
+        </div>
+      </article><article data-favourite="stonehenge" hidden>
+        <figure>
+          <a href="gallery-01.html#work-stonehenge"><img src="assets/art/stonehenge-sm.webp" width="1944" height="1292" alt="草地上成组的粗大竖石顶起横石，右边有远处的人影。"
+    
+    loading="lazy" decoding="async" ></a>
+          <button type="button" class="expand" aria-label="放大查看 · 巨石阵" data-full="assets/art/stonehenge.webp" data-title="巨石阵"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大查看</span></button>
+        </figure>
+        <h3><a href="gallery-01.html#work-stonehenge">巨石阵</a></h3>
+        <p class="fine">营建者不详</p>
+        <div class="actions"><a class="plain draw-link" href="trace.html?from=journal#art-stonehenge"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹</a>
+          <button type="button" class="plain" data-save="stonehenge" aria-pressed="true" title="从收藏移除"><svg class="icon icon-bookmark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4.5L6 21Z"/></svg><span>已收藏</span></button>
+        </div>
+      </article><article data-favourite="met543912" hidden>
+        <figure>
+          <a href="gallery-02.html#work-met543912"><img src="assets/art/met543912-sm.webp" width="1180" height="2000" alt="石块转角的两面分别刻着手执长杖、相对而立的墓主人。"
+    
+    loading="lazy" decoding="async" ></a>
+          <button type="button" class="expand" aria-label="放大查看 · 阿赫提霍特普墓假门转角" data-full="assets/art/met543912.webp" data-title="阿赫提霍特普墓假门转角"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大查看</span></button>
+        </figure>
+        <h3><a href="gallery-02.html#work-met543912">阿赫提霍特普墓假门转角</a></h3>
+        <p class="fine">古王国作坊，作者不详</p>
+        <div class="actions"><a class="plain draw-link" href="trace.html?from=journal#art-met543912"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹</a>
+          <button type="button" class="plain" data-save="met543912" aria-pressed="true" title="从收藏移除"><svg class="icon icon-bookmark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4.5L6 21Z"/></svg><span>已收藏</span></button>
+        </div>
+      </article><article data-favourite="met543937" hidden>
+        <figure>
+          <a href="gallery-02.html#work-met543937"><img src="assets/art/met543937-sm.webp" width="2200" height="1248" alt="博物馆里重建的石灰岩墓葬地面建筑，入口通向层层收窄的内室。"
+    
+    loading="lazy" decoding="async" ></a>
+          <button type="button" class="expand" aria-label="放大查看 · 佩尔内布墓" data-full="assets/art/met543937.webp" data-title="佩尔内布墓"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大查看</span></button>
+        </figure>
+        <h3><a href="gallery-02.html#work-met543937">佩尔内布墓</a></h3>
+        <p class="fine">萨卡拉工匠，姓名不详</p>
+        <div class="actions"><a class="plain draw-link" href="trace.html?from=journal#art-met543937"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹</a>
+          <button type="button" class="plain" data-save="met543937" aria-pressed="true" title="从收藏移除"><svg class="icon icon-bookmark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4.5L6 21Z"/></svg><span>已收藏</span></button>
+        </div>
+      </article><article data-favourite="met544126" hidden>
+        <figure>
+          <a href="gallery-02.html#work-met544126"><img src="assets/art/met544126-sm.webp" width="2200" height="1240" alt="细长小船上挤着持桨、捕鱼和观看的人物，左边设有一座小棚。"
+    
+    loading="lazy" decoding="async" ></a>
+          <button type="button" class="expand" aria-label="放大查看 · 梅克特拉的游猎船模型" data-full="assets/art/met544126.webp" data-title="梅克特拉的游猎船模型"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大查看</span></button>
+        </figure>
+        <h3><a href="gallery-02.html#work-met544126">梅克特拉的游猎船模型</a></h3>
+        <p class="fine">中王国作坊，作者不详</p>
+        <div class="actions"><a class="plain draw-link" href="trace.html?from=journal#art-met544126"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹</a>
+          <button type="button" class="plain" data-save="met544126" aria-pressed="true" title="从收藏移除"><svg class="icon icon-bookmark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4.5L6 21Z"/></svg><span>已收藏</span></button>
+        </div>
+      </article><article data-favourite="met247238" hidden>
+        <figure>
+          <a href="gallery-03.html#work-met247238"><img src="assets/art/met247238-sm.webp" width="1762" height="2200" alt="黑色双耳陶瓶腹部留出橙红画面，中央的武士抬脚俯身，周围人物站立。"
+    
+    loading="lazy" decoding="async" ></a>
+          <button type="button" class="expand" aria-label="放大查看 · 武士着甲图双耳瓶" data-full="assets/art/met247238.webp" data-title="武士着甲图双耳瓶"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大查看</span></button>
+        </figure>
+        <h3><a href="gallery-03.html#work-met247238">武士着甲图双耳瓶</a></h3>
+        <p class="fine">归于阿马西斯画家</p>
+        <div class="actions"><a class="plain draw-link" href="trace.html?from=journal#art-met247238"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹</a>
+          <button type="button" class="plain" data-save="met247238" aria-pressed="true" title="从收藏移除"><svg class="icon icon-bookmark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4.5L6 21Z"/></svg><span>已收藏</span></button>
+        </div>
+      </article><article data-favourite="met246725" hidden>
+        <figure>
+          <a href="gallery-03.html#work-met246725"><img src="assets/art/met246725-sm.webp" width="1820" height="2200" alt="陶瓶中间有持盾人物和两位侍从，盾牌处留下浅色圆线和三个黑圆点。"
+    
+    loading="lazy" decoding="async" ></a>
+          <button type="button" class="expand" aria-label="放大查看 · 门农与侍从图颈腹分明双耳瓶" data-full="assets/art/met246725.webp" data-title="门农与侍从图颈腹分明双耳瓶"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大查看</span></button>
+        </figure>
+        <h3><a href="gallery-03.html#work-met246725">门农与侍从图颈腹分明双耳瓶</a></h3>
+        <p class="fine">接近埃克塞基亚斯风格的画家，归属未定</p>
+        <div class="actions"><a class="plain draw-link" href="trace.html?from=journal#art-met246725"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹</a>
+          <button type="button" class="plain" data-save="met246725" aria-pressed="true" title="从收藏移除"><svg class="icon icon-bookmark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4.5L6 21Z"/></svg><span>已收藏</span></button>
+        </div>
+      </article><article data-favourite="met252890" hidden>
+        <figure>
+          <a href="gallery-03.html#work-met252890"><img src="assets/art/met252890-sm.webp" width="1760" height="2200" alt="女孩低头将一只鸽子贴到脸前，另一只停在手上，长衣褶裹住一侧前屈的膝盖。"
+    
+    loading="lazy" decoding="async" ></a>
+          <button type="button" class="expand" aria-label="放大查看 · 抱鸽女孩墓碑" data-full="assets/art/met252890.webp" data-title="抱鸽女孩墓碑"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大查看</span></button>
+        </figure>
+        <h3><a href="gallery-03.html#work-met252890">抱鸽女孩墓碑</a></h3>
+        <p class="fine">希腊雕刻家，姓名不详</p>
+        <div class="actions"><a class="plain draw-link" href="trace.html?from=journal#art-met252890"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹</a>
+          <button type="button" class="plain" data-save="met252890" aria-pressed="true" title="从收藏移除"><svg class="icon icon-bookmark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4.5L6 21Z"/></svg><span>已收藏</span></button>
+        </div>
+      </article><article data-favourite="met247017" hidden>
+        <figure>
+          <a href="gallery-04.html#work-met247017"><img src="assets/art/met247017-sm.webp" width="2200" height="2118" alt="卧室正面开有格窗，三面墙上画着红色立柱、岩洞、花园和楼阁。"
+    
+    loading="lazy" decoding="async" ></a>
+          <button type="button" class="expand" aria-label="放大查看 · 别墅卧室（M 室）" data-full="assets/art/met247017.webp" data-title="别墅卧室（M 室）"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大查看</span></button>
+        </figure>
+        <h3><a href="gallery-04.html#work-met247017">别墅卧室（M 室）</a></h3>
+        <p class="fine">罗马壁画工匠，姓名不详</p>
+        <div class="actions"><a class="plain draw-link" href="trace.html?from=journal#art-met247017"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹</a>
+          <button type="button" class="plain" data-save="met247017" aria-pressed="true" title="从收藏移除"><svg class="icon icon-bookmark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4.5L6 21Z"/></svg><span>已收藏</span></button>
+        </div>
+      </article><article data-favourite="met247014" hidden>
+        <figure>
+          <a href="gallery-04.html#work-met247014"><img src="assets/art/met247014-sm.webp" width="1452" height="2200" alt="两条带凹槽的金黄色柱身越过红、绿相间的墙裙，柱脚旁有斜出的阴影。"
+    
+    loading="lazy" decoding="async" ></a>
+          <button type="button" class="expand" aria-label="放大查看 · 双列柱壁画（F 室）" data-full="assets/art/met247014.webp" data-title="双列柱壁画（F 室）"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大查看</span></button>
+        </figure>
+        <h3><a href="gallery-04.html#work-met247014">双列柱壁画（F 室）</a></h3>
+        <p class="fine">罗马壁画工匠，姓名不详</p>
+        <div class="actions"><a class="plain draw-link" href="trace.html?from=journal#art-met247014"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹</a>
+          <button type="button" class="plain" data-save="met247014" aria-pressed="true" title="从收藏移除"><svg class="icon icon-bookmark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4.5L6 21Z"/></svg><span>已收藏</span></button>
+        </div>
+      </article><article data-favourite="met247010" hidden>
+        <figure>
+          <a href="gallery-04.html#work-met247010"><img src="assets/art/met247010-sm.webp" width="2200" height="2048" alt="红墙背景前一男一女坐在一起，衣褶、手杖、椅腿与身体交错。"
+    
+    loading="lazy" decoding="async" ></a>
+          <button type="button" class="expand" aria-label="放大查看 · 并坐的男女（H 室）" data-full="assets/art/met247010.webp" data-title="并坐的男女（H 室）"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大查看</span></button>
+        </figure>
+        <h3><a href="gallery-04.html#work-met247010">并坐的男女（H 室）</a></h3>
+        <p class="fine">罗马壁画工匠，姓名不详</p>
+        <div class="actions"><a class="plain draw-link" href="trace.html?from=journal#art-met247010"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹</a>
+          <button type="button" class="plain" data-save="met247010" aria-pressed="true" title="从收藏移除"><svg class="icon icon-bookmark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4.5L6 21Z"/></svg><span>已收藏</span></button>
+        </div>
+      </article><article data-favourite="met469960" hidden>
+        <figure>
+          <a href="gallery-05.html#work-met469960"><img src="assets/art/met469960-sm.webp" width="2200" height="1954" alt="正面女像头戴珠宝，旁边是一位手持丰饶角的小人物，浅色地上有希腊字母。"
+    
+    loading="lazy" decoding="async" ></a>
+          <button type="button" class="expand" aria-label="放大查看 · 捐建的拟人像·克提西斯" data-full="assets/art/met469960.webp" data-title="捐建的拟人像·克提西斯"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大查看</span></button>
+        </figure>
+        <h3><a href="gallery-05.html#work-met469960">捐建的拟人像·克提西斯</a></h3>
+        <p class="fine">拜占庭镶嵌工匠，姓名不详</p>
+        <div class="actions"><a class="plain draw-link" href="trace.html?from=journal#art-met469960"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹</a>
+          <button type="button" class="plain" data-save="met469960" aria-pressed="true" title="从收藏移除"><svg class="icon icon-bookmark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4.5L6 21Z"/></svg><span>已收藏</span></button>
+        </div>
+      </article><article data-favourite="met473412" hidden>
+        <figure>
+          <a href="gallery-05.html#work-met473412"><img src="assets/art/met473412-sm.webp" width="1778" height="2200" alt="残缺的镶嵌头像向一侧微转，背后圆光以黄色和浅蓝分区。"
+    
+    loading="lazy" decoding="async" ></a>
+          <button type="button" class="expand" aria-label="放大查看 · 基督头像残片" data-full="assets/art/met473412.webp" data-title="基督头像残片"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大查看</span></button>
+        </figure>
+        <h3><a href="gallery-05.html#work-met473412">基督头像残片</a></h3>
+        <p class="fine">拜占庭镶嵌工匠，姓名不详</p>
+        <div class="actions"><a class="plain draw-link" href="trace.html?from=journal#art-met473412"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹</a>
+          <button type="button" class="plain" data-save="met473412" aria-pressed="true" title="从收藏移除"><svg class="icon icon-bookmark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4.5L6 21Z"/></svg><span>已收藏</span></button>
+        </div>
+      </article><article data-favourite="met464537" hidden>
+        <figure>
+          <a href="gallery-05.html#work-met464537"><img src="assets/art/met464537-sm.webp" width="708" height="672" alt="金色小圆饰中，细金线勾出深色头发、眉毛和蓝色衣领，下缘残缺。"
+    
+    loading="lazy" decoding="async" ></a>
+          <button type="button" class="expand" aria-label="放大查看 · 基督像小圆饰" data-full="assets/art/met464537.webp" data-title="基督像小圆饰"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大查看</span></button>
+        </figure>
+        <h3><a href="gallery-05.html#work-met464537">基督像小圆饰</a></h3>
+        <p class="fine">拜占庭金工作坊，作者不详</p>
+        <div class="actions"><a class="plain draw-link" href="trace.html?from=journal#art-met464537"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹</a>
+          <button type="button" class="plain" data-save="met464537" aria-pressed="true" title="从收藏移除"><svg class="icon icon-bookmark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4.5L6 21Z"/></svg><span>已收藏</span></button>
+        </div>
+      </article><article data-favourite="met472181" hidden>
+        <figure>
+          <a href="gallery-06.html#work-met472181"><img src="assets/art/met472181-sm.webp" width="2200" height="2200" alt="成对的石柱托起连续圆拱，一圈略暗的走廊围着亮堂的院子，柱头各有雕饰。"
+    
+    loading="lazy" decoding="async" ></a>
+          <button type="button" class="expand" aria-label="放大查看 · 圣吉扬修道院回廊" data-full="assets/art/met472181.webp" data-title="圣吉扬修道院回廊"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大查看</span></button>
+        </figure>
+        <h3><a href="gallery-06.html#work-met472181">圣吉扬修道院回廊</a></h3>
+        <p class="fine">法国南部石雕工匠，姓名不详</p>
+        <div class="actions"><a class="plain draw-link" href="trace.html?from=journal#art-met472181"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹</a>
+          <button type="button" class="plain" data-save="met472181" aria-pressed="true" title="从收藏移除"><svg class="icon icon-bookmark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4.5L6 21Z"/></svg><span>已收藏</span></button>
+        </div>
+      </article><article data-favourite="met470311" hidden>
+        <figure>
+          <a href="gallery-06.html#work-met470311"><img src="assets/art/met470311-sm.webp" width="1628" height="2200" alt="狭长的木雕正面朝向观看者，圣母双手护住膝上残损的圣婴，细长的衣褶垂到脚边。"
+    
+    loading="lazy" decoding="async" ></a>
+          <button type="button" class="expand" aria-label="放大查看 · 坐在宝座上的圣母子" data-full="assets/art/met470311.webp" data-title="坐在宝座上的圣母子"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大查看</span></button>
+        </figure>
+        <h3><a href="gallery-06.html#work-met470311">坐在宝座上的圣母子</a></h3>
+        <p class="fine">法国勃艮第雕刻家，姓名不详</p>
+        <div class="actions"><a class="plain draw-link" href="trace.html?from=journal#art-met470311"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹</a>
+          <button type="button" class="plain" data-save="met470311" aria-pressed="true" title="从收藏移除"><svg class="icon icon-bookmark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4.5L6 21Z"/></svg><span>已收藏</span></button>
+        </div>
+      </article><article data-favourite="met466580" hidden>
+        <figure>
+          <a href="gallery-07.html#work-met466580"><img src="assets/art/met466580-sm.webp" width="866" height="2200" alt="高而窄的彩窗中，红色弧带交织，蓝色底上有金色衣袍、骑马者和成组的人物。"
+    
+    loading="lazy" decoding="async" ></a>
+          <button type="button" class="expand" aria-label="放大查看 · 圣文森特传说与圣髑的故事" data-full="assets/art/met466580.webp" data-title="圣文森特传说与圣髑的故事"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大查看</span></button>
+        </figure>
+        <h3><a href="gallery-07.html#work-met466580">圣文森特传说与圣髑的故事</a></h3>
+        <p class="fine">法国彩窗作坊，作者不详</p>
+        <div class="actions"><a class="plain draw-link" href="trace.html?from=journal#art-met466580"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹</a>
+          <button type="button" class="plain" data-save="met466580" aria-pressed="true" title="从收藏移除"><svg class="icon icon-bookmark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4.5L6 21Z"/></svg><span>已收藏</span></button>
+        </div>
+      </article><article data-favourite="met471987" hidden>
+        <figure>
+          <a href="gallery-07.html#work-met471987"><img src="assets/art/met471987-sm.webp" width="2200" height="2200" alt="深蓝玻璃前，头后有红色圆光的圣人俯身，紫袍修士把苍白的脸转向左边。"
+    
+    loading="lazy" decoding="async" ></a>
+          <button type="button" class="expand" aria-label="放大查看 · 巴黎的圣日耳曼显现" data-full="assets/art/met471987.webp" data-title="巴黎的圣日耳曼显现"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大查看</span></button>
+        </figure>
+        <h3><a href="gallery-07.html#work-met471987">巴黎的圣日耳曼显现</a></h3>
+        <p class="fine">法国彩窗作坊，作者不详</p>
+        <div class="actions"><a class="plain draw-link" href="trace.html?from=journal#art-met471987"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹</a>
+          <button type="button" class="plain" data-save="met471987" aria-pressed="true" title="从收藏移除"><svg class="icon icon-bookmark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4.5L6 21Z"/></svg><span>已收藏</span></button>
+        </div>
+      </article><article data-favourite="athens" hidden>
+        <figure>
+          <a href="gallery-08.html#work-athens"><img src="assets/art/athens-sm.webp" width="2200" height="1436" alt="巨大的拱顶层层向后退，柏拉图和亚里士多德从中央走来，学者们围坐在台阶两侧。"
+    
+    loading="lazy" decoding="async" ></a>
+          <button type="button" class="expand" aria-label="放大查看 · 雅典学院" data-full="assets/art/athens.webp" data-title="雅典学院"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大查看</span></button>
+        </figure>
+        <h3><a href="gallery-08.html#work-athens">雅典学院</a></h3>
+        <p class="fine">拉斐尔</p>
+        <div class="actions"><a class="plain draw-link" href="trace.html?from=journal#art-athens"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹</a>
+          <button type="button" class="plain" data-save="athens" aria-pressed="true" title="从收藏移除"><svg class="icon icon-bookmark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4.5L6 21Z"/></svg><span>已收藏</span></button>
+        </div>
+      </article><article data-favourite="met437372" hidden>
+        <figure>
+          <a href="gallery-08.html#work-met437372"><img src="assets/art/met437372-sm.webp" width="1686" height="2200" alt="圣母抱着圣婴坐在高处，两旁各有两位圣人，上方半圆画面中另有祝福的人物。"
+    
+    loading="lazy" decoding="async" ></a>
+          <button type="button" class="expand" aria-label="放大查看 · 圣母子与诸圣（科隆纳祭坛画）" data-full="assets/art/met437372.webp" data-title="圣母子与诸圣（科隆纳祭坛画）"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大查看</span></button>
+        </figure>
+        <h3><a href="gallery-08.html#work-met437372">圣母子与诸圣（科隆纳祭坛画）</a></h3>
+        <p class="fine">拉斐尔</p>
+        <div class="actions"><a class="plain draw-link" href="trace.html?from=journal#art-met437372"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹</a>
+          <button type="button" class="plain" data-save="met437372" aria-pressed="true" title="从收藏移除"><svg class="icon icon-bookmark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4.5L6 21Z"/></svg><span>已收藏</span></button>
+        </div>
+      </article><article data-favourite="met435802" hidden>
+        <figure>
+          <a href="gallery-09.html#work-met435802"><img src="assets/art/met435802-sm.webp" width="1728" height="2200" alt="身穿黑色礼服的青年一手扶书，一手叉腰。桌角与椅背探出两张怪脸。"
+    
+    loading="lazy" decoding="async" ></a>
+          <button type="button" class="expand" aria-label="放大查看 · 青年肖像" data-full="assets/art/met435802.webp" data-title="青年肖像"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大查看</span></button>
+        </figure>
+        <h3><a href="gallery-09.html#work-met435802">青年肖像</a></h3>
+        <p class="fine">布龙齐诺</p>
+        <div class="actions"><a class="plain draw-link" href="trace.html?from=journal#art-met435802"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹</a>
+          <button type="button" class="plain" data-save="met435802" aria-pressed="true" title="从收藏移除"><svg class="icon icon-bookmark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4.5L6 21Z"/></svg><span>已收藏</span></button>
+        </div>
+      </article><article data-favourite="longneck" hidden>
+        <figure>
+          <a href="gallery-09.html#work-longneck"><img src="assets/art/longneck-sm.webp" width="1324" height="2074" alt="圣母低头看向横卧膝上的圣婴，左侧天使簇拥，右边立有白柱，柱旁有个很小的人。"
+    
+    loading="lazy" decoding="async" ></a>
+          <button type="button" class="expand" aria-label="放大查看 · 长颈圣母" data-full="assets/art/longneck.webp" data-title="长颈圣母"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大查看</span></button>
+        </figure>
+        <h3><a href="gallery-09.html#work-longneck">长颈圣母</a></h3>
+        <p class="fine">帕尔米贾尼诺</p>
+        <div class="actions"><a class="plain draw-link" href="trace.html?from=journal#art-longneck"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹</a>
+          <button type="button" class="plain" data-save="longneck" aria-pressed="true" title="从收藏移除"><svg class="icon icon-bookmark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4.5L6 21Z"/></svg><span>已收藏</span></button>
+        </div>
+      </article><article data-favourite="met437986" hidden>
+        <figure>
+          <a href="gallery-10.html#work-met437986"><img src="assets/art/met437986-sm.webp" width="2200" height="1636" alt="黑暗中，戴头盔的士兵与一名女子面向彼得，彼得把两只手收回胸口。"
+    
+    loading="lazy" decoding="async" ></a>
+          <button type="button" class="expand" aria-label="放大查看 · 圣彼得三次不认主" data-full="assets/art/met437986.webp" data-title="圣彼得三次不认主"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大查看</span></button>
+        </figure>
+        <h3><a href="gallery-10.html#work-met437986">圣彼得三次不认主</a></h3>
+        <p class="fine">卡拉瓦乔</p>
+        <div class="actions"><a class="plain draw-link" href="trace.html?from=journal#art-met437986"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹</a>
+          <button type="button" class="plain" data-save="met437986" aria-pressed="true" title="从收藏移除"><svg class="icon icon-bookmark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4.5L6 21Z"/></svg><span>已收藏</span></button>
+        </div>
+      </article><article data-favourite="pearl" hidden>
+        <figure>
+          <a href="gallery-10.html#work-pearl"><img src="assets/art/pearl-sm.webp" width="1858" height="2200" alt="暗色背景前，佩戴蓝黄头巾与明亮耳坠的少女转头望来，嘴唇微启。"
+    
+    loading="lazy" decoding="async" ></a>
+          <button type="button" class="expand" aria-label="放大查看 · 戴珍珠耳环的少女" data-full="assets/art/pearl.webp" data-title="戴珍珠耳环的少女"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大查看</span></button>
+        </figure>
+        <h3><a href="gallery-10.html#work-pearl">戴珍珠耳环的少女</a></h3>
+        <p class="fine">约翰内斯·维米尔</p>
+        <div class="actions"><a class="plain draw-link" href="trace.html?from=journal#art-pearl"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹</a>
+          <button type="button" class="plain" data-save="pearl" aria-pressed="true" title="从收藏移除"><svg class="icon icon-bookmark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4.5L6 21Z"/></svg><span>已收藏</span></button>
+        </div>
+      </article><article data-favourite="swing" hidden>
+        <figure>
+          <a href="gallery-11.html#work-swing"><img src="assets/art/swing-sm.webp" width="1722" height="2200" alt="树荫间一名穿粉裙的女子荡起秋千，鞋子飞向左边。两名男子分别隐在下方左右两侧。"
+    
+    loading="lazy" decoding="async" ></a>
+          <button type="button" class="expand" aria-label="放大查看 · 秋千" data-full="assets/art/swing.webp" data-title="秋千"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大查看</span></button>
+        </figure>
+        <h3><a href="gallery-11.html#work-swing">秋千</a></h3>
+        <p class="fine">让-奥诺雷·弗拉戈纳尔</p>
+        <div class="actions"><a class="plain draw-link" href="trace.html?from=journal#art-swing"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹</a>
+          <button type="button" class="plain" data-save="swing" aria-pressed="true" title="从收藏移除"><svg class="icon icon-bookmark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4.5L6 21Z"/></svg><span>已收藏</span></button>
+        </div>
+      </article><article data-favourite="met436322" hidden>
+        <figure>
+          <a href="gallery-11.html#work-met436322"><img src="assets/art/met436322-sm.webp" width="1778" height="2200" alt="一名女子在窗前握着信与花束回头看，右下椅面上伏着一只白色小狗。"
+    
+    loading="lazy" decoding="async" ></a>
+          <button type="button" class="expand" aria-label="放大查看 · 情书" data-full="assets/art/met436322.webp" data-title="情书"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大查看</span></button>
+        </figure>
+        <h3><a href="gallery-11.html#work-met436322">情书</a></h3>
+        <p class="fine">让-奥诺雷·弗拉戈纳尔</p>
+        <div class="actions"><a class="plain draw-link" href="trace.html?from=journal#art-met436322"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹</a>
+          <button type="button" class="plain" data-save="met436322" aria-pressed="true" title="从收藏移除"><svg class="icon icon-bookmark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4.5L6 21Z"/></svg><span>已收藏</span></button>
+        </div>
+      </article><article data-favourite="met436105" hidden>
+        <figure>
+          <a href="gallery-12.html#work-met436105"><img src="assets/art/met436105-sm.webp" width="2200" height="1464" alt="石室中，白衣的苏格拉底坐在床上，一手向上举，一手伸向酒杯，周围友人纷纷垂首。"
+    
+    loading="lazy" decoding="async" ></a>
+          <button type="button" class="expand" aria-label="放大查看 · 苏格拉底之死" data-full="assets/art/met436105.webp" data-title="苏格拉底之死"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大查看</span></button>
+        </figure>
+        <h3><a href="gallery-12.html#work-met436105">苏格拉底之死</a></h3>
+        <p class="fine">雅克-路易·大卫</p>
+        <div class="actions"><a class="plain draw-link" href="trace.html?from=journal#art-met436105"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹</a>
+          <button type="button" class="plain" data-save="met436105" aria-pressed="true" title="从收藏移除"><svg class="icon icon-bookmark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4.5L6 21Z"/></svg><span>已收藏</span></button>
+        </div>
+      </article><article data-favourite="met436106" hidden>
+        <figure>
+          <a href="gallery-12.html#work-met436106"><img src="assets/art/met436106-sm.webp" width="1670" height="2200" alt="玛丽-安娜身着白裙靠近正在书写的拉瓦锡，红桌布上陈列着仪器，地面另有一只玻璃容器。"
+    
+    loading="lazy" decoding="async" ></a>
+          <button type="button" class="expand" aria-label="放大查看 · 拉瓦锡夫妇肖像" data-full="assets/art/met436106.webp" data-title="拉瓦锡夫妇肖像"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大查看</span></button>
+        </figure>
+        <h3><a href="gallery-12.html#work-met436106">拉瓦锡夫妇肖像</a></h3>
+        <p class="fine">雅克-路易·大卫</p>
+        <div class="actions"><a class="plain draw-link" href="trace.html?from=journal#art-met436106"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹</a>
+          <button type="button" class="plain" data-save="met436106" aria-pressed="true" title="从收藏移除"><svg class="icon icon-bookmark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4.5L6 21Z"/></svg><span>已收藏</span></button>
+        </div>
+      </article><article data-favourite="met438417" hidden>
+        <figure>
+          <a href="gallery-13.html#work-met438417"><img src="assets/art/met438417-sm.webp" width="2200" height="1780" alt="两名背对观者的男子在山路上并肩看月亮，一棵大树向右斜出，枝叶围成一个开口。"
+    
+    loading="lazy" decoding="async" ></a>
+          <button type="button" class="expand" aria-label="放大查看 · 两人观月" data-full="assets/art/met438417.webp" data-title="两人观月"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大查看</span></button>
+        </figure>
+        <h3><a href="gallery-13.html#work-met438417">两人观月</a></h3>
+        <p class="fine">卡斯帕·大卫·弗里德里希</p>
+        <div class="actions"><a class="plain draw-link" href="trace.html?from=journal#art-met438417"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹</a>
+          <button type="button" class="plain" data-save="met438417" aria-pressed="true" title="从收藏移除"><svg class="icon icon-bookmark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4.5L6 21Z"/></svg><span>已收藏</span></button>
+        </div>
+      </article><article data-favourite="met10497" hidden>
+        <figure>
+          <a href="gallery-13.html#work-met10497"><img src="assets/art/met10497-sm.webp" width="2200" height="1504" alt="倾斜树木和深色雨云占住左半幅，阳光照亮右侧的康涅狄格河河湾和成片农田。"
+    
+    loading="lazy" decoding="async" ></a>
+          <button type="button" class="expand" aria-label="放大查看 · 雷雨后的霍利奥克山远眺，又名《牛轭湖》" data-full="assets/art/met10497.webp" data-title="雷雨后的霍利奥克山远眺，又名《牛轭湖》"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大查看</span></button>
+        </figure>
+        <h3><a href="gallery-13.html#work-met10497">雷雨后的霍利奥克山远眺，又名《牛轭湖》</a></h3>
+        <p class="fine">托马斯·科尔</p>
+        <div class="actions"><a class="plain draw-link" href="trace.html?from=journal#art-met10497"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹</a>
+          <button type="button" class="plain" data-save="met10497" aria-pressed="true" title="从收藏移除"><svg class="icon icon-bookmark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4.5L6 21Z"/></svg><span>已收藏</span></button>
+        </div>
+      </article><article data-favourite="met435702" hidden>
+        <figure>
+          <a href="gallery-14.html#work-met435702"><img src="assets/art/met435702-sm.webp" width="2200" height="1124" alt="巴黎林荫大道上，黑、棕、白色的马在马夫牵引下绕场，一匹黑马扬起前蹄。"
+    
+    loading="lazy" decoding="async" ></a>
+          <button type="button" class="expand" aria-label="放大查看 · 马市" data-full="assets/art/met435702.webp" data-title="马市"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大查看</span></button>
+        </figure>
+        <h3><a href="gallery-14.html#work-met435702">马市</a></h3>
+        <p class="fine">罗莎·博纳尔</p>
+        <div class="actions"><a class="plain draw-link" href="trace.html?from=journal#art-met435702"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹</a>
+          <button type="button" class="plain" data-save="met435702" aria-pressed="true" title="从收藏移除"><svg class="icon icon-bookmark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4.5L6 21Z"/></svg><span>已收藏</span></button>
+        </div>
+      </article><article data-favourite="met438820" hidden>
+        <figure>
+          <a href="gallery-14.html#work-met438820"><img src="assets/art/met438820-sm.webp" width="2200" height="1644" alt="三个衣着讲究的女子在山谷中遇到一个牧牛女孩，她们身边站着小狗，远处有两头牛。"
+    
+    loading="lazy" decoding="async" ></a>
+          <button type="button" class="expand" aria-label="放大查看 · 乡村少女" data-full="assets/art/met438820.webp" data-title="乡村少女"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大查看</span></button>
+        </figure>
+        <h3><a href="gallery-14.html#work-met438820">乡村少女</a></h3>
+        <p class="fine">古斯塔夫·库尔贝</p>
+        <div class="actions"><a class="plain draw-link" href="trace.html?from=journal#art-met438820"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹</a>
+          <button type="button" class="plain" data-save="met438820" aria-pressed="true" title="从收藏移除"><svg class="icon icon-bookmark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4.5L6 21Z"/></svg><span>已收藏</span></button>
+        </div>
+      </article><article data-favourite="aic81545" hidden>
+        <figure>
+          <a href="gallery-15.html#work-aic81545"><img src="assets/art/aic81545-sm.webp" width="2200" height="1414" alt="两个深色麦垛一前一后立在蓝紫色雪地上，远方的天边呈橙粉色。"
+    
+    loading="lazy" decoding="async" ></a>
+          <button type="button" class="expand" aria-label="放大查看 · 麦垛（落日，雪景）" data-full="assets/art/aic81545.webp" data-title="麦垛（落日，雪景）"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大查看</span></button>
+        </figure>
+        <h3><a href="gallery-15.html#work-aic81545">麦垛（落日，雪景）</a></h3>
+        <p class="fine">克洛德·莫奈</p>
+        <div class="actions"><a class="plain draw-link" href="trace.html?from=journal#art-aic81545"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹</a>
+          <button type="button" class="plain" data-save="aic81545" aria-pressed="true" title="从收藏移除"><svg class="icon icon-bookmark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4.5L6 21Z"/></svg><span>已收藏</span></button>
+        </div>
+      </article><article data-favourite="aic64818" hidden>
+        <figure>
+          <a href="gallery-15.html#work-aic64818"><img src="assets/art/aic64818-sm.webp" width="2200" height="1304" alt="两座浅红和褐色的麦垛在田间拉开距离，树丛之后是浅黄的天空。"
+    
+    loading="lazy" decoding="async" ></a>
+          <button type="button" class="expand" aria-label="放大查看 · 麦垛（夏末）" data-full="assets/art/aic64818.webp" data-title="麦垛（夏末）"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大查看</span></button>
+        </figure>
+        <h3><a href="gallery-15.html#work-aic64818">麦垛（夏末）</a></h3>
+        <p class="fine">克洛德·莫奈</p>
+        <div class="actions"><a class="plain draw-link" href="trace.html?from=journal#art-aic64818"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹</a>
+          <button type="button" class="plain" data-save="aic64818" aria-pressed="true" title="从收藏移除"><svg class="icon icon-bookmark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4.5L6 21Z"/></svg><span>已收藏</span></button>
+        </div>
+      </article><article data-favourite="aic16571" hidden>
+        <figure>
+          <a href="gallery-15.html#work-aic16571"><img src="assets/art/aic16571-sm.webp" width="2200" height="1650" alt="深色机车驶入玻璃铁棚之下，蓝灰蒸汽渐渐遮住了屋顶。"
+    
+    loading="lazy" decoding="async" ></a>
+          <button type="button" class="expand" aria-label="放大查看 · 诺曼底列车抵达圣拉扎尔车站" data-full="assets/art/aic16571.webp" data-title="诺曼底列车抵达圣拉扎尔车站"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大查看</span></button>
+        </figure>
+        <h3><a href="gallery-15.html#work-aic16571">诺曼底列车抵达圣拉扎尔车站</a></h3>
+        <p class="fine">克洛德·莫奈</p>
+        <div class="actions"><a class="plain draw-link" href="trace.html?from=journal#art-aic16571"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹</a>
+          <button type="button" class="plain" data-save="aic16571" aria-pressed="true" title="从收藏移除"><svg class="icon icon-bookmark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4.5L6 21Z"/></svg><span>已收藏</span></button>
+        </div>
+      </article><article data-favourite="aic11723" hidden>
+        <figure>
+          <a href="gallery-15.html#work-aic11723"><img src="assets/art/aic11723-sm.webp" width="2200" height="1648" alt="一位背向观众的女子在镜前整理头发，颈间系着黑色丝带，衣裙与墙纸都闪着银白色。"
+    
+    loading="lazy" decoding="async" ></a>
+          <button type="button" class="expand" aria-label="放大查看 · 梳妆的女子" data-full="assets/art/aic11723.webp" data-title="梳妆的女子"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大查看</span></button>
+        </figure>
+        <h3><a href="gallery-15.html#work-aic11723">梳妆的女子</a></h3>
+        <p class="fine">贝尔特·莫里索</p>
+        <div class="actions"><a class="plain draw-link" href="trace.html?from=journal#art-aic11723"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹</a>
+          <button type="button" class="plain" data-save="aic11723" aria-pressed="true" title="从收藏移除"><svg class="icon icon-bookmark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4.5L6 21Z"/></svg><span>已收藏</span></button>
+        </div>
+      </article><article data-favourite="aic20684" hidden>
+        <figure>
+          <a href="gallery-15.html#work-aic20684"><img src="assets/art/aic20684-sm.webp" width="2200" height="1708" alt="一对撑伞的男女迎面走来，路灯切分了湿漉漉的街角，最右侧路人只剩半个身子。"
+    
+    loading="lazy" decoding="async" ></a>
+          <button type="button" class="expand" aria-label="放大查看 · 巴黎街道，雨天" data-full="assets/art/aic20684.webp" data-title="巴黎街道，雨天"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大查看</span></button>
+        </figure>
+        <h3><a href="gallery-15.html#work-aic20684">巴黎街道，雨天</a></h3>
+        <p class="fine">古斯塔夫·卡耶博特</p>
+        <div class="actions"><a class="plain draw-link" href="trace.html?from=journal#art-aic20684"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹</a>
+          <button type="button" class="plain" data-save="aic20684" aria-pressed="true" title="从收藏移除"><svg class="icon icon-bookmark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4.5L6 21Z"/></svg><span>已收藏</span></button>
+        </div>
+      </article><article data-favourite="aic16568" hidden>
+        <figure>
+          <a href="gallery-15.html#work-aic16568"><img src="assets/art/aic16568-sm.webp" width="2200" height="2118" alt="蓝绿色水面铺满画布，粉白的睡莲和成片的绿叶围着一大片倒影。"
+    
+    loading="lazy" decoding="async" ></a>
+          <button type="button" class="expand" aria-label="放大查看 · 睡莲" data-full="assets/art/aic16568.webp" data-title="睡莲"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大查看</span></button>
+        </figure>
+        <h3><a href="gallery-15.html#work-aic16568">睡莲</a></h3>
+        <p class="fine">克洛德·莫奈</p>
+        <div class="actions"><a class="plain draw-link" href="trace.html?from=journal#art-aic16568"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹</a>
+          <button type="button" class="plain" data-save="aic16568" aria-pressed="true" title="从收藏移除"><svg class="icon icon-bookmark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4.5L6 21Z"/></svg><span>已收藏</span></button>
+        </div>
+      </article><article data-favourite="met436535" hidden>
+        <figure>
+          <a href="gallery-16.html#work-met436535"><img src="assets/art/met436535-sm.webp" width="2200" height="1752" alt="金黄麦地上立着深绿柏树，低山横过蓝色天际，一层层白云被弯曲的笔触托起。"
+    
+    loading="lazy" decoding="async" ></a>
+          <button type="button" class="expand" aria-label="放大查看 · 有柏树的麦田" data-full="assets/art/met436535.webp" data-title="有柏树的麦田"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大查看</span></button>
+        </figure>
+        <h3><a href="gallery-16.html#work-met436535">有柏树的麦田</a></h3>
+        <p class="fine">文森特·梵高</p>
+        <div class="actions"><a class="plain draw-link" href="trace.html?from=journal#art-met436535"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹</a>
+          <button type="button" class="plain" data-save="met436535" aria-pressed="true" title="从收藏移除"><svg class="icon icon-bookmark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4.5L6 21Z"/></svg><span>已收藏</span></button>
+        </div>
+      </article><article data-favourite="met437984" hidden>
+        <figure>
+          <a href="gallery-16.html#work-met437984"><img src="assets/art/met437984-sm.webp" width="1748" height="2200" alt="红发女子穿绿色衣裙坐在椅上，双手交叠握着绳子，背后是开满花的深色墙纸。"
+    
+    loading="lazy" decoding="async" ></a>
+          <button type="button" class="expand" aria-label="放大查看 · 摇篮曲（鲁兰夫人）" data-full="assets/art/met437984.webp" data-title="摇篮曲（鲁兰夫人）"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大查看</span></button>
+        </figure>
+        <h3><a href="gallery-16.html#work-met437984">摇篮曲（鲁兰夫人）</a></h3>
+        <p class="fine">文森特·梵高</p>
+        <div class="actions"><a class="plain draw-link" href="trace.html?from=journal#art-met437984"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹</a>
+          <button type="button" class="plain" data-save="met437984" aria-pressed="true" title="从收藏移除"><svg class="icon icon-bookmark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4.5L6 21Z"/></svg><span>已收藏</span></button>
+        </div>
+      </article><article data-favourite="aic28560" hidden>
+        <figure>
+          <a href="gallery-16.html#work-aic28560"><img src="assets/art/aic28560-sm.webp" width="2200" height="1726" alt="蓝墙房间里，一张黄木床占住右侧，两把椅子和一张小桌靠近绿色窗户，墙上挂着几幅画。"
+    
+    loading="lazy" decoding="async" ></a>
+          <button type="button" class="expand" aria-label="放大查看 · 卧室" data-full="assets/art/aic28560.webp" data-title="卧室"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大查看</span></button>
+        </figure>
+        <h3><a href="gallery-16.html#work-aic28560">卧室</a></h3>
+        <p class="fine">文森特·梵高</p>
+        <div class="actions"><a class="plain draw-link" href="trace.html?from=journal#art-aic28560"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹</a>
+          <button type="button" class="plain" data-save="aic28560" aria-pressed="true" title="从收藏移除"><svg class="icon icon-bookmark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4.5L6 21Z"/></svg><span>已收藏</span></button>
+        </div>
+      </article><article data-favourite="aic111436" hidden>
+        <figure>
+          <a href="gallery-16.html#work-aic111436"><img src="assets/art/aic111436-sm.webp" width="2200" height="1760" alt="篮子斜靠在桌面上，苹果散落在白布里。中间立一只深色酒瓶，右上盘里叠着饼干。"
+    
+    loading="lazy" decoding="async" ></a>
+          <button type="button" class="expand" aria-label="放大查看 · 苹果篮" data-full="assets/art/aic111436.webp" data-title="苹果篮"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大查看</span></button>
+        </figure>
+        <h3><a href="gallery-16.html#work-aic111436">苹果篮</a></h3>
+        <p class="fine">保罗·塞尚</p>
+        <div class="actions"><a class="plain draw-link" href="trace.html?from=journal#art-aic111436"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹</a>
+          <button type="button" class="plain" data-save="aic111436" aria-pressed="true" title="从收藏移除"><svg class="icon icon-bookmark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4.5L6 21Z"/></svg><span>已收藏</span></button>
+        </div>
+      </article><article data-favourite="aic27992" hidden>
+        <figure>
+          <a href="gallery-16.html#work-aic27992"><img src="assets/art/aic27992-sm.webp" width="2200" height="1478" alt="塞纳河畔的草地上，行人、孩子和动物被安排在日光与树荫里，右侧站着一对撑伞的男女。"
+    
+    loading="lazy" decoding="async" ></a>
+          <button type="button" class="expand" aria-label="放大查看 · 大碗岛的星期天下午" data-full="assets/art/aic27992.webp" data-title="大碗岛的星期天下午"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大查看</span></button>
+        </figure>
+        <h3><a href="gallery-16.html#work-aic27992">大碗岛的星期天下午</a></h3>
+        <p class="fine">乔治·修拉</p>
+        <div class="actions"><a class="plain draw-link" href="trace.html?from=journal#art-aic27992"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹</a>
+          <button type="button" class="plain" data-save="aic27992" aria-pressed="true" title="从收藏移除"><svg class="icon icon-bookmark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4.5L6 21Z"/></svg><span>已收藏</span></button>
+        </div>
+      </article>
+    </div>
+  </section><section class="wrap journal-part" id="observations">
+    <div class="section-row"><h2 class="section-title">我的观察 <span lang="en">Notes</span></h2>
+      <button class="plain" id="export-notes" type="button" disabled><svg class="icon icon-download" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v13l5-5m-5 5-5-5m-4 5v6h18v-6"/></svg>导出笔记</button>
+    </div>
+    <p class="fine" id="empty-notes">在展厅的「我的观察」里留下一句感想，就能在这里把不同时代的发现连起来。</p>
+    <div class="entries">
+      <article class="entry" data-note="01" data-label="史前艺术" hidden>
+        <div><h3>01　史前艺术</h3><a href="gallery-01.html#reflection" class="plain">回厅编辑 <svg class="icon icon-upper" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+        <div><p class="fine">哪一段轮廓让你在没有地面、风和影子的情况下，仍然看见了速度？</p><p class="note"></p></div>
+      </article><article class="entry" data-note="02" data-label="古埃及艺术" hidden>
+        <div><h3>02　古埃及艺术</h3><a href="gallery-02.html#reflection" class="plain">回厅编辑 <svg class="icon icon-upper" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+        <div><p class="fine">如果画一位你认识的人，你会保留哪个侧面，又会把哪一处转到正面？</p><p class="note"></p></div>
+      </article><article class="entry" data-note="03" data-label="古希腊艺术" hidden>
+        <div><h3>03　古希腊艺术</h3><a href="gallery-03.html#reflection" class="plain">回厅编辑 <svg class="icon icon-upper" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+        <div><p class="fine">选一位等车的人，先不画身体，只想象手臂和腰之间的空隙会是什么形状。</p><p class="note"></p></div>
+      </article><article class="entry" data-note="04" data-label="古罗马艺术" hidden>
+        <div><h3>04　古罗马艺术</h3><a href="gallery-04.html#reflection" class="plain">回厅编辑 <svg class="icon icon-upper" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+        <div><p class="fine">在自己的房间里，选一处很小的遮挡关系。只画三条线，能把前后说清楚吗？</p><p class="note"></p></div>
+      </article><article class="entry" data-note="05" data-label="拜占庭艺术" hidden>
+        <div><h3>05　拜占庭艺术</h3><a href="gallery-05.html#reflection" class="plain">回厅编辑 <svg class="icon icon-upper" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+        <div><p class="fine">把图像缩到手指大小，还有哪两三处能使你认出那张脸？</p><p class="note"></p></div>
+      </article><article class="entry" data-note="06" data-label="罗曼式艺术" hidden>
+        <div><h3>06　罗曼式艺术</h3><a href="gallery-06.html#reflection" class="plain">回厅编辑 <svg class="icon icon-upper" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+        <div><p class="fine">走过一排窗或一条长廊时，你会从第几次重复开始察觉差异？</p><p class="note"></p></div>
+      </article><article class="entry" data-note="07" data-label="哥特式艺术" hidden>
+        <div><h3>07　哥特式艺术</h3><a href="gallery-07.html#reflection" class="plain">回厅编辑 <svg class="icon icon-upper" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+        <div><p class="fine">试着描摹修士的脸。哪几笔可以省，哪一笔一省，惊讶的神情就消失了？</p><p class="note"></p></div>
+      </article><article class="entry" data-note="08" data-label="文艺复兴" hidden>
+        <div><h3>08　文艺复兴</h3><a href="gallery-08.html#reflection" class="plain">回厅编辑 <svg class="icon icon-upper" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+        <div><p class="fine">如果把《雅典学院》的汇聚点移向某位角落里的学者，谁会变得更重要？</p><p class="note"></p></div>
+      </article><article class="entry" data-note="09" data-label="样式主义" hidden>
+        <div><h3>09　样式主义</h3><a href="gallery-09.html#reflection" class="plain">回厅编辑 <svg class="icon icon-upper" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+        <div><p class="fine">如果只允许你把一种形状拉长，你会挑书、手、脖子，还是墙上的影子？为什么？</p><p class="note"></p></div>
+      </article><article class="entry" data-note="10" data-label="巴洛克艺术" hidden>
+        <div><h3>10　巴洛克艺术</h3><a href="gallery-10.html#reflection" class="plain">回厅编辑 <svg class="icon icon-upper" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+        <div><p class="fine">若让整间屋子同样明亮，彼得的动作还会有同样的力度吗？</p><p class="note"></p></div>
+      </article><article class="entry" data-note="11" data-label="洛可可艺术" hidden>
+        <div><h3>11　洛可可艺术</h3><a href="gallery-11.html#reflection" class="plain">回厅编辑 <svg class="icon icon-upper" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+        <div><p class="fine">想象给《情书》补画窗外的景物。你会让送信人露面吗？为什么？</p><p class="note"></p></div>
+      </article><article class="entry" data-note="12" data-label="新古典主义" hidden>
+        <div><h3>12　新古典主义</h3><a href="gallery-12.html#reflection" class="plain">回厅编辑 <svg class="icon icon-upper" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+        <div><p class="fine">画一位朋友时，你会放哪件物品在他身边？挪走它，别人会误读什么？</p><p class="note"></p></div>
+      </article><article class="entry" data-note="13" data-label="浪漫主义" hidden>
+        <div><h3>13　浪漫主义</h3><a href="gallery-13.html#reflection" class="plain">回厅编辑 <svg class="icon icon-upper" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+        <div><p class="fine">同一座山，画一个人、两个人，或干脆不画人。你会选哪一种来表现孤独？</p><p class="note"></p></div>
+      </article><article class="entry" data-note="14" data-label="现实主义" hidden>
+        <div><h3>14　现实主义</h3><a href="gallery-14.html#reflection" class="plain">回厅编辑 <svg class="icon icon-upper" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+        <div><p class="fine">如果把《马市》裁到只剩最亮的一匹白马，画面还在讲一场交易吗？</p><p class="note"></p></div>
+      </article><article class="entry" data-note="15" data-label="印象主义" hidden>
+        <div><h3>15　印象主义</h3><a href="gallery-15.html#reflection" class="plain">回厅编辑 <svg class="icon icon-upper" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+        <div><p class="fine">如果把阴影全部调成灰色，你最舍不得哪一处颜色？</p><p class="note"></p></div>
+      </article><article class="entry" data-note="16" data-label="后印象主义" hidden>
+        <div><h3>16　后印象主义</h3><a href="gallery-16.html#reflection" class="plain">回厅编辑 <svg class="icon icon-upper" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+        <div><p class="fine">这一卷看完了。请用两件相隔很远的作品，说说你今天怎样回答“美是什么”。</p><p class="note"></p></div>
+      </article>
+    </div>
+  </section>
+      <script type="application/json" id="keys">[[1,0],[0,2],[1,2],[1,0],[0,1],[1,2],[1,2],[1,0],[2,1],[0,2],[1,0],[1,2],[1,0],[2,0],[1,2,0],[1,2,0]]</script>
+      <script type="application/json" id="drawing-index">[{"key":"guide-atelier","title":"白龙娘的铅笔肖像","era":"艺术工坊"},{"key":"guide-01-story","title":"火边留下的手印","era":"史前艺术"},{"key":"guide-01","title":"在火光里落笔","era":"史前艺术"},{"key":"art-lascaux","title":"拉斯科洞窟·公牛厅群像","era":"史前艺术"},{"key":"art-horse","title":"拉斯科洞窟·马（摹本）","era":"史前艺术"},{"key":"art-stonehenge","title":"巨石阵","era":"史前艺术"},{"key":"study-met253244","title":"陶片上的螺旋纹","era":"史前艺术"},{"key":"guide-02-story","title":"尼罗河上的晨星","era":"古埃及艺术"},{"key":"guide-02","title":"莲池的侧影","era":"古埃及艺术"},{"key":"art-met543912","title":"阿赫提霍特普墓假门转角","era":"古埃及艺术"},{"key":"art-met543937","title":"佩尔内布墓","era":"古埃及艺术"},{"key":"art-met544126","title":"梅克特拉的游猎船模型","era":"古埃及艺术"},{"key":"study-met548305","title":"墓顶的扇形花纹","era":"古埃及艺术"},{"key":"detail-wave","title":"墓顶下缘的连续涡卷","era":"古埃及艺术"},{"key":"study-met557676","title":"折带与菱格纹","era":"古埃及艺术"},{"key":"guide-03-story","title":"雅典的正午","era":"古希腊艺术"},{"key":"guide-03","title":"陶土色的琴歌","era":"古希腊艺术"},{"key":"art-met247238","title":"武士着甲图双耳瓶","era":"古希腊艺术"},{"key":"art-met246725","title":"门农与侍从图颈腹分明双耳瓶","era":"古希腊艺术"},{"key":"art-met252890","title":"抱鸽女孩墓碑","era":"古希腊艺术"},{"key":"study-met438949","title":"帕埃斯图姆的神庙石柱","era":"古希腊艺术"},{"key":"detail-palmettes","title":"希腊陶瓶的棕榈叶纹","era":"古希腊艺术"},{"key":"detail-meander","title":"希腊回纹与垂叶","era":"古希腊艺术"},{"key":"guide-04-story","title":"拱廊间的来信","era":"古罗马艺术"},{"key":"guide-04","title":"别墅中的书写者","era":"古罗马艺术"},{"key":"art-met247017","title":"别墅卧室（M 室）","era":"古罗马艺术"},{"key":"art-met247014","title":"双列柱壁画（F 室）","era":"古罗马艺术"},{"key":"art-met247010","title":"并坐的男女（H 室）","era":"古罗马艺术"},{"key":"study-met348799","title":"罗马万神殿的门廊","era":"古罗马艺术"},{"key":"study-met257626","title":"罗马檐口的叶纹","era":"古罗马艺术"},{"key":"guide-05-story","title":"穹顶下的金雨","era":"拜占庭艺术"},{"key":"guide-05","title":"金地上的献礼","era":"拜占庭艺术"},{"key":"art-met469960","title":"捐建的拟人像·克提西斯","era":"拜占庭艺术"},{"key":"art-met473412","title":"基督头像残片","era":"拜占庭艺术"},{"key":"art-met464537","title":"基督像小圆饰","era":"拜占庭艺术"},{"key":"study-met12266","title":"圣索菲亚的穹顶","era":"拜占庭艺术"},{"key":"study-met443416","title":"葡萄藤与双鸟圆饰","era":"拜占庭艺术"},{"key":"guide-06-story","title":"回廊里的读书人","era":"罗曼式艺术"},{"key":"guide-06","title":"拱下的守书人","era":"罗曼式艺术"},{"key":"art-met472181","title":"圣吉扬修道院回廊","era":"罗曼式艺术"},{"key":"art-met470311","title":"坐在宝座上的圣母子","era":"罗曼式艺术"},{"key":"study-met472378","title":"回廊柱头的卷叶","era":"罗曼式艺术"},{"key":"guide-07-story","title":"把窗上的光穿在身上","era":"哥特式艺术"},{"key":"guide-07","title":"百合与铅线","era":"哥特式艺术"},{"key":"art-met466580","title":"圣文森特传说与圣髑的故事","era":"哥特式艺术"},{"key":"art-met471987","title":"巴黎的圣日耳曼显现","era":"哥特式艺术"},{"key":"study-met268866","title":"巴黎圣母院西立面","era":"哥特式艺术"},{"key":"study-met469956","title":"野蔷薇菱格彩窗","era":"哥特式艺术"},{"key":"detail-quatrefoil","title":"彩窗边缘的四叶纹","era":"哥特式艺术"},{"key":"guide-08-story","title":"给翅膀量一量","era":"文艺复兴"},{"key":"guide-08","title":"度量一座城","era":"文艺复兴"},{"key":"art-athens","title":"雅典学院","era":"文艺复兴"},{"key":"art-met437372","title":"圣母子与诸圣（科隆纳祭坛画）","era":"文艺复兴"},{"key":"study-met698054","title":"圆厅别墅的平面与剖面","era":"文艺复兴"},{"key":"study-met342962","title":"意大利版画的对称卷枝","era":"文艺复兴"},{"key":"guide-09-story","title":"镜前的螺旋","era":"样式主义"},{"key":"guide-09","title":"一卷蔷薇","era":"样式主义"},{"key":"art-met435802","title":"青年肖像","era":"样式主义"},{"key":"art-longneck","title":"长颈圣母","era":"样式主义"},{"key":"study-met381977","title":"五开间纪念拱门方案","era":"样式主义"},{"key":"study-met733768","title":"枫丹白露的框饰","era":"样式主义"},{"key":"guide-10-story","title":"帷幕拉开的一刻","era":"巴洛克艺术"},{"key":"guide-10","title":"镜中微火","era":"巴洛克艺术"},{"key":"art-met437986","title":"圣彼得三次不认主","era":"巴洛克艺术"},{"key":"art-pearl","title":"戴珍珠耳环的少女","era":"巴洛克艺术"},{"key":"study-met414629","title":"圣彼得广场柱廊图","era":"巴洛克艺术"},{"key":"study-met399406","title":"莨苕叶卷草饰带","era":"巴洛克艺术"},{"key":"guide-11-story","title":"玫瑰还没喝完茶","era":"洛可可艺术"},{"key":"guide-11","title":"花间私语","era":"洛可可艺术"},{"key":"art-swing","title":"秋千","era":"洛可可艺术"},{"key":"art-met436322","title":"情书","era":"洛可可艺术"},{"key":"study-met202996","title":"瓦朗日维尔府的护墙板","era":"洛可可艺术"},{"key":"study-met647655","title":"六格装饰曲线练习","era":"洛可可艺术"},{"key":"detail-rocaille","title":"洛可可的 C 形卷线","era":"洛可可艺术"},{"key":"guide-12-story","title":"图书馆的晨读","era":"新古典主义"},{"key":"guide-12","title":"廊下的誓言","era":"新古典主义"},{"key":"art-met436105","title":"苏格拉底之死","era":"新古典主义"},{"key":"art-met436106","title":"拉瓦锡夫妇肖像","era":"新古典主义"},{"key":"study-met343457","title":"蒙托隆府立面图","era":"新古典主义"},{"key":"study-met676594","title":"檐口与护墙板的装饰带","era":"新古典主义"},{"key":"guide-13-story","title":"云海的另一边","era":"浪漫主义"},{"key":"guide-13","title":"新月之下","era":"浪漫主义"},{"key":"art-met438417","title":"两人观月","era":"浪漫主义"},{"key":"art-met10497","title":"雷雨后的霍利奥克山远眺，又名《牛轭湖》","era":"浪漫主义"},{"key":"study-met359775","title":"里沃修道院的废墟","era":"浪漫主义"},{"key":"study-met696202","title":"威斯敏斯特宫的铜格栅","era":"浪漫主义"},{"key":"guide-14-story","title":"收割以后","era":"现实主义"},{"key":"guide-14","title":"果园归途","era":"现实主义"},{"key":"art-met435702","title":"马市","era":"现实主义"},{"key":"art-met438820","title":"乡村少女","era":"现实主义"},{"key":"study-met266646","title":"昂吉安火车站","era":"现实主义"},{"key":"study-met230019","title":"丝织物上的对生叶","era":"现实主义"},{"key":"guide-15-story","title":"塞纳河畔的午后","era":"印象主义"},{"key":"guide-15","title":"风吹过白裙","era":"印象主义"},{"key":"art-aic81545","title":"麦垛（落日，雪景）","era":"印象主义"},{"key":"art-aic64818","title":"麦垛（夏末）","era":"印象主义"},{"key":"art-aic16571","title":"诺曼底列车抵达圣拉扎尔车站","era":"印象主义"},{"key":"art-aic11723","title":"梳妆的女子","era":"印象主义"},{"key":"art-aic20684","title":"巴黎街道，雨天","era":"印象主义"},{"key":"art-aic16568","title":"睡莲","era":"印象主义"},{"key":"detail-paris-corner","title":"雨中巴黎的街角","era":"印象主义"},{"key":"study-met375808","title":"莫里斯的野郁金香","era":"印象主义"},{"key":"guide-16-story","title":"把星星画到裙摆上","era":"后印象主义"},{"key":"guide-16","title":"麦浪中的回身","era":"后印象主义"},{"key":"art-met436535","title":"有柏树的麦田","era":"后印象主义"},{"key":"art-met437984","title":"摇篮曲（鲁兰夫人）","era":"后印象主义"},{"key":"art-aic28560","title":"卧室","era":"后印象主义"},{"key":"art-aic111436","title":"苹果篮","era":"后印象主义"},{"key":"art-aic27992","title":"大碗岛的星期天下午","era":"后印象主义"},{"key":"detail-bedroom-window","title":"梵高卧室里的窗与门","era":"后印象主义"},{"key":"detail-roulin-flowers","title":"鲁兰夫人身后的壁纸花纹","era":"后印象主义"}]</script>
+    </main>
+  <footer><div class="wrap footer-inner">
+    <a class="brand" href="index.html" title="Graphtea’s Art Journey 首页">
+  <img src="assets/emblem.svg" width="54" height="52" alt="">
+  <span lang="en">Graphtea’s <small>Art Journey</small></span></a>
+    <p>与龙娘一起，穿越人类的审美长河。</p>
+    <nav aria-label="更多信息"><a href="journal.html">巡礼手册</a><a href="sources.html">图源与参考</a>
+    <a href="#top">返回顶部 <svg class="icon icon-up" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 15 7-7 7 7"/></svg></a></nav>
+  </div></footer><dialog id="search" aria-labelledby="search-title" closedby="any">
+    <div class="dialog-head"><h2 id="search-title">馆内搜索</h2><button class="icon-button" data-close aria-label="关闭搜索"><svg class="icon icon-close" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+    <label class="finder"><svg class="icon icon-search" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.9"/><path d="m15 15 6 6"/></svg><input type="search" placeholder="输入时期、艺术家、作品或实验名称" aria-label="搜索全馆" autofocus></label>
+    <p id="match-count" role="status"></p><div id="matches"></div>
+  </dialog>
+  <dialog id="viewer" aria-labelledby="view-title" closedby="any">
+    <div class="dialog-head"><h2 id="view-title"></h2>
+      <a id="view-trace" class="plain" hidden><svg class="icon icon-nib" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹</a>
+      <button class="icon-button" data-close aria-label="关闭大图" autofocus><svg class="icon icon-close" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+    <div class="view-stage" tabindex="0" role="group" aria-label="双击或滚轮缩放，拖动或用方向键移动图像"></div>
+    <div class="view-tools">
+      <span>双击放大 · 拖动平移</span>
+      <button class="icon-button" type="button" data-zoom="-0.5" aria-label="缩小"><svg class="icon icon-minus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16"/></svg></button>
+      <input type="range" min="1" max="5" step="0.05" value="1" aria-label="图片缩放比例" id="zoom">
+      <button class="icon-button" type="button" data-zoom="0.5" aria-label="放大"><svg class="icon icon-plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M12 4v16"/></svg></button>
+      <output for="zoom">100%</output>
+      <button class="icon-button" type="button" data-zoom="reset" aria-label="还原大图"><svg class="icon icon-reset" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg></button>
+    </div>
+  </dialog><div id="notice" role="status"></div>
+  <noscript><p>作品和导览可直接阅读。使用搜索、笔记、放大与实验，请开启浏览器的 JavaScript。</p></noscript>
+</body>
+</html>

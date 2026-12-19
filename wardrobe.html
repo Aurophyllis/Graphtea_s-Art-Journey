@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfaf5">
+  <title>时代衣橱 · Graphtea 的艺术史巡礼</title>
+  <meta name="description" content="与龙娘一起，穿越人类的审美长河。探索第一卷的十六个艺术时期，细看作品，动手实验，写下你自己的审美判断。">
+  <link rel="icon" type="image/svg+xml" href="assets/emblem.svg">
+  <link rel="preload" href="assets/fonts/journey-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/halls.css">
+  <link rel="stylesheet" href="assets/wardrobe.css">
+  <script src="assets/catalog.js" defer></script>
+  <script src="assets/app.js" defer></script>
+  <script src="assets/wardrobe.js" defer></script>
+</head>
+<body class="page-wardrobe" id="top" >
+  <a class="skip" href="#main">跳至正文</a>
+  <header class="masthead">
+    <div class="mast-inner">
+      <a class="brand" href="index.html" title="Graphtea’s Art Journey 首页">
+  <img src="assets/emblem.svg" width="54" height="52" alt="">
+  <span lang="en">Graphtea’s <small>Art Journey</small></span></a>
+      <nav class="main-nav" id="navigation" aria-label="主导航"><a href="index.html" >博物馆入口</a><a href="timeline.html" >时间长河</a><a href="gallery.html" >艺术展厅</a><a href="atelier.html" >艺术工坊</a><a href="wardrobe.html" aria-current="page">时代衣橱</a></nav>
+      <div class="nav-tools">
+        <button data-search class="icon-button" aria-label="搜索作品、艺术家或时期" title="搜索"><svg class="icon icon-search" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.9"/><path d="m15 15 6 6"/></svg></button>
+        <a href="journal.html" class="journal-link"  aria-label="巡礼手册"><svg class="icon icon-notebook" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM7.5 3v18M12 3v9l2.2-2 2.3 2V3"/></svg><span>巡礼手册</span></a>
+        <button class="menu icon-button" aria-label="展开主导航" aria-expanded="false" aria-controls="navigation"><svg class="icon icon-menu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h12"/></svg><svg class="icon icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="main"><div class="wrap hall-intro">
+    <div><h1>时代衣橱 <em lang="en">Wardrobe</em></h1><p>十六段旅程，三十二幅白龙娘的肖像。</p></div>
+    <div class="actions"><a href="#album" class="plain"><svg class="icon icon-grid" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3h7v7H3Zm11 0h7v7h-7ZM3 14h7v7H3Zm11 0h7v7h-7Z"/></svg>浏览全部</a>
+       <button id="compare-looks" class="outlined" type="button" aria-pressed="false"><svg class="icon icon-compare" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 5h7v14H3Zm11 0h7v14h-7Z"/></svg><span>并置比较</span></button></div>
+  </div>
+     <section id="display" aria-label="造型鉴赏">
+       <div class="wrap display-inner"><article class="look" id="first" aria-label="第一幅造型" >
+    <div class="look-controls">
+      <div class="pick-look">
+        <button type="button" class="icon-button" aria-label="第一幅的上一个时期" data-step="-1"><svg class="icon icon-left" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7"/></svg></button>
+        <label class="select-era">第一幅时期 <select id="period-first" aria-label="第一幅时期">
+    <option value="01" >01　史前艺术</option><option value="02" >02　古埃及艺术</option><option value="03" >03　古希腊艺术</option><option value="04" >04　古罗马艺术</option><option value="05" >05　拜占庭艺术</option><option value="06" >06　罗曼式艺术</option><option value="07" >07　哥特式艺术</option><option value="08" >08　文艺复兴</option><option value="09" >09　样式主义</option><option value="10" >10　巴洛克艺术</option><option value="11" >11　洛可可艺术</option><option value="12" >12　新古典主义</option><option value="13" >13　浪漫主义</option><option value="14" >14　现实主义</option><option value="15" selected>15　印象主义</option><option value="16" >16　后印象主义</option>
+  </select></label>
+        <button type="button" class="icon-button" aria-label="第一幅的下一个时期" data-step="1"><svg class="icon icon-right" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+      <div class="edition" role="group" aria-label="第一幅造型版本">
+        <button type="button" data-version="story" aria-pressed="true">旅行造型</button>
+        <button type="button" data-version="study" aria-pressed="false">画法研究</button>
+      </div>
+    </div>
+    <div class="plate"></div>
+  </article><article class="look" id="second" aria-label="第二幅造型" hidden>
+    <div class="look-controls">
+      <div class="pick-look">
+        <button type="button" class="icon-button" aria-label="第二幅的上一个时期" data-step="-1"><svg class="icon icon-left" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7"/></svg></button>
+        <label class="select-era">第二幅时期 <select id="period-second" aria-label="第二幅时期">
+    <option value="01" >01　史前艺术</option><option value="02" >02　古埃及艺术</option><option value="03" >03　古希腊艺术</option><option value="04" >04　古罗马艺术</option><option value="05" >05　拜占庭艺术</option><option value="06" >06　罗曼式艺术</option><option value="07" >07　哥特式艺术</option><option value="08" >08　文艺复兴</option><option value="09" >09　样式主义</option><option value="10" >10　巴洛克艺术</option><option value="11" >11　洛可可艺术</option><option value="12" >12　新古典主义</option><option value="13" >13　浪漫主义</option><option value="14" >14　现实主义</option><option value="15" selected>15　印象主义</option><option value="16" >16　后印象主义</option>
+  </select></label>
+        <button type="button" class="icon-button" aria-label="第二幅的下一个时期" data-step="1"><svg class="icon icon-right" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+      <div class="edition" role="group" aria-label="第二幅造型版本">
+        <button type="button" data-version="story" aria-pressed="true">旅行造型</button>
+        <button type="button" data-version="study" aria-pressed="false">画法研究</button>
+      </div>
+    </div>
+    <div class="plate"></div>
+  </article></div>
+       <p id="look-message" class="sr-label" role="status"></p>
+     </section>
+     <section class="wrap" id="album">
+       <div class="section-row"><h2 class="section-title">旅行图册 <span lang="en">The Album</span></h2>
+         <div class="edition" role="group" aria-label="选择图册版本">
+           <button data-collection="story" aria-pressed="true">旅行造型</button>
+           <button data-collection="study" aria-pressed="false">画法研究</button>
+         </div>
+       </div>
+       <p class="fine">旅行造型让她走入时代，画法研究让她试用那个时代的视觉语言。插画融入幻想设计，服饰与场景可在<a href="sources.html#guide-images">创作说明</a>中查阅。</p>
+       <div class="plates"><a href="#look-01" data-select="01">
+         <img src="assets/guide/01-story-sm.webp" width="1024" height="1536" alt="Graphtea 在火光与洞口天光之间回身，掌心靠近岩壁的红手印，另一手托着颜料碗。" loading="lazy" decoding="async"><span>01</span>史前艺术
+       </a><a href="#look-02" data-select="02">
+         <img src="assets/guide/02-story-sm.webp" width="1024" height="1536" alt="蓝金神庙前，Graphtea 掌心托起发光的生命之符，长披巾上有横带纹样，黑猫坐在脚边。" loading="lazy" decoding="async"><span>02</span>古埃及艺术
+       </a><a href="#look-03" data-select="03">
+         <img src="assets/guide/03-story-sm.webp" width="1024" height="1536" alt="Graphtea 在明亮的希腊柱廊中托腮而坐，膝上握着卷轴，蓝色披帛从石座上垂下来。" loading="lazy" decoding="async"><span>03</span>古希腊艺术
+       </a><a href="#look-04" data-select="04">
+         <img src="assets/guide/04-story-sm.webp" width="1024" height="1536" alt="Graphtea 穿白色长衣与红披风在拱廊里仰望，一手持卷轴，另一手垂在身侧，身后可见竞技场。" loading="lazy" decoding="async"><span>04</span>古罗马艺术
+       </a><a href="#look-05" data-select="05">
+         <img src="assets/guide/05-story-sm.webp" width="1024" height="1536" alt="穹顶和金色镶嵌下，Graphtea 戴冠、持权杖正面而立，紫袍上缀着长串珍珠。" loading="lazy" decoding="async"><span>05</span>拜占庭艺术
+       </a><a href="#look-06" data-select="06">
+         <img src="assets/guide/06-story-sm.webp" width="1024" height="1536" alt="Graphtea 在修道院半圆拱廊中翻阅饰金书册，深蓝斗篷罩着一件绣有小拱门的浅色长袍。" loading="lazy" decoding="async"><span>06</span>罗曼式艺术
+       </a><a href="#look-07" data-select="07">
+         <img src="assets/guide/07-story-sm.webp" width="1024" height="1536" alt="Graphtea 在高窗投下的彩光里抬手，翅膀如彩色玻璃，白色衣裙上嵌着成排的尖拱窗。" loading="lazy" decoding="async"><span>07</span>哥特式艺术
+       </a><a href="#look-08" data-select="08">
+         <img src="assets/guide/08-story-sm.webp" width="1024" height="1536" alt="Graphtea 身穿绣有玫瑰的深蓝长裙，展示圆规与一张龙翼结构图，窗外是佛罗伦萨的穹顶。" loading="lazy" decoding="async"><span>08</span>文艺复兴
+       </a><a href="#look-09" data-select="09">
+         <img src="assets/guide/09-story-sm.webp" width="1024" height="1536" alt="Graphtea 在旋梯前回身，手持椭圆镜，浅紫长裙和银发沿着修长身形回旋。" loading="lazy" decoding="async"><span>09</span>样式主义
+       </a><a href="#look-10" data-select="10">
+         <img src="assets/guide/10-story-sm.webp" width="1024" height="1536" alt="红色帷幕下，Graphtea 一手托着打开的书，另一手伸向从高处照下的金色光束。" loading="lazy" decoding="async"><span>10</span>巴洛克艺术
+       </a><a href="#look-11" data-select="11">
+         <img src="assets/guide/11-story-sm.webp" width="1024" height="1536" alt="Graphtea 在开满玫瑰的花园里托着茶碟，举起瓷杯，粉蓝礼裙上满是绢花和蕾丝。" loading="lazy" decoding="async"><span>11</span>洛可可艺术
+       </a><a href="#look-12" data-select="12">
+         <img src="assets/guide/12-story-sm.webp" width="1024" height="1536" alt="白裙蓝披帛的 Graphtea 在古典柱廊的藏书室里双手捧读深色书册，身旁有胸像和天球仪。" loading="lazy" decoding="async"><span>12</span>新古典主义
+       </a><a href="#look-13" data-select="13">
+         <img src="assets/guide/13-story-sm.webp" width="1024" height="1536" alt="Graphtea 穿深蓝旅行裙立在云海上方，手持札记，披风迎风飞扬，远处阳光穿透云层。" loading="lazy" decoding="async"><span>13</span>浪漫主义
+       </a><a href="#look-14" data-select="14">
+         <img src="assets/guide/14-story-sm.webp" width="1024" height="1536" alt="Graphtea 在收割后的田野提着藤篮与几穗麦子，围裙带补丁，远处有人弯腰劳作。" loading="lazy" decoding="async"><span>14</span>现实主义
+       </a><a href="#look-15" data-select="15">
+         <img src="assets/guide/15-story-sm.webp" width="1024" height="1536" alt="Graphtea 在河岸撑着白色阳伞回身，浅色裙摆映着蓝影，草丛里放着便携画箱和调色板。" loading="lazy" decoding="async"><span>15</span>印象主义
+       </a><a href="#look-16" data-select="16">
+         <img src="assets/guide/16-story-sm.webp" width="1024" height="1536" alt="星光下的 Graphtea 拿着调色板和画笔，蓝裙上的旋涡接向天空，身旁有画架与向日葵。" loading="lazy" decoding="async"><span>16</span>后印象主义
+       </a></div>
+     </section>
+     <template id="plate-01" data-name="史前艺术 · 火边留下的手印">
+    <figure style="--theme:#803f28;--tint:#f6eadc">
+      <img src="assets/guide/01-story.webp" width="1024" height="1536" alt="Graphtea 在火光与洞口天光之间回身，掌心靠近岩壁的红手印，另一手托着颜料碗。" fetchpriority="high" decoding="async">
+      <button type="button" class="expand" aria-label="放大造型 · 火边留下的手印" data-full="assets/guide/01-story.webp" data-title="火边留下的手印"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大造型</span></button>
+    </figure>
+    <div class="design" style="--theme:#803f28;--tint:#f6eadc">
+      <h2>火边留下的手印</h2>
+      <p class="look-date">史前艺术 <span>·</span> 约公元前 4 万年 – 前 2000 年</p>
+      <p class="concept">翼尖向着洞口，龙尾绕回火边。她刚刚抬起手，让掌印和奔跑的动物在同一块岩壁上相遇。</p>
+      <ul class="swatches" aria-label="造型配色"><li><i style="--swatch:#9c3d23" title="#9c3d23"></i>赤赭</li><li><i style="--swatch:#d18a49" title="#d18a49"></i>黄土</li><li><i style="--swatch:#492b27" title="#492b27"></i>炭褐</li><li><i style="--swatch:#f7ddba" title="#f7ddba"></i>骨白</li><li><i style="--swatch:#7695b2" title="#7695b2"></i>洞外蓝</li></ul>
+      <dl>
+        <dt>服饰结构</dt><dd>毛皮斜披过肩，系绳把长短不齐的皮片拢到腰间。动物侧影沿裙边成行。</dd>
+        <dt>材质装饰</dt><dd>蓬松的毛边、磨软的皮革与串起的小坠饰，分别用短线、色面和亮点来画。</dd>
+        <dt>色彩来源</dt><dd>赤铁矿般的红在石壁、手印与裙面重复。洞口的冷光把银白鳞片从火色里分开。</dd>
+      </dl>
+      <div class="actions">
+        <a class="plain draw-link" href="trace.html?from=wardrobe#guide-01-story"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹这幅</a>
+        <a class="plain" href="gallery-01.html#guide">回到展厅 <svg class="icon icon-upper" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a class="plain solo" href="#look-01">单独查看 <svg class="icon icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </div></template><template id="plate-01-study" data-name="史前艺术 · 在火光里落笔">
+    <figure style="--theme:#803f28;--tint:#f6eadc">
+      <img src="assets/guide/01.webp" width="1024" height="1536" alt="Graphtea 跪在岩壁前，一手扶墙，一手给奔马画上黑线，脚边跃动着火光。" fetchpriority="high" decoding="async">
+      <button type="button" class="expand" aria-label="放大造型 · 在火光里落笔" data-full="assets/guide/01.webp" data-title="在火光里落笔"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大造型</span></button>
+    </figure>
+    <div class="design" style="--theme:#803f28;--tint:#f6eadc">
+      <h2>在火光里落笔</h2>
+      <p class="look-date">史前艺术 <span>·</span> 约公元前 4 万年 – 前 2000 年</p>
+      <p class="concept">向下看，尾巴压成一弯稳稳的弧。向上看，手里的炭色沿马腿伸出去，一静一动。</p>
+      <ul class="swatches" aria-label="造型配色"><li><i style="--swatch:#62402e" title="#62402e"></i>烟褐</li><li><i style="--swatch:#a95231" title="#a95231"></i>赤赭</li><li><i style="--swatch:#df9954" title="#df9954"></i>火光</li><li><i style="--swatch:#ead2b7" title="#ead2b7"></i>骨白</li><li><i style="--swatch:#a48aa9" title="#a48aa9"></i>影紫</li></ul>
+      <dl>
+        <dt>服饰结构</dt><dd>短毛披肩盖住肩背，参差的皮裙留出膝盖弯折的余量。</dd>
+        <dt>材质装饰</dt><dd>绳结、贝壳与粗毛各有不同的明暗边缘，结纹章也被编进腰带。</dd>
+        <dt>色彩来源</dt><dd>赤赭色贯穿岩壁、火星与皮衣，发梢和薄翼在背光处偏紫。</dd>
+      </dl>
+      <div class="actions">
+        <a class="plain draw-link" href="trace.html?from=wardrobe#guide-01"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹这幅</a>
+        <a class="plain" href="gallery-01.html?look=study#guide">回到展厅 <svg class="icon icon-upper" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a class="plain solo" href="#look-01-study">单独查看 <svg class="icon icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </div></template><template id="plate-02" data-name="古埃及艺术 · 尼罗河上的晨星">
+    <figure style="--theme:#176464;--tint:#f7eed8">
+      <img src="assets/guide/02-story.webp" width="1024" height="1536" alt="蓝金神庙前，Graphtea 掌心托起发光的生命之符，长披巾上有横带纹样，黑猫坐在脚边。" fetchpriority="high" decoding="async">
+      <button type="button" class="expand" aria-label="放大造型 · 尼罗河上的晨星" data-full="assets/guide/02-story.webp" data-title="尼罗河上的晨星"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大造型</span></button>
+    </figure>
+    <div class="design" style="--theme:#176464;--tint:#f7eed8">
+      <h2>尼罗河上的晨星</h2>
+      <p class="look-date">古埃及艺术 <span>·</span> 约公元前 3100 年 – 前 30 年</p>
+      <p class="concept">她把生命之符托向夜空。让石柱、衣带与水面倒影竖直相接，披巾上的小图像则分层横排。</p>
+      <ul class="swatches" aria-label="造型配色"><li><i style="--swatch:#203463" title="#203463"></i>深夜蓝</li><li><i style="--swatch:#46669e" title="#46669e"></i>青金</li><li><i style="--swatch:#d39c46" title="#d39c46"></i>砂金</li><li><i style="--swatch:#fff2d6" title="#fff2d6"></i>亚麻白</li><li><i style="--swatch:#c5979d" title="#c5979d"></i>水霞</li></ul>
+      <dl>
+        <dt>服饰结构</dt><dd>宽项圈下方是斜裹的白色长衣，束带正中垂下窄长织片，外侧披巾展开一列小画面。</dd>
+        <dt>材质装饰</dt><dd>薄麻般的白衣对照硬挺的金饰与蓝色嵌片，肩、腰、足踝都用金属边收束。</dd>
+        <dt>色彩来源</dt><dd>深蓝取自夜色，金取自柱头和水面。埃及器物常见的蓝金组合，在这里变成了光线的来源。</dd>
+      </dl>
+      <div class="actions">
+        <a class="plain draw-link" href="trace.html?from=wardrobe#guide-02-story"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹这幅</a>
+        <a class="plain" href="gallery-02.html#guide">回到展厅 <svg class="icon icon-upper" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a class="plain solo" href="#look-02">单独查看 <svg class="icon icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </div></template><template id="plate-02-study" data-name="古埃及艺术 · 莲池的侧影">
+    <figure style="--theme:#176464;--tint:#f7eed8">
+      <img src="assets/guide/02.webp" width="1024" height="1536" alt="浮雕般的 Graphtea 侧身托着莲花与小瓶，脚下有水鸟，头顶是红日。" fetchpriority="high" decoding="async">
+      <button type="button" class="expand" aria-label="放大造型 · 莲池的侧影" data-full="assets/guide/02.webp" data-title="莲池的侧影"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大造型</span></button>
+    </figure>
+    <div class="design" style="--theme:#176464;--tint:#f7eed8">
+      <h2>莲池的侧影</h2>
+      <p class="look-date">古埃及艺术 <span>·</span> 约公元前 3100 年 – 前 30 年</p>
+      <p class="concept">试着只看侧脸，再看打开的衣领。她的脸、胸口和脚尖各自朝向最容易辨认的方向。</p>
+      <ul class="swatches" aria-label="造型配色"><li><i style="--swatch:#d8b487" title="#d8b487"></i>砂岩</li><li><i style="--swatch:#fcf0ce" title="#fcf0ce"></i>麻白</li><li><i style="--swatch:#35588c" title="#35588c"></i>莲蓝</li><li><i style="--swatch:#558781" title="#558781"></i>水绿</li><li><i style="--swatch:#ac5239" title="#ac5239"></i>赤日</li></ul>
+      <dl>
+        <dt>服饰结构</dt><dd>束褶长裙沿身体垂下，宽领、腰封和踝饰把形体分段。</dd>
+        <dt>材质装饰</dt><dd>墙面浅浮雕的细沟落着窄影，绳结和鳞片也被压进同一层石面。</dd>
+        <dt>色彩来源</dt><dd>莲花的蓝和水带的蓝上下相接，饰物的金色呼应日轮。</dd>
+      </dl>
+      <div class="actions">
+        <a class="plain draw-link" href="trace.html?from=wardrobe#guide-02"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹这幅</a>
+        <a class="plain" href="gallery-02.html?look=study#guide">回到展厅 <svg class="icon icon-upper" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a class="plain solo" href="#look-02-study">单独查看 <svg class="icon icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </div></template><template id="plate-03" data-name="古希腊艺术 · 雅典的正午">
+    <figure style="--theme:#8e412b;--tint:#f7ece2">
+      <img src="assets/guide/03-story.webp" width="1024" height="1536" alt="Graphtea 在明亮的希腊柱廊中托腮而坐，膝上握着卷轴，蓝色披帛从石座上垂下来。" fetchpriority="high" decoding="async">
+      <button type="button" class="expand" aria-label="放大造型 · 雅典的正午" data-full="assets/guide/03-story.webp" data-title="雅典的正午"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大造型</span></button>
+    </figure>
+    <div class="design" style="--theme:#8e412b;--tint:#f7ece2">
+      <h2>雅典的正午</h2>
+      <p class="look-date">古希腊艺术 <span>·</span> 约公元前 900 年 – 前 31 年</p>
+      <p class="concept">坐姿里有三种方向。手臂折向脸颊，膝盖向前，衣褶向下。沿着裙边的回纹走，能看出身体怎样藏在布料里。</p>
+      <ul class="swatches" aria-label="造型配色"><li><i style="--swatch:#294e94" title="#294e94"></i>海蓝</li><li><i style="--swatch:#f7eada" title="#f7eada"></i>石白</li><li><i style="--swatch:#b99a5e" title="#b99a5e"></i>月桂金</li><li><i style="--swatch:#b8abc7" title="#b8abc7"></i>柱影</li><li><i style="--swatch:#68724c" title="#68724c"></i>橄榄绿</li></ul>
+      <dl>
+        <dt>服饰结构</dt><dd>白色披挂衣在肩上系合，腰间打褶。深蓝披帛从手肘铺上石座，细带交叉绕过脚踝。</dd>
+        <dt>材质装饰</dt><dd>用近乎透光的织物映衬坚硬的大理石，头发与披帛边重复一圈金色枝叶。</dd>
+        <dt>色彩来源</dt><dd>柱廊投下蓝紫的影子。海蓝、石白与日光般的金黄，呼应的是想象中的晴天。</dd>
+      </dl>
+      <div class="actions">
+        <a class="plain draw-link" href="trace.html?from=wardrobe#guide-03-story"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹这幅</a>
+        <a class="plain" href="gallery-03.html#guide">回到展厅 <svg class="icon icon-upper" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a class="plain solo" href="#look-03">单独查看 <svg class="icon icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </div></template><template id="plate-03-study" data-name="古希腊艺术 · 陶土色的琴歌">
+    <figure style="--theme:#8e412b;--tint:#f7ece2">
+      <img src="assets/guide/03.webp" width="1024" height="1536" alt="Graphtea 侧身拨动里拉琴，橄榄枝从上方垂下，陶红披帛绕过白色长裙。" fetchpriority="high" decoding="async">
+      <button type="button" class="expand" aria-label="放大造型 · 陶土色的琴歌" data-full="assets/guide/03.webp" data-title="陶土色的琴歌"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大造型</span></button>
+    </figure>
+    <div class="design" style="--theme:#8e412b;--tint:#f7ece2">
+      <h2>陶土色的琴歌</h2>
+      <p class="look-date">古希腊艺术 <span>·</span> 约公元前 900 年 – 前 31 年</p>
+      <p class="concept">一条披帛从肩头落到脚边，又往回卷。裙角的回纹则以重复的小折线稳住底边。</p>
+      <ul class="swatches" aria-label="造型配色"><li><i style="--swatch:#412c24" title="#412c24"></i>陶黑</li><li><i style="--swatch:#ae502f" title="#ae502f"></i>烧赭</li><li><i style="--swatch:#cc844b" title="#cc844b"></i>土黄</li><li><i style="--swatch:#f6dbb7" title="#f6dbb7"></i>暖白</li><li><i style="--swatch:#cca8a8" title="#cca8a8"></i>浅紫</li></ul>
+      <dl>
+        <dt>服饰结构</dt><dd>肩扣拢起浅色长衣，陶红披帛斜裹身体，细绳围住腰。</dd>
+        <dt>材质装饰</dt><dd>墨线像刻过的陶面纹样，卷发、琴弦与衣褶各有自己的线距。</dd>
+        <dt>色彩来源</dt><dd>把黑绘瓶的陶橙与黑褐调浅，给龙翼留一层淡紫的透明感。</dd>
+      </dl>
+      <div class="actions">
+        <a class="plain draw-link" href="trace.html?from=wardrobe#guide-03"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹这幅</a>
+        <a class="plain" href="gallery-03.html?look=study#guide">回到展厅 <svg class="icon icon-upper" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a class="plain solo" href="#look-03-study">单独查看 <svg class="icon icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </div></template><template id="plate-04" data-name="古罗马艺术 · 拱廊间的来信">
+    <figure style="--theme:#853830;--tint:#f7eae2">
+      <img src="assets/guide/04-story.webp" width="1024" height="1536" alt="Graphtea 穿白色长衣与红披风在拱廊里仰望，一手持卷轴，另一手垂在身侧，身后可见竞技场。" fetchpriority="high" decoding="async">
+      <button type="button" class="expand" aria-label="放大造型 · 拱廊间的来信" data-full="assets/guide/04-story.webp" data-title="拱廊间的来信"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大造型</span></button>
+    </figure>
+    <div class="design" style="--theme:#853830;--tint:#f7eae2">
+      <h2>拱廊间的来信</h2>
+      <p class="look-date">古罗马艺术 <span>·</span> 约公元前 500 年 – 公元 476 年</p>
+      <p class="concept">从脚下的镶嵌地面，越过矮墙，再看远处的竞技场。人物手中的卷轴把这些不同深度的景物串进一次漫步。</p>
+      <ul class="swatches" aria-label="造型配色"><li><i style="--swatch:#922e32" title="#922e32"></i>深绛</li><li><i style="--swatch:#c17c48" title="#c17c48"></i>赤陶</li><li><i style="--swatch:#ead0b3" title="#ead0b3"></i>石灰白</li><li><i style="--swatch:#be9248" title="#be9248"></i>旧金</li><li><i style="--swatch:#695366" title="#695366"></i>拱影</li></ul>
+      <dl>
+        <dt>服饰结构</dt><dd>长衣用腰带束起，绛红披风从圆扣处垂落，持卷的手收在胸前，另一侧手臂自然下垂。</dd>
+        <dt>材质装饰</dt><dd>披风边的金叶、腰间金属扣与地面的小块石片各用不同大小的亮斑。</dd>
+        <dt>色彩来源</dt><dd>披风与高处旗帜都用深红，使浅色建筑之间出现两个相距很远的重音。</dd>
+      </dl>
+      <div class="actions">
+        <a class="plain draw-link" href="trace.html?from=wardrobe#guide-04-story"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹这幅</a>
+        <a class="plain" href="gallery-04.html#guide">回到展厅 <svg class="icon icon-upper" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a class="plain solo" href="#look-04">单独查看 <svg class="icon icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </div></template><template id="plate-04-study" data-name="古罗马艺术 · 别墅中的书写者">
+    <figure style="--theme:#853830;--tint:#f7eae2">
+      <img src="assets/guide/04.webp" width="1024" height="1536" alt="Graphtea 拿着刻笔与蜡板思考，红色墙面和柱间的庭院围绕着她。" fetchpriority="high" decoding="async">
+      <button type="button" class="expand" aria-label="放大造型 · 别墅中的书写者" data-full="assets/guide/04.webp" data-title="别墅中的书写者"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大造型</span></button>
+    </figure>
+    <div class="design" style="--theme:#853830;--tint:#f7eae2">
+      <h2>别墅中的书写者</h2>
+      <p class="look-date">古罗马艺术 <span>·</span> 约公元前 500 年 – 公元 476 年</p>
+      <p class="concept">她在室内思索，身后的墙却打开一座有喷泉的院子。顺着墙板边缘判断，哪一条边像窗框？</p>
+      <ul class="swatches" aria-label="造型配色"><li><i style="--swatch:#983f33" title="#983f33"></i>壁红</li><li><i style="--swatch:#d0a966" title="#d0a966"></i>黄铜</li><li><i style="--swatch:#425c5d" title="#425c5d"></i>深青</li><li><i style="--swatch:#e1c5a1" title="#e1c5a1"></i>灰泥</li><li><i style="--swatch:#a39694" title="#a39694"></i>烟紫</li></ul>
+      <dl>
+        <dt>服饰结构</dt><dd>象牙色束腰长衣在肩头扣合，朱红披帛斜落到膝上。</dd>
+        <dt>材质装饰</dt><dd>刻笔、蜡板和青铜别针都有小而集中的亮处，表面保留仿灰泥的细碎斑驳。</dd>
+        <dt>色彩来源</dt><dd>朱砂红和深青交替围住人物，远处的浅蓝让空气往后退。</dd>
+      </dl>
+      <div class="actions">
+        <a class="plain draw-link" href="trace.html?from=wardrobe#guide-04"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹这幅</a>
+        <a class="plain" href="gallery-04.html?look=study#guide">回到展厅 <svg class="icon icon-upper" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a class="plain solo" href="#look-04-study">单独查看 <svg class="icon icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </div></template><template id="plate-05" data-name="拜占庭艺术 · 穹顶下的金雨">
+    <figure style="--theme:#67427b;--tint:#f6eed9">
+      <img src="assets/guide/05-story.webp" width="1024" height="1536" alt="穹顶和金色镶嵌下，Graphtea 戴冠、持权杖正面而立，紫袍上缀着长串珍珠。" fetchpriority="high" decoding="async">
+      <button type="button" class="expand" aria-label="放大造型 · 穹顶下的金雨" data-full="assets/guide/05-story.webp" data-title="穹顶下的金雨"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大造型</span></button>
+    </figure>
+    <div class="design" style="--theme:#67427b;--tint:#f6eed9">
+      <h2>穹顶下的金雨</h2>
+      <p class="look-date">拜占庭艺术 <span>·</span> 约 330 – 1453 年</p>
+      <p class="concept">穹顶的中心、王冠与长衣正中的饰带排在一条线上。张开的翼和对称的衣褶把正面凝视向两边延展。</p>
+      <ul class="swatches" aria-label="造型配色"><li><i style="--swatch:#532570" title="#532570"></i>帝紫</li><li><i style="--swatch:#a06a91" title="#a06a91"></i>紫锦</li><li><i style="--swatch:#dfad54" title="#dfad54"></i>金地</li><li><i style="--swatch:#f8e6cf" title="#f8e6cf"></i>珍珠</li><li><i style="--swatch:#8a374a" title="#8a374a"></i>榴红</li></ul>
+      <dl>
+        <dt>服饰结构</dt><dd>长袍外罩宽大的紫色礼服，正中的金饰带从领口垂到脚边，双侧衣缘与袖口重复圆形纹章。</dd>
+        <dt>材质装饰</dt><dd>珍珠串、宝石与碎金底交错铺开。让每颗小珠都保留独立的亮点，回应镶嵌工艺。</dd>
+        <dt>色彩来源</dt><dd>以穹顶的金地衬深紫，象牙色珠串把深浅两端连起，红色宝石落在中轴上。</dd>
+      </dl>
+      <div class="actions">
+        <a class="plain draw-link" href="trace.html?from=wardrobe#guide-05-story"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹这幅</a>
+        <a class="plain" href="gallery-05.html#guide">回到展厅 <svg class="icon icon-upper" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a class="plain solo" href="#look-05">单独查看 <svg class="icon icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </div></template><template id="plate-05-study" data-name="拜占庭艺术 · 金地上的献礼">
+    <figure style="--theme:#67427b;--tint:#f6eed9">
+      <img src="assets/guide/05.webp" width="1024" height="1536" alt="由金色和紫色小方块拼成的 Graphtea 双手捧着绿色小盒，身后有成圈的金光。" fetchpriority="high" decoding="async">
+      <button type="button" class="expand" aria-label="放大造型 · 金地上的献礼" data-full="assets/guide/05.webp" data-title="金地上的献礼"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大造型</span></button>
+    </figure>
+    <div class="design" style="--theme:#67427b;--tint:#f6eed9">
+      <h2>金地上的献礼</h2>
+      <p class="look-date">拜占庭艺术 <span>·</span> 约 330 – 1453 年</p>
+      <p class="concept">把整幅肖像看作一张镶嵌图。方块到了鼻梁、翅骨和衣褶旁，各自沿着不同方向拐弯。</p>
+      <ul class="swatches" aria-label="造型配色"><li><i style="--swatch:#d5a443" title="#d5a443"></i>金地</li><li><i style="--swatch:#6d4587" title="#6d4587"></i>帝紫</li><li><i style="--swatch:#397b69" title="#397b69"></i>翠绿</li><li><i style="--swatch:#efe0cb" title="#efe0cb"></i>珠白</li><li><i style="--swatch:#734b35" title="#734b35"></i>褐石</li></ul>
+      <dl>
+        <dt>服饰结构</dt><dd>一枚圆形肩扣拢住紫色披风，衣缘和袖口以宝石带压出重量。</dd>
+        <dt>材质装饰</dt><dd>发丝分解成细小石片，珍珠和金扣则靠集中的高光重新聚拢。</dd>
+        <dt>色彩来源</dt><dd>金色铺满背景，紫色向内围合，祖母绿把视线带到手中的器物上。</dd>
+      </dl>
+      <div class="actions">
+        <a class="plain draw-link" href="trace.html?from=wardrobe#guide-05"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹这幅</a>
+        <a class="plain" href="gallery-05.html?look=study#guide">回到展厅 <svg class="icon icon-upper" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a class="plain solo" href="#look-05-study">单独查看 <svg class="icon icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </div></template><template id="plate-06" data-name="罗曼式艺术 · 回廊里的读书人">
+    <figure style="--theme:#70503a;--tint:#f3eee4">
+      <img src="assets/guide/06-story.webp" width="1024" height="1536" alt="Graphtea 在修道院半圆拱廊中翻阅饰金书册，深蓝斗篷罩着一件绣有小拱门的浅色长袍。" fetchpriority="high" decoding="async">
+      <button type="button" class="expand" aria-label="放大造型 · 回廊里的读书人" data-full="assets/guide/06-story.webp" data-title="回廊里的读书人"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大造型</span></button>
+    </figure>
+    <div class="design" style="--theme:#70503a;--tint:#f3eee4">
+      <h2>回廊里的读书人</h2>
+      <p class="look-date">罗曼式艺术 <span>·</span> 约 1000 – 1200 年</p>
+      <p class="concept">长袍下摆重复小小的圆拱。读完一列纹样，再抬头看修道院回廊，眼睛已经熟悉了下一步的节奏。</p>
+      <ul class="swatches" aria-label="造型配色"><li><i style="--swatch:#344059" title="#344059"></i>墨蓝</li><li><i style="--swatch:#99513d" title="#99513d"></i>砖红</li><li><i style="--swatch:#d0a86c" title="#d0a86c"></i>黄铜</li><li><i style="--swatch:#e9d2aa" title="#e9d2aa"></i>皮纸</li><li><i style="--swatch:#7b694f" title="#7b694f"></i>风化石</li></ul>
+      <dl>
+        <dt>服饰结构</dt><dd>朴素长衣外披深蓝斗篷，用结形胸针扣住。腰侧垂着能装书卷的小皮囊。</dd>
+        <dt>材质装饰</dt><dd>书皮压出金色纹章，织带上绣着简短的人物与动物故事，石柱头则留住了叶子的形状。</dd>
+        <dt>色彩来源</dt><dd>深蓝取自书页的装饰，赭红沿袖口和衣摆重复，浅米色留给日照下的布料与石头。</dd>
+      </dl>
+      <div class="actions">
+        <a class="plain draw-link" href="trace.html?from=wardrobe#guide-06-story"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹这幅</a>
+        <a class="plain" href="gallery-06.html#guide">回到展厅 <svg class="icon icon-upper" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a class="plain solo" href="#look-06">单独查看 <svg class="icon icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </div></template><template id="plate-06-study" data-name="罗曼式艺术 · 拱下的守书人">
+    <figure style="--theme:#70503a;--tint:#f3eee4">
+      <img src="assets/guide/06.webp" width="1024" height="1536" alt="Graphtea 坐在有兽纹和叶饰的半圆拱中，举起一手，另一手按着红色书册。" fetchpriority="high" decoding="async">
+      <button type="button" class="expand" aria-label="放大造型 · 拱下的守书人" data-full="assets/guide/06.webp" data-title="拱下的守书人"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大造型</span></button>
+    </figure>
+    <div class="design" style="--theme:#70503a;--tint:#f3eee4">
+      <h2>拱下的守书人</h2>
+      <p class="look-date">罗曼式艺术 <span>·</span> 约 1000 – 1200 年</p>
+      <p class="concept">假如她也刻在一块石头上，龙角会顶到哪里？两翼顺着圆拱展开，尾端卷入下方的叶蔓。</p>
+      <ul class="swatches" aria-label="造型配色"><li><i style="--swatch:#d5b795" title="#d5b795"></i>石灰岩</li><li><i style="--swatch:#895637" title="#895637"></i>褐石</li><li><i style="--swatch:#786689" title="#786689"></i>残蓝</li><li><i style="--swatch:#ad5740" title="#ad5740"></i>铁红</li><li><i style="--swatch:#eed6bc" title="#eed6bc"></i>亮边</li></ul>
+      <dl>
+        <dt>服饰结构</dt><dd>宽袖长衣叠在膝前，带纹从肩扣垂直到书封下。</dd>
+        <dt>材质装饰</dt><dd>石刻质感统一了布料、翅膜与皮革，残留的彩色让人想起雕刻也曾着色。</dd>
+        <dt>色彩来源</dt><dd>浅石灰色围出主体，残蓝和铁红把雕花分成几层。</dd>
+      </dl>
+      <div class="actions">
+        <a class="plain draw-link" href="trace.html?from=wardrobe#guide-06"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹这幅</a>
+        <a class="plain" href="gallery-06.html?look=study#guide">回到展厅 <svg class="icon icon-upper" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a class="plain solo" href="#look-06-study">单独查看 <svg class="icon icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </div></template><template id="plate-07" data-name="哥特式艺术 · 把窗上的光穿在身上">
+    <figure style="--theme:#234d84;--tint:#edf0f8">
+      <img src="assets/guide/07-story.webp" width="1024" height="1536" alt="Graphtea 在高窗投下的彩光里抬手，翅膀如彩色玻璃，白色衣裙上嵌着成排的尖拱窗。" fetchpriority="high" decoding="async">
+      <button type="button" class="expand" aria-label="放大造型 · 把窗上的光穿在身上" data-full="assets/guide/07-story.webp" data-title="把窗上的光穿在身上"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大造型</span></button>
+    </figure>
+    <div class="design" style="--theme:#234d84;--tint:#edf0f8">
+      <h2>把窗上的光穿在身上</h2>
+      <p class="look-date">哥特式艺术 <span>·</span> 约 1140 – 1500 年</p>
+      <p class="concept">她抬手去接穿过玫瑰窗的光。翼骨像窗格，裙褶像尖拱，透亮的色片从墙面走到了身上。</p>
+      <ul class="swatches" aria-label="造型配色"><li><i style="--swatch:#463876" title="#463876"></i>靛紫</li><li><i style="--swatch:#746bb4" title="#746bb4"></i>窗蓝</li><li><i style="--swatch:#a66aab" title="#a66aab"></i>紫晶</li><li><i style="--swatch:#b83e66" title="#b83e66"></i>玫红</li><li><i style="--swatch:#ebe2f7" title="#ebe2f7"></i>银白</li></ul>
+      <dl>
+        <dt>服饰结构</dt><dd>修长的裙片向下放开，尖拱形嵌片沿长裙一层层上升。抬起的手和张开的翼延续建筑的上行线。</dd>
+        <dt>材质装饰</dt><dd>银丝模拟铅条的分隔，薄纱与半透明翼膜接住彩窗反光，垂坠的小宝石落在几处交点。</dd>
+        <dt>色彩来源</dt><dd>冷紫来自玻璃的投影，洋红点在细格中，银白的空隙让最深的紫蓝看起来更加透亮。</dd>
+      </dl>
+      <div class="actions">
+        <a class="plain draw-link" href="trace.html?from=wardrobe#guide-07-story"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹这幅</a>
+        <a class="plain" href="gallery-07.html#guide">回到展厅 <svg class="icon icon-upper" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a class="plain solo" href="#look-07">单独查看 <svg class="icon icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </div></template><template id="plate-07-study" data-name="哥特式艺术 · 百合与铅线">
+    <figure style="--theme:#234d84;--tint:#edf0f8">
+      <img src="assets/guide/07.webp" width="1024" height="1536" alt="彩窗似的 Graphtea 手持白色百合，红色披风覆在蓝色长裙上方。" fetchpriority="high" decoding="async">
+      <button type="button" class="expand" aria-label="放大造型 · 百合与铅线" data-full="assets/guide/07.webp" data-title="百合与铅线"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大造型</span></button>
+    </figure>
+    <div class="design" style="--theme:#234d84;--tint:#edf0f8">
+      <h2>百合与铅线</h2>
+      <p class="look-date">哥特式艺术 <span>·</span> 约 1140 – 1500 年</p>
+      <p class="concept">把蓝袍当作一扇能透光的窗。眼睛先认出红和蓝，再沿着接缝寻找袖口与折叠的衣摆。</p>
+      <ul class="swatches" aria-label="造型配色"><li><i style="--swatch:#252666" title="#252666"></i>深蓝</li><li><i style="--swatch:#96203a" title="#96203a"></i>红宝石</li><li><i style="--swatch:#d4a448" title="#d4a448"></i>琥珀</li><li><i style="--swatch:#e5d7ec" title="#e5d7ec"></i>百合白</li><li><i style="--swatch:#24172f" title="#24172f"></i>铅黑</li></ul>
+      <dl>
+        <dt>服饰结构</dt><dd>窄袖外垂下宽阔的披风，腰带和肩扣把大片红蓝隔开。</dd>
+        <dt>材质装饰</dt><dd>不规则色片拼成发丝与翅膜，粗线定轮廓，五官由细线收束。</dd>
+        <dt>色彩来源</dt><dd>深蓝占据最长的竖向区域，红衣引出两臂，白百合把亮处带回脸边。</dd>
+      </dl>
+      <div class="actions">
+        <a class="plain draw-link" href="trace.html?from=wardrobe#guide-07"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹这幅</a>
+        <a class="plain" href="gallery-07.html?look=study#guide">回到展厅 <svg class="icon icon-upper" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a class="plain solo" href="#look-07-study">单独查看 <svg class="icon icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </div></template><template id="plate-08" data-name="文艺复兴 · 给翅膀量一量">
+    <figure style="--theme:#365b57;--tint:#f4f0e5">
+      <img src="assets/guide/08-story.webp" width="1024" height="1536" alt="Graphtea 身穿绣有玫瑰的深蓝长裙，展示圆规与一张龙翼结构图，窗外是佛罗伦萨的穹顶。" fetchpriority="high" decoding="async">
+      <button type="button" class="expand" aria-label="放大造型 · 给翅膀量一量" data-full="assets/guide/08-story.webp" data-title="给翅膀量一量"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大造型</span></button>
+    </figure>
+    <div class="design" style="--theme:#365b57;--tint:#f4f0e5">
+      <h2>给翅膀量一量</h2>
+      <p class="look-date">文艺复兴 <span>·</span> 约 1400 – 1600 年</p>
+      <p class="concept">把龙翼当成可以观察、拆分和记录的结构。左边的圆规、右边的图纸与身后的翼，讲的是同一份好奇心。</p>
+      <ul class="swatches" aria-label="造型配色"><li><i style="--swatch:#272f5a" title="#272f5a"></i>群青</li><li><i style="--swatch:#983f37" title="#983f37"></i>陶红</li><li><i style="--swatch:#c08978" title="#c08978"></i>蔷薇</li><li><i style="--swatch:#d4ac62" title="#d4ac62"></i>绣金</li><li><i style="--swatch:#edd6b8" title="#edd6b8"></i>绘图纸</li></ul>
+      <dl>
+        <dt>服饰结构</dt><dd>深蓝方领长裙与切口泡袖勾出紧凑上身，下摆露出暖白内裙。细链围在腰间，结纹章在两片裙襟相接处。</dd>
+        <dt>材质装饰</dt><dd>用有光泽的织锦表现金线和蔷薇。纸面薄而平，画在上面的翼骨像一份工作笔记。</dd>
+        <dt>色彩来源</dt><dd>群青与陶红从室内延续到远处的城市。象牙色纸张是暗色衣裙前的一小片亮面。</dd>
+      </dl>
+      <div class="actions">
+        <a class="plain draw-link" href="trace.html?from=wardrobe#guide-08-story"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹这幅</a>
+        <a class="plain" href="gallery-08.html#guide">回到展厅 <svg class="icon icon-upper" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a class="plain solo" href="#look-08">单独查看 <svg class="icon icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </div></template><template id="plate-08-study" data-name="文艺复兴 · 度量一座城">
+    <figure style="--theme:#365b57;--tint:#f4f0e5">
+      <img src="assets/guide/08.webp" width="1024" height="1536" alt="Graphtea 披着蓝色绣金斗篷，以圆规在纸上测量，身后拱门通向一片河谷。" fetchpriority="high" decoding="async">
+      <button type="button" class="expand" aria-label="放大造型 · 度量一座城" data-full="assets/guide/08.webp" data-title="度量一座城"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大造型</span></button>
+    </figure>
+    <div class="design" style="--theme:#365b57;--tint:#f4f0e5">
+      <h2>度量一座城</h2>
+      <p class="look-date">文艺复兴 <span>·</span> 约 1400 – 1600 年</p>
+      <p class="concept">顺着圆规两脚看向纸面，再抬头望向桥和山。前景的工具、人物与远处风景分出三层。</p>
+      <ul class="swatches" aria-label="造型配色"><li><i style="--swatch:#822d30" title="#822d30"></i>酒红</li><li><i style="--swatch:#354a76" title="#354a76"></i>群青</li><li><i style="--swatch:#b28c53" title="#b28c53"></i>旧金</li><li><i style="--swatch:#ecdbba" title="#ecdbba"></i>纸色</li><li><i style="--swatch:#909c92" title="#909c92"></i>山雾</li></ul>
+      <dl>
+        <dt>服饰结构</dt><dd>方领、束身上衣与开衩泡袖层层露出浅色内衫。</dd>
+        <dt>材质装饰</dt><dd>绒面吸住暗色，缎带与金线反光，羊皮纸铺开一块平坦的亮面。</dd>
+        <dt>色彩来源</dt><dd>酒红和群青把人物放在前景，山色逐步变冷变淡。</dd>
+      </dl>
+      <div class="actions">
+        <a class="plain draw-link" href="trace.html?from=wardrobe#guide-08"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹这幅</a>
+        <a class="plain" href="gallery-08.html?look=study#guide">回到展厅 <svg class="icon icon-upper" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a class="plain solo" href="#look-08-study">单独查看 <svg class="icon icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </div></template><template id="plate-09" data-name="样式主义 · 镜前的螺旋">
+    <figure style="--theme:#63507a;--tint:#f1eaf2">
+      <img src="assets/guide/09-story.webp" width="1024" height="1536" alt="Graphtea 在旋梯前回身，手持椭圆镜，浅紫长裙和银发沿着修长身形回旋。" fetchpriority="high" decoding="async">
+      <button type="button" class="expand" aria-label="放大造型 · 镜前的螺旋" data-full="assets/guide/09-story.webp" data-title="镜前的螺旋"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大造型</span></button>
+    </figure>
+    <div class="design" style="--theme:#63507a;--tint:#f1eaf2">
+      <h2>镜前的螺旋</h2>
+      <p class="look-date">样式主义 <span>·</span> 约 1520 – 1600 年</p>
+      <p class="concept">让阶梯盘旋，镜面倾斜，身体从肩到足尖也微微扭转。你会先看到一条连续的长弧，然后才想起量一量它的比例。</p>
+      <ul class="swatches" aria-label="造型配色"><li><i style="--swatch:#85619a" title="#85619a"></i>紫罗兰</li><li><i style="--swatch:#c0a1d2" title="#c0a1d2"></i>丁香</li><li><i style="--swatch:#d98bac" title="#d98bac"></i>蔷薇</li><li><i style="--swatch:#ded0be" title="#ded0be"></i>淡金</li><li><i style="--swatch:#665568" title="#665568"></i>紫灰</li></ul>
+      <dl>
+        <dt>服饰结构</dt><dd>小巧的泡袖向下接层层长纱，腰线收紧后，分片的裙摆向两个方向旋开。</dd>
+        <dt>材质装饰</dt><dd>细金线在淡紫色锦缎上绕行，珍珠链沿腰胯垂下。小椭圆镜让视线再次偏离身体中轴。</dd>
+        <dt>色彩来源</dt><dd>丁香紫与粉红相近，阶梯的冷灰悄悄插进其间，最亮的一块在镜子里。</dd>
+      </dl>
+      <div class="actions">
+        <a class="plain draw-link" href="trace.html?from=wardrobe#guide-09-story"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹这幅</a>
+        <a class="plain" href="gallery-09.html#guide">回到展厅 <svg class="icon icon-upper" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a class="plain solo" href="#look-09">单独查看 <svg class="icon icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </div></template><template id="plate-09-study" data-name="样式主义 · 一卷蔷薇">
+    <figure style="--theme:#63507a;--tint:#f1eaf2">
+      <img src="assets/guide/09.webp" width="1024" height="1536" alt="Graphtea 身着粉红织锦长裙，两手在身前拿书，珍珠与细链从腰间垂下。" fetchpriority="high" decoding="async">
+      <button type="button" class="expand" aria-label="放大造型 · 一卷蔷薇" data-full="assets/guide/09.webp" data-title="一卷蔷薇"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大造型</span></button>
+    </figure>
+    <div class="design" style="--theme:#63507a;--tint:#f1eaf2">
+      <h2>一卷蔷薇</h2>
+      <p class="look-date">样式主义 <span>·</span> 约 1520 – 1600 年</p>
+      <p class="concept">用正面相对的身体衬出头颈的侧倾。书角、腰链和龙尾接力画出一条偏移的曲线。</p>
+      <ul class="swatches" aria-label="造型配色"><li><i style="--swatch:#bd7777" title="#bd7777"></i>蔷薇</li><li><i style="--swatch:#ded0bb" title="#ded0bb"></i>珍珠</li><li><i style="--swatch:#9699ae" title="#9699ae"></i>雾蓝</li><li><i style="--swatch:#505848" title="#505848"></i>苔绿</li><li><i style="--swatch:#925c43" title="#925c43"></i>古铜</li></ul>
+      <dl>
+        <dt>服饰结构</dt><dd>方领拉宽两肩，短泡袖下接修长的贴身袖，双手在腰下合拢。</dd>
+        <dt>材质装饰</dt><dd>织锦里的缠枝花纹随裙面弯曲，珍珠和绿石钉住几处亮点。</dd>
+        <dt>色彩来源</dt><dd>灰绿墙面衬出偏冷的粉红，裙边一抹雾蓝让暖色缓下来。</dd>
+      </dl>
+      <div class="actions">
+        <a class="plain draw-link" href="trace.html?from=wardrobe#guide-09"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹这幅</a>
+        <a class="plain" href="gallery-09.html?look=study#guide">回到展厅 <svg class="icon icon-upper" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a class="plain solo" href="#look-09-study">单独查看 <svg class="icon icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </div></template><template id="plate-10" data-name="巴洛克艺术 · 帷幕拉开的一刻">
+    <figure style="--theme:#803333;--tint:#f6eadf">
+      <img src="assets/guide/10-story.webp" width="1024" height="1536" alt="红色帷幕下，Graphtea 一手托着打开的书，另一手伸向从高处照下的金色光束。" fetchpriority="high" decoding="async">
+      <button type="button" class="expand" aria-label="放大造型 · 帷幕拉开的一刻" data-full="assets/guide/10-story.webp" data-title="帷幕拉开的一刻"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大造型</span></button>
+    </figure>
+    <div class="design" style="--theme:#803333;--tint:#f6eadf">
+      <h2>帷幕拉开的一刻</h2>
+      <p class="look-date">巴洛克艺术 <span>·</span> 约 1600 – 1750 年</p>
+      <p class="concept">一道斜光从右上角冲入，穿过举起的指尖，再落到左边的书页。身体顺着这道光旋转，披帛向反方向翻涌。</p>
+      <ul class="swatches" aria-label="造型配色"><li><i style="--swatch:#851c25" title="#851c25"></i>幕红</li><li><i style="--swatch:#22213c" title="#22213c"></i>夜蓝</li><li><i style="--swatch:#d69a43" title="#d69a43"></i>金箔</li><li><i style="--swatch:#f3d2aa" title="#f3d2aa"></i>暖白</li><li><i style="--swatch:#3a1b1b" title="#3a1b1b"></i>绒影</li></ul>
+      <dl>
+        <dt>服饰结构</dt><dd>紧身上衣收住腰部，两侧堆起红蓝礼裙，宽大的花边袖口框住手势。</dd>
+        <dt>材质装饰</dt><dd>金色卷叶随绒布起伏，蕾丝边被照得近乎透明，实心的重布与透光的翼膜轮流接住亮光。</dd>
+        <dt>色彩来源</dt><dd>暗红帷幕和群青裙面铺开大块暗部，只把奶油白和灿金留给正要发生的事。</dd>
+      </dl>
+      <div class="actions">
+        <a class="plain draw-link" href="trace.html?from=wardrobe#guide-10-story"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹这幅</a>
+        <a class="plain" href="gallery-10.html#guide">回到展厅 <svg class="icon icon-upper" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a class="plain solo" href="#look-10">单独查看 <svg class="icon icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </div></template><template id="plate-10-study" data-name="巴洛克艺术 · 镜中微火">
+    <figure style="--theme:#803333;--tint:#f6eadf">
+      <img src="assets/guide/10.webp" width="1024" height="1536" alt="Graphtea 手持烛台，另一手掀起暗红帷幕。桌上摊开一本书，旁边一面小镜反着光。" fetchpriority="high" decoding="async">
+      <button type="button" class="expand" aria-label="放大造型 · 镜中微火" data-full="assets/guide/10.webp" data-title="镜中微火"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大造型</span></button>
+    </figure>
+    <div class="design" style="--theme:#803333;--tint:#f6eadf">
+      <h2>镜中微火</h2>
+      <p class="look-date">巴洛克艺术 <span>·</span> 约 1600 – 1750 年</p>
+      <p class="concept">从抬起的红绒布向下看到火焰，再跟着镜边的高光抵达书页。让最亮的东西决定叙事次序。</p>
+      <ul class="swatches" aria-label="造型配色"><li><i style="--swatch:#2c181b" title="#2c181b"></i>棕黑</li><li><i style="--swatch:#802424" title="#802424"></i>朱红</li><li><i style="--swatch:#bd8152" title="#bd8152"></i>琥珀</li><li><i style="--swatch:#ffdfa0" title="#ffdfa0"></i>烛黄</li><li><i style="--swatch:#e6c9be" title="#e6c9be"></i>暖银</li></ul>
+      <dl>
+        <dt>服饰结构</dt><dd>深色束身衣托起大翻领，开衩衣袖宣告双臂的走向。</dd>
+        <dt>材质装饰</dt><dd>粗糙花边、光亮镜框和厚重天鹅绒接住同一束光，边缘各有软硬。</dd>
+        <dt>色彩来源</dt><dd>棕黑先合并背景与影子，朱红和烛黄从暗部露出来。</dd>
+      </dl>
+      <div class="actions">
+        <a class="plain draw-link" href="trace.html?from=wardrobe#guide-10"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹这幅</a>
+        <a class="plain" href="gallery-10.html?look=study#guide">回到展厅 <svg class="icon icon-upper" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a class="plain solo" href="#look-10-study">单独查看 <svg class="icon icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </div></template><template id="plate-11" data-name="洛可可艺术 · 玫瑰还没喝完茶">
+    <figure style="--theme:#8c4960;--tint:#faedf0">
+      <img src="assets/guide/11-story.webp" width="1024" height="1536" alt="Graphtea 在开满玫瑰的花园里托着茶碟，举起瓷杯，粉蓝礼裙上满是绢花和蕾丝。" fetchpriority="high" decoding="async">
+      <button type="button" class="expand" aria-label="放大造型 · 玫瑰还没喝完茶" data-full="assets/guide/11-story.webp" data-title="玫瑰还没喝完茶"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大造型</span></button>
+    </figure>
+    <div class="design" style="--theme:#8c4960;--tint:#faedf0">
+      <h2>玫瑰还没喝完茶</h2>
+      <p class="look-date">洛可可艺术 <span>·</span> 约 1715 – 1780 年</p>
+      <p class="concept">一只小小的茶杯，引出杯沿、托碟、花环和裙摆上许多不同大小的弧。花园的曲线一直生长到衣服上。</p>
+      <ul class="swatches" aria-label="造型配色"><li><i style="--swatch:#afbfdb" title="#afbfdb"></i>瓷蓝</li><li><i style="--swatch:#e9a8bb" title="#e9a8bb"></i>蔷薇粉</li><li><i style="--swatch:#fff1d7" title="#fff1d7"></i>奶油白</li><li><i style="--swatch:#98ac94" title="#98ac94"></i>浅叶绿</li><li><i style="--swatch:#c89e68" title="#c89e68"></i>描金</li></ul>
+      <dl>
+        <dt>服饰结构</dt><dd>淡蓝外裙在身前分开，露出层层奶白花边。粉色缎带沿裙片收成蝴蝶结，尾端也系着一朵。</dd>
+        <dt>材质装饰</dt><dd>瓷杯用一圈细金边，薄纱用密而轻的小褶，绢花与枝头的玫瑰几乎难以分开。</dd>
+        <dt>色彩来源</dt><dd>瓷蓝、玫瑰粉与奶油白都带着明亮的底色，少量叶绿分散在裙面与远景。</dd>
+      </dl>
+      <div class="actions">
+        <a class="plain draw-link" href="trace.html?from=wardrobe#guide-11-story"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹这幅</a>
+        <a class="plain" href="gallery-11.html#guide">回到展厅 <svg class="icon icon-upper" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a class="plain solo" href="#look-11">单独查看 <svg class="icon icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </div></template><template id="plate-11-study" data-name="洛可可艺术 · 花间私语">
+    <figure style="--theme:#8c4960;--tint:#faedf0">
+      <img src="assets/guide/11.webp" width="1024" height="1536" alt="Graphtea 在花园中侧身微笑，一手拿扇一手持信，浅粉色花边铺满裙摆。" fetchpriority="high" decoding="async">
+      <button type="button" class="expand" aria-label="放大造型 · 花间私语" data-full="assets/guide/11.webp" data-title="花间私语"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大造型</span></button>
+    </figure>
+    <div class="design" style="--theme:#8c4960;--tint:#faedf0">
+      <h2>花间私语</h2>
+      <p class="look-date">洛可可艺术 <span>·</span> 约 1715 – 1780 年</p>
+      <p class="concept">折扇的弧线从脸旁翻出去，沿层叠的袖口落向一封信。尾巴的卷曲与花园的枝叶合在一起。</p>
+      <ul class="swatches" aria-label="造型配色"><li><i style="--swatch:#e4b0af" title="#e4b0af"></i>蔷薇粉</li><li><i style="--swatch:#f3e1cd" title="#f3e1cd"></i>奶油白</li><li><i style="--swatch:#a7b39c" title="#a7b39c"></i>叶绿</li><li><i style="--swatch:#a38695" title="#a38695"></i>丁香灰</li><li><i style="--swatch:#bc925f" title="#bc925f"></i>浅金</li></ul>
+      <dl>
+        <dt>服饰结构</dt><dd>低而宽的领口接到蝴蝶结，裙面用层层花边撑出横向体积。</dd>
+        <dt>材质装饰</dt><dd>轻薄纱袖露出底层粉缎，玫瑰花瓣与珍珠链交替闪光。</dd>
+        <dt>色彩来源</dt><dd>奶油白把蔷薇粉与浅绿接在一起，最深的颜色留在花丛里。</dd>
+      </dl>
+      <div class="actions">
+        <a class="plain draw-link" href="trace.html?from=wardrobe#guide-11"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹这幅</a>
+        <a class="plain" href="gallery-11.html?look=study#guide">回到展厅 <svg class="icon icon-upper" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a class="plain solo" href="#look-11-study">单独查看 <svg class="icon icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </div></template><template id="plate-12" data-name="新古典主义 · 图书馆的晨读">
+    <figure style="--theme:#384c62;--tint:#f0eee7">
+      <img src="assets/guide/12-story.webp" width="1024" height="1536" alt="白裙蓝披帛的 Graphtea 在古典柱廊的藏书室里双手捧读深色书册，身旁有胸像和天球仪。" fetchpriority="high" decoding="async">
+      <button type="button" class="expand" aria-label="放大造型 · 图书馆的晨读" data-full="assets/guide/12-story.webp" data-title="图书馆的晨读"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大造型</span></button>
+    </figure>
+    <div class="design" style="--theme:#384c62;--tint:#f0eee7">
+      <h2>图书馆的晨读</h2>
+      <p class="look-date">新古典主义 <span>·</span> 约 1750 – 1830 年</p>
+      <p class="concept">竖直的廊柱和长裙给画面定下节奏，略斜的书本打破它。试着把身体与左右龙翼一起看作一个稳定的三角。</p>
+      <ul class="swatches" aria-label="造型配色"><li><i style="--swatch:#f5e8d8" title="#f5e8d8"></i>象牙白</li><li><i style="--swatch:#909dc1" title="#909dc1"></i>瓷灰蓝</li><li><i style="--swatch:#314064" title="#314064"></i>书封蓝</li><li><i style="--swatch:#c4a15f" title="#c4a15f"></i>哑金</li><li><i style="--swatch:#92796b" title="#92796b"></i>暖石</li></ul>
+      <dl>
+        <dt>服饰结构</dt><dd>高腰白裙从胸下落到地面，浅蓝披帛从手臂垂下，裙边只留一道纤细的金叶饰。</dd>
+        <dt>材质装饰</dt><dd>柔软织物和纸张面对着石膏胸像与石柱。金属臂环、烫金书封和天球仪在不同距离闪光。</dd>
+        <dt>色彩来源</dt><dd>用石白和灰蓝维持大面积明亮，深色书封将目光集中到她正在读的地方。</dd>
+      </dl>
+      <div class="actions">
+        <a class="plain draw-link" href="trace.html?from=wardrobe#guide-12-story"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹这幅</a>
+        <a class="plain" href="gallery-12.html#guide">回到展厅 <svg class="icon icon-upper" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a class="plain solo" href="#look-12">单独查看 <svg class="icon icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </div></template><template id="plate-12-study" data-name="新古典主义 · 廊下的誓言">
+    <figure style="--theme:#384c62;--tint:#f0eee7">
+      <img src="assets/guide/12.webp" width="1024" height="1536" alt="Graphtea 站在古典石柱间，一手按在心口，另一只手向前递出系红带的卷轴。" fetchpriority="high" decoding="async">
+      <button type="button" class="expand" aria-label="放大造型 · 廊下的誓言" data-full="assets/guide/12.webp" data-title="廊下的誓言"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大造型</span></button>
+    </figure>
+    <div class="design" style="--theme:#384c62;--tint:#f0eee7">
+      <h2>廊下的誓言</h2>
+      <p class="look-date">新古典主义 <span>·</span> 约 1750 – 1830 年</p>
+      <p class="concept">伸出去的手臂与另一只按在胸口的手构成两条明白的方向线。台阶给飘动的衣褶压住重心。</p>
+      <ul class="swatches" aria-label="造型配色"><li><i style="--swatch:#f2e6d5" title="#f2e6d5"></i>象牙白</li><li><i style="--swatch:#9b392a" title="#9b392a"></i>朱红</li><li><i style="--swatch:#8b7e75" title="#8b7e75"></i>石灰</li><li><i style="--swatch:#bd965e" title="#bd965e"></i>浅金</li><li><i style="--swatch:#41393e" title="#41393e"></i>檐影</li></ul>
+      <dl>
+        <dt>服饰结构</dt><dd>高腰白长裙落下密集竖褶，朱红披帛从一肩斜落到对侧腰间。</dd>
+        <dt>材质装饰</dt><dd>细麻般的衣褶与粗石柱相邻，金属扣和封蜡标明动作的起点与终点。</dd>
+        <dt>色彩来源</dt><dd>只在象牙白与石灰之间留下一大块深红，让手中的封卷得到呼应。</dd>
+      </dl>
+      <div class="actions">
+        <a class="plain draw-link" href="trace.html?from=wardrobe#guide-12"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹这幅</a>
+        <a class="plain" href="gallery-12.html?look=study#guide">回到展厅 <svg class="icon icon-upper" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a class="plain solo" href="#look-12-study">单独查看 <svg class="icon icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </div></template><template id="plate-13" data-name="浪漫主义 · 云海的另一边">
+    <figure style="--theme:#36585f;--tint:#edf1eb">
+      <img src="assets/guide/13-story.webp" width="1024" height="1536" alt="Graphtea 穿深蓝旅行裙立在云海上方，手持札记，披风迎风飞扬，远处阳光穿透云层。" fetchpriority="high" decoding="async">
+      <button type="button" class="expand" aria-label="放大造型 · 云海的另一边" data-full="assets/guide/13-story.webp" data-title="云海的另一边"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大造型</span></button>
+    </figure>
+    <div class="design" style="--theme:#36585f;--tint:#edf1eb">
+      <h2>云海的另一边</h2>
+      <p class="look-date">浪漫主义 <span>·</span> 约 1790 – 1850 年</p>
+      <p class="concept">让风向左吹，目光却迎向右侧晨曦。衣摆跟着云雾一起起伏，脚下的一角岩石成了唯一的立足处。</p>
+      <ul class="swatches" aria-label="造型配色"><li><i style="--swatch:#1f2c4f" title="#1f2c4f"></i>旅夜蓝</li><li><i style="--swatch:#59547c" title="#59547c"></i>山紫</li><li><i style="--swatch:#93a8cb" title="#93a8cb"></i>云蓝</li><li><i style="--swatch:#ffd99a" title="#ffd99a"></i>晨曦</li><li><i style="--swatch:#675045" title="#675045"></i>皮革</li></ul>
+      <dl>
+        <dt>服饰结构</dt><dd>深蓝高领旅行裙用宽带束紧，披风扣在肩部，靴尖从翻起的裙摆下露出。腰间带着罗盘，手里握着札记。</dd>
+        <dt>材质装饰</dt><dd>厚呢与皮革吸住阴影，少量刺绣和翼上的薄光被风送到画外。金属罗盘保留一圈硬边。</dd>
+        <dt>色彩来源</dt><dd>群山层层退向偏紫的蓝，日出在最远处留下橙黄，刚好照亮银发边缘。</dd>
+      </dl>
+      <div class="actions">
+        <a class="plain draw-link" href="trace.html?from=wardrobe#guide-13-story"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹这幅</a>
+        <a class="plain" href="gallery-13.html#guide">回到展厅 <svg class="icon icon-upper" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a class="plain solo" href="#look-13">单独查看 <svg class="icon icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </div></template><template id="plate-13-study" data-name="浪漫主义 · 新月之下">
+    <figure style="--theme:#36585f;--tint:#edf1eb">
+      <img src="assets/guide/13.webp" width="1024" height="1536" alt="Graphtea 从高崖侧身望向弯月，披风和长发在风中向左飘，山谷里雾气起伏。" fetchpriority="high" decoding="async">
+      <button type="button" class="expand" aria-label="放大造型 · 新月之下" data-full="assets/guide/13.webp" data-title="新月之下"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大造型</span></button>
+    </figure>
+    <div class="design" style="--theme:#36585f;--tint:#edf1eb">
+      <h2>新月之下</h2>
+      <p class="look-date">浪漫主义 <span>·</span> 约 1790 – 1850 年</p>
+      <p class="concept">让她侧向新月。衣袍的长线从近处起伏的岩石上升起来，树冠向相反的方向伸出，合成一扇窗。</p>
+      <ul class="swatches" aria-label="造型配色"><li><i style="--swatch:#363342" title="#363342"></i>墨蓝</li><li><i style="--swatch:#686484" title="#686484"></i>暮紫</li><li><i style="--swatch:#a08da2" title="#a08da2"></i>烟岚</li><li><i style="--swatch:#f7c688" title="#f7c688"></i>杏黄</li><li><i style="--swatch:#cec0c3" title="#cec0c3"></i>月银</li></ul>
+      <dl>
+        <dt>服饰结构</dt><dd>深色长斗篷裹住身体，肩扣下露出轻薄的宽袖，翼与尾顺着风展开。</dd>
+        <dt>材质装饰</dt><dd>厚呢料的暗面留在山崖上，纱边、银发和翼膜接住天边微光。</dd>
+        <dt>色彩来源</dt><dd>靛蓝与紫灰层层后退，月牙与地平线留有少量杏黄。</dd>
+      </dl>
+      <div class="actions">
+        <a class="plain draw-link" href="trace.html?from=wardrobe#guide-13"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹这幅</a>
+        <a class="plain" href="gallery-13.html?look=study#guide">回到展厅 <svg class="icon icon-upper" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a class="plain solo" href="#look-13-study">单独查看 <svg class="icon icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </div></template><template id="plate-14" data-name="现实主义 · 收割以后">
+    <figure style="--theme:#635431;--tint:#f4eee2">
+      <img src="assets/guide/14-story.webp" width="1024" height="1536" alt="Graphtea 在收割后的田野提着藤篮与几穗麦子，围裙带补丁，远处有人弯腰劳作。" fetchpriority="high" decoding="async">
+      <button type="button" class="expand" aria-label="放大造型 · 收割以后" data-full="assets/guide/14-story.webp" data-title="收割以后"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大造型</span></button>
+    </figure>
+    <div class="design" style="--theme:#635431;--tint:#f4eee2">
+      <h2>收割以后</h2>
+      <p class="look-date">现实主义 <span>·</span> 约 1840 – 1880 年</p>
+      <p class="concept">一边手臂承受篮子的重量，另一边将麦穗拢近胸口。画面为磨旧的围裙和靴子留下了和首饰一样细致的位置。</p>
+      <ul class="swatches" aria-label="造型配色"><li><i style="--swatch:#b28b5f" title="#b28b5f"></i>麦秆</li><li><i style="--swatch:#70482d" title="#70482d"></i>熟褐</li><li><i style="--swatch:#424457" title="#424457"></i>布蓝</li><li><i style="--swatch:#d5b894" title="#d5b894"></i>粗麻</li><li><i style="--swatch:#797056" title="#797056"></i>枯草</li></ul>
+      <dl>
+        <dt>服饰结构</dt><dd>罩在蓝裙外的围裙缝着补丁，宽口袋里露出书角。头巾收起银发，衣袖卷到工作需要的高度。</dd>
+        <dt>材质装饰</dt><dd>粗布的毛边、竹藤的编法、麦芒的方向，都可借短线区分。靴上和衣摆上的尘土让人猜到她走过的路。</dd>
+        <dt>色彩来源</dt><dd>蓝裙的冷色从大片麦黄和土褐中露出。围裙的米色跟尘土接近，受光处略亮。</dd>
+      </dl>
+      <div class="actions">
+        <a class="plain draw-link" href="trace.html?from=wardrobe#guide-14-story"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹这幅</a>
+        <a class="plain" href="gallery-14.html#guide">回到展厅 <svg class="icon icon-upper" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a class="plain solo" href="#look-14">单独查看 <svg class="icon icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </div></template><template id="plate-14-study" data-name="现实主义 · 果园归途">
+    <figure style="--theme:#635431;--tint:#f4eee2">
+      <img src="assets/guide/14.webp" width="1024" height="1536" alt="Graphtea 卷起袖子，双手提着装满苹果的藤篮走在泥泞的乡间小路上。" fetchpriority="high" decoding="async">
+      <button type="button" class="expand" aria-label="放大造型 · 果园归途" data-full="assets/guide/14.webp" data-title="果园归途"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大造型</span></button>
+    </figure>
+    <div class="design" style="--theme:#635431;--tint:#f4eee2">
+      <h2>果园归途</h2>
+      <p class="look-date">现实主义 <span>·</span> 约 1840 – 1880 年</p>
+      <p class="concept">双手提起果篮，肩膀一低，躯干朝前压。重量通过手腕、前臂和弯腰的角度来表达。</p>
+      <ul class="swatches" aria-label="造型配色"><li><i style="--swatch:#745134" title="#745134"></i>藤褐</li><li><i style="--swatch:#b99b7e" title="#b99b7e"></i>麻布</li><li><i style="--swatch:#534a47" title="#534a47"></i>烟灰</li><li><i style="--swatch:#99432d" title="#99432d"></i>果红</li><li><i style="--swatch:#646241" title="#646241"></i>田绿</li></ul>
+      <dl>
+        <dt>服饰结构</dt><dd>宽袖卷到手肘，深色背心压着粗布衬衣，围裙和裙摆沾着泥色。</dd>
+        <dt>材质装饰</dt><dd>篮沿粗硬的编织与薄旧的衣料相邻，笔触刻意留下边角。</dd>
+        <dt>色彩来源</dt><dd>泥褐、麻白与灰天连成一片，果皮有一簇最醒目的红。</dd>
+      </dl>
+      <div class="actions">
+        <a class="plain draw-link" href="trace.html?from=wardrobe#guide-14"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹这幅</a>
+        <a class="plain" href="gallery-14.html?look=study#guide">回到展厅 <svg class="icon icon-upper" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a class="plain solo" href="#look-14-study">单独查看 <svg class="icon icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </div></template><template id="plate-15" data-name="印象主义 · 塞纳河畔的午后">
+    <figure style="--theme:#3a536e;--tint:#ebf0f4">
+      <img src="assets/guide/15-story.webp" width="1024" height="1536" alt="Graphtea 在河岸撑着白色阳伞回身，浅色裙摆映着蓝影，草丛里放着便携画箱和调色板。" fetchpriority="high" decoding="async">
+      <button type="button" class="expand" aria-label="放大造型 · 塞纳河畔的午后" data-full="assets/guide/15-story.webp" data-title="塞纳河畔的午后"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大造型</span></button>
+    </figure>
+    <div class="design" style="--theme:#3a536e;--tint:#ebf0f4">
+      <h2>塞纳河畔的午后</h2>
+      <p class="look-date">印象主义 <span>·</span> 约 1860 – 1890 年代</p>
+      <p class="concept">白伞挡住直射的阳光，裙子却接住河面与天空。画面下角的画箱提示她刚从写生的位置站起来。</p>
+      <ul class="swatches" aria-label="造型配色"><li><i style="--swatch:#fff1ce" title="#fff1ce"></i>日光白</li><li><i style="--swatch:#76a8db" title="#76a8db"></i>河蓝</li><li><i style="--swatch:#b5b1db" title="#b5b1db"></i>影紫</li><li><i style="--swatch:#8eae62" title="#8eae62"></i>草绿</li><li><i style="--swatch:#e36649" title="#e36649"></i>花红</li></ul>
+      <dl>
+        <dt>服饰结构</dt><dd>草帽下系着浅蓝缎带，层层白色日装在腰后束起。裙摆、伞沿与尾巴共同画出风的走向。</dd>
+        <dt>材质装饰</dt><dd>阳伞接缝以细线标出，薄纱下摆化成断断续续的小亮斑，和水面的反光用同一种笔触。</dd>
+        <dt>色彩来源</dt><dd>把伞下的蓝紫同阳光里的淡黄放在一起。画面四处都有白色，每一处都从邻近的花、水和天借来一点颜色。</dd>
+      </dl>
+      <div class="actions">
+        <a class="plain draw-link" href="trace.html?from=wardrobe#guide-15-story"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹这幅</a>
+        <a class="plain" href="gallery-15.html#guide">回到展厅 <svg class="icon icon-upper" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a class="plain solo" href="#look-15">单独查看 <svg class="icon icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </div></template><template id="plate-15-study" data-name="印象主义 · 风吹过白裙">
+    <figure style="--theme:#3a536e;--tint:#ebf0f4">
+      <img src="assets/guide/15.webp" width="1024" height="1536" alt="Graphtea 撑着浅绿色阳伞回望，白色裙褶间闪着蓝紫与金色，身后是开着红花的草坡。" fetchpriority="high" decoding="async">
+      <button type="button" class="expand" aria-label="放大造型 · 风吹过白裙" data-full="assets/guide/15.webp" data-title="风吹过白裙"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大造型</span></button>
+    </figure>
+    <div class="design" style="--theme:#3a536e;--tint:#ebf0f4">
+      <h2>风吹过白裙</h2>
+      <p class="look-date">印象主义 <span>·</span> 约 1860 – 1890 年代</p>
+      <p class="concept">低视点把她托向天空。试着眯眼，看看哪几处蓝色把云、白发与衣褶连在一起。</p>
+      <ul class="swatches" aria-label="造型配色"><li><i style="--swatch:#f9e6c6" title="#f9e6c6"></i>暖白</li><li><i style="--swatch:#b9d1bd" title="#b9d1bd"></i>薄荷绿</li><li><i style="--swatch:#8cabe2" title="#8cabe2"></i>晴空蓝</li><li><i style="--swatch:#8783c0" title="#8783c0"></i>影紫</li><li><i style="--swatch:#d66043" title="#d66043"></i>罂粟红</li></ul>
+      <dl>
+        <dt>服饰结构</dt><dd>高领日装的层层褶边被风掀起，腰间系着长长的蓝紫绸带。伞面在角后撑开一片阴凉，映出发丝的亮边。</dd>
+        <dt>材质装饰</dt><dd>薄纱边缘用碎笔，绸带用宽笔。腰间的结纹章和坠饰保留了细而清楚的轮廓，让眼睛有一处能停下来。</dd>
+        <dt>色彩来源</dt><dd>受光处接近奶黄，背光处偏蓝紫。裙上很少出现成片的纯白，正如莫奈雪地里的阴影。</dd>
+      </dl>
+      <div class="actions">
+        <a class="plain draw-link" href="trace.html?from=wardrobe#guide-15"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹这幅</a>
+        <a class="plain" href="gallery-15.html?look=study#guide">回到展厅 <svg class="icon icon-upper" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a class="plain solo" href="#look-15-study">单独查看 <svg class="icon icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </div></template><template id="plate-16" data-name="后印象主义 · 把星星画到裙摆上">
+    <figure style="--theme:#294d82;--tint:#f7f0d5">
+      <img src="assets/guide/16-story.webp" width="1024" height="1536" alt="星光下的 Graphtea 拿着调色板和画笔，蓝裙上的旋涡接向天空，身旁有画架与向日葵。" fetchpriority="high" decoding="async">
+      <button type="button" class="expand" aria-label="放大造型 · 把星星画到裙摆上" data-full="assets/guide/16-story.webp" data-title="把星星画到裙摆上"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大造型</span></button>
+    </figure>
+    <div class="design" style="--theme:#294d82;--tint:#f7f0d5">
+      <h2>把星星画到裙摆上</h2>
+      <p class="look-date">后印象主义 <span>·</span> 约 1886 – 1905 年</p>
+      <p class="concept">她举起的笔尖和远处的星星短暂重合。旋涡从夜空移到裙面，画布、衣料与风景之间可以来回走动。</p>
+      <ul class="swatches" aria-label="造型配色"><li><i style="--swatch:#16245b" title="#16245b"></i>夜蓝</li><li><i style="--swatch:#3156bb" title="#3156bb"></i>钴蓝</li><li><i style="--swatch:#f0b82c" title="#f0b82c"></i>向日葵</li><li><i style="--swatch:#d47826" title="#d47826"></i>暖橙</li><li><i style="--swatch:#dad0ed" title="#dad0ed"></i>星银</li></ul>
+      <dl>
+        <dt>服饰结构</dt><dd>短泡袖与束腰围住上身，金黄宽带系在结纹章下。层叠的深蓝裙摆露出橙色衬里，发间别着向日葵。</dd>
+        <dt>材质装饰</dt><dd>以厚重笔迹画出流动的织物与花瓣，鳞片上的亮边则顺龙尾一片片转弯。</dd>
+        <dt>色彩来源</dt><dd>群青、钴蓝与明黄组成反差很强的大片颜色。绸带、花朵和天空的星点反复照应。</dd>
+      </dl>
+      <div class="actions">
+        <a class="plain draw-link" href="trace.html?from=wardrobe#guide-16-story"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹这幅</a>
+        <a class="plain" href="gallery-16.html#guide">回到展厅 <svg class="icon icon-upper" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a class="plain solo" href="#look-16">单独查看 <svg class="icon icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </div></template><template id="plate-16-study" data-name="后印象主义 · 麦浪中的回身">
+    <figure style="--theme:#294d82;--tint:#f7f0d5">
+      <img src="assets/guide/16.webp" width="1024" height="1536" alt="Graphtea 怀抱向日葵从金色麦浪中回头，草帽垂在背后，深蓝裙摆和龙尾顺风卷起。" fetchpriority="high" decoding="async">
+      <button type="button" class="expand" aria-label="放大造型 · 麦浪中的回身" data-full="assets/guide/16.webp" data-title="麦浪中的回身"><svg class="icon icon-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M4 10V4h6m4 16h6v-6"/></svg><span>放大造型</span></button>
+    </figure>
+    <div class="design" style="--theme:#294d82;--tint:#f7f0d5">
+      <h2>麦浪中的回身</h2>
+      <p class="look-date">后印象主义 <span>·</span> 约 1886 – 1905 年</p>
+      <p class="concept">让龙尾的长弧接上衣裙，再接上麦浪。短笔一簇簇改变方向，从脚下的金色一路走到云端。</p>
+      <ul class="swatches" aria-label="造型配色"><li><i style="--swatch:#2345a1" title="#2345a1"></i>钴蓝</li><li><i style="--swatch:#ecae2e" title="#ecae2e"></i>麦金</li><li><i style="--swatch:#ffdb7a" title="#ffdb7a"></i>浅黄</li><li><i style="--swatch:#7163a5" title="#7163a5"></i>鸢尾</li><li><i style="--swatch:#37663c" title="#37663c"></i>柏绿</li></ul>
+      <dl>
+        <dt>服饰结构</dt><dd>白色宽袖衬衣扎进深蓝长裙，草帽落在背后，肩上搭着金色围巾。</dd>
+        <dt>材质装饰</dt><dd>帽檐、银鳞与向日葵都留下分明笔痕，转向不同就能分清表面。</dd>
+        <dt>色彩来源</dt><dd>钴蓝与金黄争夺画面，银紫的头发把两种强色稍稍隔开。</dd>
+      </dl>
+      <div class="actions">
+        <a class="plain draw-link" href="trace.html?from=wardrobe#guide-16"><svg class="icon icon-nib" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹这幅</a>
+        <a class="plain" href="gallery-16.html?look=study#guide">回到展厅 <svg class="icon icon-upper" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a class="plain solo" href="#look-16-study">单独查看 <svg class="icon icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </div></template>
+   </main>
+  <footer><div class="wrap footer-inner">
+    <a class="brand" href="index.html" title="Graphtea’s Art Journey 首页">
+  <img src="assets/emblem.svg" width="54" height="52" alt="">
+  <span lang="en">Graphtea’s <small>Art Journey</small></span></a>
+    <p>与龙娘一起，穿越人类的审美长河。</p>
+    <nav aria-label="更多信息"><a href="journal.html">巡礼手册</a><a href="sources.html">图源与参考</a>
+    <a href="#top">返回顶部 <svg class="icon icon-up" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 15 7-7 7 7"/></svg></a></nav>
+  </div></footer><dialog id="search" aria-labelledby="search-title" closedby="any">
+    <div class="dialog-head"><h2 id="search-title">馆内搜索</h2><button class="icon-button" data-close aria-label="关闭搜索"><svg class="icon icon-close" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+    <label class="finder"><svg class="icon icon-search" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.9"/><path d="m15 15 6 6"/></svg><input type="search" placeholder="输入时期、艺术家、作品或实验名称" aria-label="搜索全馆" autofocus></label>
+    <p id="match-count" role="status"></p><div id="matches"></div>
+  </dialog>
+  <dialog id="viewer" aria-labelledby="view-title" closedby="any">
+    <div class="dialog-head"><h2 id="view-title"></h2>
+      <a id="view-trace" class="plain" hidden><svg class="icon icon-nib" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1.1-4.6L17.9 2.7a1.45 1.45 0 0 1 2.1 0l1.3 1.4a1.45 1.45 0 0 1 0 2L7.6 20Z"/><path d="m15 5.6 3.6 3.6M4.4 16l3.5 3.6"/></svg>描摹</a>
+      <button class="icon-button" data-close aria-label="关闭大图" autofocus><svg class="icon icon-close" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+    <div class="view-stage" tabindex="0" role="group" aria-label="双击或滚轮缩放，拖动或用方向键移动图像"></div>
+    <div class="view-tools">
+      <span>双击放大 · 拖动平移</span>
+      <button class="icon-button" type="button" data-zoom="-0.5" aria-label="缩小"><svg class="icon icon-minus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16"/></svg></button>
+      <input type="range" min="1" max="5" step="0.05" value="1" aria-label="图片缩放比例" id="zoom">
+      <button class="icon-button" type="button" data-zoom="0.5" aria-label="放大"><svg class="icon icon-plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M12 4v16"/></svg></button>
+      <output for="zoom">100%</output>
+      <button class="icon-button" type="button" data-zoom="reset" aria-label="还原大图"><svg class="icon icon-reset" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg></button>
+    </div>
+  </dialog><div id="notice" role="status"></div>
+  <noscript><p>作品和导览可直接阅读。使用搜索、笔记、放大与实验，请开启浏览器的 JavaScript。</p></noscript>
+</body>
+</html>
